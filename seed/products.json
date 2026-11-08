@@ -59,7 +59,36 @@
       "خطوط آب و آتش‌نشانی",
       "سازه و شمع‌کوبی"
     ],
-    "shortTitle": "لوله‌ها"
+    "shortTitle": "لوله‌ها",
+    "variants": [
+      {
+        "sku": "API5L-B-2-SCH40",
+        "title": "لوله 2 اینچ SCH 40 — API 5L Gr.B بدون درز",
+        "unit": "meter",
+        "price": 690000,
+        "stock": 1200,
+        "minQty": 6,
+        "active": true
+      },
+      {
+        "sku": "API5L-B-6-SCH40",
+        "title": "لوله 6 اینچ SCH 40 — API 5L Gr.B بدون درز",
+        "unit": "meter",
+        "price": 2850000,
+        "stock": 480,
+        "minQty": 6,
+        "active": true
+      },
+      {
+        "sku": "A53-B-4-STD-GALV",
+        "title": "لوله 4 اینچ STD — A53 Gr.B گالوانیزه درزدار",
+        "unit": "length",
+        "price": 11900000,
+        "stock": 90,
+        "minQty": 1,
+        "active": true
+      }
+    ]
   },
   {
     "slug": "fittings",
@@ -117,7 +146,36 @@
       "تأسیسات نیروگاهی",
       "خطوط تحت فشار و دمای بالا"
     ],
-    "shortTitle": "اتصالات"
+    "shortTitle": "اتصالات",
+    "variants": [
+      {
+        "sku": "EL90-LR-4-STD",
+        "title": "زانو 90 درجه LR چهار اینچ STD — A234 WPB",
+        "unit": "piece",
+        "price": 640000,
+        "stock": 350,
+        "minQty": 4,
+        "active": true
+      },
+      {
+        "sku": "TEE-6-SCH40",
+        "title": "سه‌راه مساوی 6 اینچ SCH 40 — A234 WPB",
+        "unit": "piece",
+        "price": 2400000,
+        "stock": 120,
+        "minQty": 2,
+        "active": true
+      },
+      {
+        "sku": "RED-C-4x2-STD",
+        "title": "تبدیل هم‌مرکز 4×2 اینچ STD — A234 WPB",
+        "unit": "piece",
+        "price": 380000,
+        "stock": 260,
+        "minQty": 4,
+        "active": true
+      }
+    ]
   },
   {
     "slug": "flanges",
@@ -175,7 +233,36 @@
       "مخازن و نازل‌ها",
       "خطوط پرفشار نفت و گاز"
     ],
-    "shortTitle": "فلنج‌ها"
+    "shortTitle": "فلنج‌ها",
+    "variants": [
+      {
+        "sku": "WN-RF-4-150",
+        "title": "فلنج گلودار RF چهار اینچ کلاس 150 — A105",
+        "unit": "piece",
+        "price": 1350000,
+        "stock": 220,
+        "minQty": 2,
+        "active": true
+      },
+      {
+        "sku": "SO-RF-2-150",
+        "title": "فلنج اسلیپ‌آن RF دو اینچ کلاس 150 — A105",
+        "unit": "piece",
+        "price": 420000,
+        "stock": 500,
+        "minQty": 4,
+        "active": true
+      },
+      {
+        "sku": "BL-RF-6-300",
+        "title": "فلنج کور RF شش اینچ کلاس 300 — A105",
+        "unit": "piece",
+        "price": 3900000,
+        "stock": 60,
+        "minQty": 1,
+        "active": true
+      }
+    ]
   },
   {
     "slug": "valves",
@@ -233,6 +320,339 @@
       "خطوط آب و آتش‌نشانی",
       "مخازن و تأسیسات ذخیره‌سازی"
     ],
-    "shortTitle": "شیرآلات"
+    "shortTitle": "شیرآلات",
+    "variants": [
+      {
+        "sku": "GV-2-800-A105",
+        "title": "شیر کشویی 2 اینچ کلاس 800 — بدنه A105، جوشی SW",
+        "unit": "piece",
+        "price": 6800000,
+        "stock": 40,
+        "minQty": 1,
+        "active": true
+      },
+      {
+        "sku": "BV-4-150-WCB",
+        "title": "شیر توپی 4 اینچ کلاس 150 — بدنه WCB، فلنجی",
+        "unit": "piece",
+        "price": 18500000,
+        "stock": 15,
+        "minQty": 1,
+        "active": true
+      },
+      {
+        "sku": "CV-6-150-DP",
+        "title": "شیر یک‌طرفه دوپره 6 اینچ کلاس 150",
+        "unit": "piece",
+        "price": 9200000,
+        "stock": null,
+        "minQty": 1,
+        "active": true
+      }
+    ]
+  },
+  {
+    "slug": "gaskets",
+    "title": "واشر و آب‌بندی صنعتی",
+    "code": "GASKETS",
+    "summary": "واشرهای اسپیرال، رینگ‌جوینت و تخت برای آب‌بندی مطمئن اتصالات فلنجی.",
+    "image": "product-flange.jpg",
+    "alt": "واشر اسپیرال صنعتی",
+    "keywords": "واشر gasket spiral wound ring joint RTJ گرافیت ASME B16.20 B16.21",
+    "orbit": "",
+    "intro": "واشر مناسب، نشتی اتصال فلنجی را در فشار و دمای کاری حذف می‌کند. نوع واشر بر اساس کلاس فشار، نوع رویه فلنج، سیال و دمای سرویس انتخاب می‌شود.",
+    "types": [
+      {
+        "name": "اسپیرال (Spiral Wound)",
+        "desc": "رایج‌ترین واشر برای فلنج‌های RF در فشار و دمای بالا."
+      },
+      {
+        "name": "رینگ‌جوینت (RTJ)",
+        "desc": "برای فلنج‌های RTJ در کلاس‌های فشار بالا."
+      },
+      {
+        "name": "تخت (Sheet)",
+        "desc": "گرافیت، PTFE و نسوز برای فشارهای پایین‌تر."
+      }
+    ],
+    "specs": [
+      [
+        "استانداردها",
+        "ASME B16.20 · ASME B16.21 · API 6A"
+      ],
+      [
+        "اندازه",
+        "½ تا 48 اینچ"
+      ],
+      [
+        "کلاس فشار",
+        "150 تا 2500"
+      ],
+      [
+        "جنس",
+        "SS304/316 + گرافیت · Soft Iron · PTFE"
+      ]
+    ],
+    "applications": [
+      "اتصالات فلنجی خطوط فرایندی",
+      "مبدل‌های حرارتی",
+      "خطوط بخار"
+    ],
+    "shortTitle": "واشرها",
+    "variants": [
+      {
+        "sku": "SPW-2-150-316G",
+        "title": "اسپیرال 2 اینچ کلاس 150 — SS316/گرافیت",
+        "unit": "piece",
+        "price": 180000,
+        "stock": 400,
+        "minQty": 10,
+        "active": true
+      },
+      {
+        "sku": "SPW-6-300-316G",
+        "title": "اسپیرال 6 اینچ کلاس 300 — SS316/گرافیت",
+        "unit": "piece",
+        "price": 650000,
+        "stock": 150,
+        "minQty": 5,
+        "active": true
+      },
+      {
+        "sku": "RTJ-R24-SI",
+        "title": "رینگ‌جوینت R24 — Soft Iron",
+        "unit": "piece",
+        "price": 420000,
+        "stock": 80,
+        "minQty": 2,
+        "active": true
+      }
+    ]
+  },
+  {
+    "slug": "stud-bolts",
+    "title": "پیچ و مهره صنعتی",
+    "code": "STUD BOLTS",
+    "summary": "استاد بولت و مهره‌های پرمقاومت برای بستن فلنج‌ها و تجهیزات تحت فشار.",
+    "image": "product-flange.jpg",
+    "alt": "استاد بولت و مهره",
+    "keywords": "پیچ مهره stud bolt A193 B7 A194 2H B8M L7 فلنج",
+    "orbit": "",
+    "intro": "پیچ و مهره‌های فلنجی باید با کلاس فشار و دمای کاری هم‌خوان باشند. گریدهای B7/2H برای سرویس عمومی و B8M و L7 برای سرویس خورنده و دمای پایین عرضه می‌شوند.",
+    "types": [
+      {
+        "name": "استاد بولت (Stud Bolt)",
+        "desc": "دو سر رزوه با دو مهره؛ استاندارد اتصالات فلنجی."
+      },
+      {
+        "name": "پیچ سرشش‌گوش (Hex Bolt)",
+        "desc": "برای اتصالات سازه‌ای و تجهیزات."
+      },
+      {
+        "name": "پوشش‌دار",
+        "desc": "گالوانیزه گرم، زینک یا PTFE برای محیط خورنده."
+      }
+    ],
+    "specs": [
+      [
+        "استانداردها",
+        "ASTM A193 · ASTM A194 · ASTM A320 · ASME B18.2"
+      ],
+      [
+        "گرید",
+        "B7 / 2H · B7M / 2HM · B8M · L7"
+      ],
+      [
+        "قطر",
+        "½ تا 3 اینچ · M12 تا M64"
+      ]
+    ],
+    "applications": [
+      "بستن فلنج‌ها",
+      "تجهیزات تحت فشار",
+      "سازه‌های فلزی"
+    ],
+    "shortTitle": "پیچ و مهره",
+    "variants": [
+      {
+        "sku": "SB-B7-5/8x90",
+        "title": "استاد بولت ⅝ × 90 — A193 B7 با دو مهره 2H",
+        "unit": "set",
+        "price": 45000,
+        "stock": 2000,
+        "minQty": 20,
+        "active": true
+      },
+      {
+        "sku": "SB-B7-7/8x140",
+        "title": "استاد بولت ⅞ × 140 — A193 B7 با دو مهره 2H",
+        "unit": "set",
+        "price": 98000,
+        "stock": 900,
+        "minQty": 12,
+        "active": true
+      },
+      {
+        "sku": "SB-B8M-3/4x110",
+        "title": "استاد بولت ¾ × 110 — A193 B8M با دو مهره 8M",
+        "unit": "set",
+        "price": 210000,
+        "stock": 300,
+        "minQty": 8,
+        "active": true
+      }
+    ]
+  },
+  {
+    "slug": "pipe-supports",
+    "title": "ساپورت و بست لوله",
+    "code": "PIPE SUPPORTS",
+    "summary": "بست U، کلمپ، شو و هنگر برای مهار و نگهداری مسیرهای لوله‌کشی.",
+    "image": "industrial-bg.jpg",
+    "alt": "ساپورت و بست لوله صنعتی",
+    "keywords": "ساپورت لوله pipe support U-bolt clamp shoe hanger MSS SP-58",
+    "orbit": "",
+    "intro": "ساپورت‌ها وزن لوله، انبساط حرارتی و ارتعاش را کنترل می‌کنند. نوع و فاصله ساپورت‌ها بر اساس قطر، دما و تحلیل تنش مسیر تعیین می‌شود.",
+    "types": [
+      {
+        "name": "بست U (U-Bolt)",
+        "desc": "مهار ساده لوله روی سازه."
+      },
+      {
+        "name": "کلمپ و شو",
+        "desc": "برای خطوط گرم و مسیرهای دارای جابه‌جایی."
+      },
+      {
+        "name": "هنگر و فنری",
+        "desc": "آویز ثابت و فنری برای کنترل جابه‌جایی عمودی."
+      }
+    ],
+    "specs": [
+      [
+        "استانداردها",
+        "MSS SP-58 · MSS SP-69"
+      ],
+      [
+        "اندازه",
+        "½ تا 36 اینچ"
+      ],
+      [
+        "جنس / پوشش",
+        "فولاد کربنی · گالوانیزه گرم · استنلس"
+      ]
+    ],
+    "applications": [
+      "پایپ‌رک واحدهای صنعتی",
+      "خطوط آب و آتش‌نشانی",
+      "تأسیسات ساختمانی"
+    ],
+    "shortTitle": "ساپورت‌ها",
+    "variants": [
+      {
+        "sku": "UB-2-GALV",
+        "title": "بست U دو اینچ — گالوانیزه گرم با مهره",
+        "unit": "piece",
+        "price": 38000,
+        "stock": 1500,
+        "minQty": 20,
+        "active": true
+      },
+      {
+        "sku": "UB-6-GALV",
+        "title": "بست U شش اینچ — گالوانیزه گرم با مهره",
+        "unit": "piece",
+        "price": 85000,
+        "stock": 600,
+        "minQty": 10,
+        "active": true
+      },
+      {
+        "sku": "CLMP-4-CS",
+        "title": "کلمپ دوتکه چهار اینچ — فولاد کربنی",
+        "unit": "piece",
+        "price": 260000,
+        "stock": null,
+        "minQty": 4,
+        "active": true
+      }
+    ]
+  },
+  {
+    "slug": "stainless-pipes",
+    "title": "لوله و اتصالات استنلس استیل",
+    "code": "STAINLESS STEEL",
+    "summary": "لوله و اتصالات فولاد زنگ‌نزن 304 و 316L برای سیالات خورنده و صنایع بهداشتی.",
+    "image": "steel-pipes-stack.jpg",
+    "alt": "لوله استنلس استیل",
+    "keywords": "لوله استنلس stainless steel pipe 304 316L ASTM A312 A403 بدون درز",
+    "orbit": "",
+    "intro": "فولاد زنگ‌نزن در برابر خوردگی و دمای بالا مقاوم است و در صنایع شیمیایی، غذایی، دارویی و آب‌شیرین‌کن کاربرد دارد. گرید 316L به دلیل مولیبدن، مقاومت بهتری در محیط‌های کلریدی دارد.",
+    "types": [
+      {
+        "name": "بدون درز",
+        "desc": "برای فشار بالا و سرویس‌های حساس."
+      },
+      {
+        "name": "درزدار (Welded)",
+        "desc": "اقتصادی برای فشارهای متوسط و صنایع بهداشتی."
+      },
+      {
+        "name": "اتصالات جوشی",
+        "desc": "زانو، سه‌راه و تبدیل طبق ASTM A403."
+      }
+    ],
+    "specs": [
+      [
+        "استانداردها",
+        "ASTM A312 · ASTM A358 · ASTM A403 · ASME B36.19"
+      ],
+      [
+        "گرید",
+        "TP304 / 304L · TP316 / 316L · 321"
+      ],
+      [
+        "اندازه",
+        "¼ تا 24 اینچ"
+      ],
+      [
+        "ضخامت / رده",
+        "SCH 5S · 10S · 40S · 80S"
+      ]
+    ],
+    "applications": [
+      "صنایع شیمیایی و پتروشیمی",
+      "صنایع غذایی و دارویی",
+      "آب‌شیرین‌کن"
+    ],
+    "shortTitle": "استنلس",
+    "variants": [
+      {
+        "sku": "SS316L-1-S40S",
+        "title": "لوله 1 اینچ SCH 40S — TP316L بدون درز",
+        "unit": "meter",
+        "price": 1450000,
+        "stock": 240,
+        "minQty": 6,
+        "active": true
+      },
+      {
+        "sku": "SS304-2-S10S",
+        "title": "لوله 2 اینچ SCH 10S — TP304 درزدار",
+        "unit": "meter",
+        "price": 1250000,
+        "stock": 360,
+        "minQty": 6,
+        "active": true
+      },
+      {
+        "sku": "SS316L-EL90-2-S10S",
+        "title": "زانو 90 درجه 2 اینچ SCH 10S — WP316L",
+        "unit": "piece",
+        "price": 720000,
+        "stock": 120,
+        "minQty": 2,
+        "active": true
+      }
+    ]
   }
 ]

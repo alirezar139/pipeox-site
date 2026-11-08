@@ -119,6 +119,170 @@
         { "label": "Antrieb", "value": "Manuell (Handrad / Hebel) · Getriebe · Pneumatisch · Elektrisch" }
       ],
       "applications": ["Verdichter- und Messstationen", "Prozessanlagen", "Wasser- und Feuerlöschleitungen", "Behälter und Lageranlagen"]
+    },
+    "gaskets": {
+      "title": "Dichtungen",
+      "shortTitle": "Dichtungen",
+      "summary": "Spiraldichtungen, Ring-Joint- und Flachdichtungen für dichte Flanschverbindungen.",
+      "intro": "Die richtige Dichtung hält eine Flanschverbindung bei Betriebsdruck und -temperatur dicht. Die Auswahl richtet sich nach Druckstufe, Dichtfläche, Medium und Temperatur.",
+      "alt": "Spiraldichtung",
+      "keywords": "Dichtung Spiraldichtung Ring Joint RTJ Graphit ASME B16.20",
+      "types": [
+        {
+          "name": "Spiraldichtung",
+          "desc": "Die gängigste Dichtung für RF-Flansche bei hohem Druck und hoher Temperatur."
+        },
+        {
+          "name": "Ring Joint (RTJ)",
+          "desc": "Für RTJ-Flansche in hohen Druckstufen."
+        },
+        {
+          "name": "Flachdichtung",
+          "desc": "Graphit, PTFE und asbestfrei für niedrigere Drücke."
+        }
+      ],
+      "specs": [
+        {
+          "label": "Normen"
+        },
+        {
+          "label": "Größe",
+          "value": "½ bis 48 Zoll"
+        },
+        {
+          "label": "Druckstufe"
+        },
+        {
+          "label": "Werkstoff",
+          "value": "SS304/316 + Graphit · Weicheisen · PTFE"
+        }
+      ],
+      "applications": [
+        "Flanschverbindungen in Prozessleitungen",
+        "Wärmetauscher",
+        "Dampfleitungen"
+      ]
+    },
+    "stud-bolts": {
+      "title": "Stiftschrauben & Muttern",
+      "shortTitle": "Schrauben",
+      "summary": "Hochfeste Stiftschrauben und Muttern für Flansche und Druckgeräte.",
+      "intro": "Flanschschrauben müssen zu Druckstufe und Betriebstemperatur passen. B7/2H für den allgemeinen Einsatz, B8M und L7 für korrosive Medien und tiefe Temperaturen.",
+      "alt": "Stiftschrauben und Muttern",
+      "keywords": "Stiftschraube Mutter A193 B7 A194 2H B8M L7 Flanschschrauben",
+      "types": [
+        {
+          "name": "Stiftschraube",
+          "desc": "Beidseitig mit Gewinde und zwei Muttern; Standard für Flanschverbindungen."
+        },
+        {
+          "name": "Sechskantschraube",
+          "desc": "Für Stahlbau- und Geräteverbindungen."
+        },
+        {
+          "name": "Beschichtet",
+          "desc": "Feuerverzinkt, verzinkt oder PTFE für korrosive Umgebungen."
+        }
+      ],
+      "specs": [
+        {
+          "label": "Normen"
+        },
+        {
+          "label": "Güte"
+        },
+        {
+          "label": "Durchmesser",
+          "value": "½ bis 3 Zoll · M12 bis M64"
+        }
+      ],
+      "applications": [
+        "Flanschverschraubung",
+        "Druckgeräte",
+        "Stahlbau"
+      ]
+    },
+    "pipe-supports": {
+      "title": "Rohrhalterungen & Schellen",
+      "shortTitle": "Halterungen",
+      "summary": "U-Bügel, Schellen, Gleitschuhe und Hänger zum Halten und Führen von Rohrleitungen.",
+      "intro": "Halterungen nehmen Rohrgewicht, Wärmedehnung und Schwingungen auf. Art und Abstand ergeben sich aus Durchmesser, Temperatur und Spannungsanalyse.",
+      "alt": "Industrielle Rohrhalterungen",
+      "keywords": "Rohrhalterung U-Bügel Schelle Gleitschuh Hänger MSS SP-58",
+      "types": [
+        {
+          "name": "U-Bügel",
+          "desc": "Einfache Befestigung eines Rohrs am Tragwerk."
+        },
+        {
+          "name": "Schelle & Gleitschuh",
+          "desc": "Für heiße Leitungen und Strecken mit Bewegung."
+        },
+        {
+          "name": "Hänger & Federhänger",
+          "desc": "Starre und federnde Hänger für vertikale Bewegung."
+        }
+      ],
+      "specs": [
+        {
+          "label": "Normen"
+        },
+        {
+          "label": "Größe",
+          "value": "½ bis 36 Zoll"
+        },
+        {
+          "label": "Werkstoff / Oberfläche",
+          "value": "C-Stahl · Feuerverzinkt · Edelstahl"
+        }
+      ],
+      "applications": [
+        "Rohrbrücken in Industrieanlagen",
+        "Wasser- und Feuerlöschleitungen",
+        "Haustechnik"
+      ]
+    },
+    "stainless-pipes": {
+      "title": "Edelstahlrohre & Fittings",
+      "shortTitle": "Edelstahl",
+      "summary": "Rohre und Fittings aus Edelstahl 304 und 316L für korrosive Medien und Hygieneanwendungen.",
+      "intro": "Edelstahl ist korrosions- und hitzebeständig und wird in Chemie-, Lebensmittel-, Pharma- und Entsalzungsanlagen eingesetzt. 316L mit Molybdän ist in chloridhaltiger Umgebung beständiger.",
+      "alt": "Edelstahlrohr",
+      "keywords": "Edelstahlrohr 304 316L ASTM A312 A403 nahtlos geschweißt",
+      "types": [
+        {
+          "name": "Nahtlos",
+          "desc": "Für hohen Druck und kritische Anwendungen."
+        },
+        {
+          "name": "Geschweißt",
+          "desc": "Wirtschaftlich für mittleren Druck und Hygieneanwendungen."
+        },
+        {
+          "name": "Schweißfittings",
+          "desc": "Bögen, T-Stücke und Reduzierungen nach ASTM A403."
+        }
+      ],
+      "specs": [
+        {
+          "label": "Normen"
+        },
+        {
+          "label": "Güte"
+        },
+        {
+          "label": "Größe",
+          "value": "¼ bis 24 Zoll"
+        },
+        {
+          "label": "Wanddicke / Schedule"
+        }
+      ],
+      "applications": [
+        "Chemie und Petrochemie",
+        "Lebensmittel- und Pharmaindustrie",
+        "Meerwasserentsalzung"
+      ]
     }
   }
 }

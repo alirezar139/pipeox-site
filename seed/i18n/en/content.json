@@ -119,6 +119,170 @@
         { "label": "Actuator", "value": "Manual (handwheel / lever) · Gearbox · Pneumatic · Electric" }
       ],
       "applications": ["Compressor and metering stations", "Process units", "Water and fire-fighting lines", "Tanks and storage facilities"]
+    },
+    "gaskets": {
+      "title": "Gaskets & Sealing",
+      "shortTitle": "Gaskets",
+      "summary": "Spiral wound, ring joint and sheet gaskets for reliable sealing of flanged joints.",
+      "intro": "The right gasket keeps a flanged joint tight at operating pressure and temperature. Selection depends on pressure class, flange facing, fluid and service temperature.",
+      "alt": "Spiral wound gasket",
+      "keywords": "gasket spiral wound ring joint RTJ graphite ASME B16.20 B16.21",
+      "types": [
+        {
+          "name": "Spiral wound",
+          "desc": "The most common gasket for RF flanges at high pressure and temperature."
+        },
+        {
+          "name": "Ring joint (RTJ)",
+          "desc": "For RTJ flanges in high pressure classes."
+        },
+        {
+          "name": "Sheet",
+          "desc": "Graphite, PTFE and non-asbestos for lower pressures."
+        }
+      ],
+      "specs": [
+        {
+          "label": "Standards"
+        },
+        {
+          "label": "Size",
+          "value": "½ to 48 inch"
+        },
+        {
+          "label": "Pressure class"
+        },
+        {
+          "label": "Material",
+          "value": "SS304/316 + graphite · Soft iron · PTFE"
+        }
+      ],
+      "applications": [
+        "Flanged joints in process lines",
+        "Heat exchangers",
+        "Steam lines"
+      ]
+    },
+    "stud-bolts": {
+      "title": "Stud Bolts & Nuts",
+      "shortTitle": "Bolting",
+      "summary": "High-strength stud bolts and nuts for flanges and pressure equipment.",
+      "intro": "Flange bolting must match the pressure class and operating temperature. B7/2H grades cover general service; B8M and L7 cover corrosive and low-temperature service.",
+      "alt": "Stud bolts and nuts",
+      "keywords": "stud bolt nut A193 B7 A194 2H B8M L7 flange bolting",
+      "types": [
+        {
+          "name": "Stud bolt",
+          "desc": "Threaded both ends with two nuts; the standard for flanged joints."
+        },
+        {
+          "name": "Hex bolt",
+          "desc": "For structural joints and equipment."
+        },
+        {
+          "name": "Coated",
+          "desc": "Hot-dip galvanized, zinc or PTFE for corrosive environments."
+        }
+      ],
+      "specs": [
+        {
+          "label": "Standards"
+        },
+        {
+          "label": "Grade"
+        },
+        {
+          "label": "Diameter",
+          "value": "½ to 3 inch · M12 to M64"
+        }
+      ],
+      "applications": [
+        "Flange bolting",
+        "Pressure equipment",
+        "Steel structures"
+      ]
+    },
+    "pipe-supports": {
+      "title": "Pipe Supports & Clamps",
+      "shortTitle": "Supports",
+      "summary": "U-bolts, clamps, shoes and hangers to restrain and carry piping runs.",
+      "intro": "Supports control pipe weight, thermal expansion and vibration. Type and spacing follow from diameter, temperature and the stress analysis of the route.",
+      "alt": "Industrial pipe supports and clamps",
+      "keywords": "pipe support U-bolt clamp shoe hanger MSS SP-58",
+      "types": [
+        {
+          "name": "U-bolt",
+          "desc": "Simple restraint of a pipe on a structure."
+        },
+        {
+          "name": "Clamp & shoe",
+          "desc": "For hot lines and runs with movement."
+        },
+        {
+          "name": "Hanger & spring",
+          "desc": "Rigid and spring hangers for vertical movement."
+        }
+      ],
+      "specs": [
+        {
+          "label": "Standards"
+        },
+        {
+          "label": "Size",
+          "value": "½ to 36 inch"
+        },
+        {
+          "label": "Material / finish",
+          "value": "Carbon steel · Hot-dip galvanized · Stainless"
+        }
+      ],
+      "applications": [
+        "Pipe racks in industrial plants",
+        "Water and fire-fighting lines",
+        "Building services"
+      ]
+    },
+    "stainless-pipes": {
+      "title": "Stainless Steel Pipes & Fittings",
+      "shortTitle": "Stainless",
+      "summary": "304 and 316L stainless pipes and fittings for corrosive fluids and hygienic service.",
+      "intro": "Stainless steel resists corrosion and high temperature and is used in chemical, food, pharmaceutical and desalination plants. Grade 316L, with molybdenum, performs better in chloride environments.",
+      "alt": "Stainless steel pipe",
+      "keywords": "stainless steel pipe 304 316L ASTM A312 A403 seamless welded",
+      "types": [
+        {
+          "name": "Seamless",
+          "desc": "For high pressure and critical service."
+        },
+        {
+          "name": "Welded",
+          "desc": "Economical for medium pressure and hygienic service."
+        },
+        {
+          "name": "Butt-weld fittings",
+          "desc": "Elbows, tees and reducers to ASTM A403."
+        }
+      ],
+      "specs": [
+        {
+          "label": "Standards"
+        },
+        {
+          "label": "Grade"
+        },
+        {
+          "label": "Size",
+          "value": "¼ to 24 inch"
+        },
+        {
+          "label": "Wall / schedule"
+        }
+      ],
+      "applications": [
+        "Chemical and petrochemical plants",
+        "Food and pharmaceutical industry",
+        "Desalination"
+      ]
     }
   }
 }

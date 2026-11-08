@@ -7,6 +7,7 @@ import type { Env } from '../../config/env.js';
 
 const TTL_MS = 10 * 60_000;
 const MAX_PENDING = 20_000;
+const CHARS = 'ABCEFGHKMNPRSTUVWXYZ2345678';
 
 /**
  * Built-in image captcha (no third-party service — works from servers inside Iran).
@@ -24,16 +25,22 @@ export class CaptchaService {
 
   create() {
     this.sweep();
-    const { text, data } = svgCaptcha.create({
+    const created = svgCaptcha.create({
       size: 5,
-      ignoreChars: '0oO1ilIjJ',
-      noise: 3,
+      // Upper case and digits only, without look-alikes (0/O/Q/D, 1/I/J, 9/g …); answers stay case-insensitive
+      charPreset: CHARS,
+      noise: 2,
       color: true,
       background: '#1b1d20',
       width: 150,
       height: 48,
-      fontSize: 52,
+      fontSize: 50,
     });
+    const text = created.text;
+    // Legibility: one light glyph colour (random colours were often dark on the dark background) and faint, thin noise lines
+    const data = created.data
+      .replace(/<path fill="[^"]*"/g, '<path fill="#f1f3f5"')
+      .replace(/stroke="[^"]*"/g, 'stroke="#8a9099" stroke-width="1" stroke-opacity="0.55"');
     const id = randomBytes(16).toString('hex');
     this.pending.set(id, { answer: text.toLowerCase(), exp: Date.now() + TTL_MS });
     // Tests read the answer from the response; never outside NODE_ENV=test
