@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, Injector, signal, untracked, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthStore } from '../core/auth.store';
 import { I18n, TPipe } from '../core/i18n';
@@ -29,7 +29,7 @@ const FIGMA_PAGES: Readonly<Record<string, FigmaPage>> = {
   },
   template: `
     <a class="skip-link" href="#main">{{ 'layout.skip' | t }}</a>
-    <app-header [quoteAnchor]="!!figmaPage() || isBrandDetail()" [designHeader]="isFigmaDesign()" [iranReference]="isFigmaDesign() || isArticle()" (quoteRequested)="openQuote()" />
+    <app-header [quoteAnchor]="!!figmaPage() || isBrand()" [designHeader]="isFigmaDesign()" [iranReference]="isFigmaDesign() || isArticle()" (quoteRequested)="openQuote()" />
     <main id="main">
       @if (figmaPage(); as page) {
         <app-figma-hero [page]="page" />
@@ -76,22 +76,27 @@ export class SiteLayoutComponent {
     }
     const hero = this.hero();
     if (hero) hero.openQuote();
-    else if (this.path() === '/brands') void this.router.navigate(['/contact']);
+    else if (this.path() === '/brands') void this.router.navigate(['/contact'], { fragment: 'figma-quote' });
     else this.doc.getElementById('figma-quote')?.scrollIntoView({ block: 'start' });
   }
 
   constructor() {
     const doc = this.doc;
     const router = this.router;
+    const injector = inject(Injector);
     // The homepage header floats over the hero (styles keyed on body.is-home)
     const mark = (url: string) => doc.body.classList.toggle('is-home', /^\/((en|de)\/?)?$/.test(url.split(/[?#]/)[0]));
     mark(this.url());
     router.events.subscribe((e) => {
       if (e instanceof NavigationEnd) {
+        const previousPath = this.path();
         this.url.set(e.urlAfterRedirects);
+        if (previousPath !== this.path()) this.hero()?.closeQuote();
         this.quoteDialog()?.close();
         if (this.doc.defaultView?.matchMedia && e.urlAfterRedirects.endsWith('#figma-quote')) {
-          queueMicrotask(() => this.openQuote());
+          afterNextRender(() => {
+            if (this.url() === e.urlAfterRedirects) this.openQuote();
+          }, { injector });
         }
         mark(e.urlAfterRedirects);
       }

@@ -32,12 +32,18 @@ export class FigmaHeroComponent {
   }
 
   openQuote() {
-    const scroll = () => this.host.nativeElement.querySelector('#figma-quote')?.scrollIntoView({ block: 'start' });
+    const scroll = () => {
+      if (this.quoteOpen()) this.host.nativeElement.querySelector('#figma-quote')?.scrollIntoView({ block: 'start' });
+    };
     if (this.quoteOpen()) {
       scroll();
       return;
     }
     this.quoteOpen.set(true);
     afterNextRender(scroll, { injector: this.injector });
+  }
+
+  closeQuote() {
+    this.quoteOpen.set(false);
   }
 }

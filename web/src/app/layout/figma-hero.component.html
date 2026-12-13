@@ -38,7 +38,9 @@
         <app-icon name="chevron" />
       </button>
       <div class="quote-panel" id="quote-panel">
-        <app-quote-form heading="پیش فاکتور خود را سریع و آسان دریافت کنید" [figma]="true" [hero]="true" [homeBanner]="page() === 'home'" />
+        @if (page() === 'home' || quoteOpen()) {
+          <app-quote-form heading="پیش فاکتور خود را سریع و آسان دریافت کنید" [figma]="true" [hero]="true" [homeBanner]="page() === 'home'" />
+        }
         <div class="quote-art"><img [src]="image('quote')" alt=""><b dir="ltr">PIPE<span>O</span>X</b></div>
       </div>
     </div>

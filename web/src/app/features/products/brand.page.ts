@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { SeoService } from '../../core/seo.service';
@@ -67,6 +67,7 @@ export class BrandPage {
       this.galleryIndex.set(0);
       this.morePhotos.set(false);
       this.bioExpanded.set(false);
+      untracked(() => this.quoteDialog()?.close());
     });
   }
 
