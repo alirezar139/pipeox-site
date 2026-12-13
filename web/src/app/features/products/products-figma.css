@@ -1,0 +1,46 @@
+.figma-catalog { width: min(1400px, 73.7%, calc(100% - 40px)); padding: 48px 0 16px; }
+.figma-catalog h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.figma-catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.figma-catalog details { background: #f9f3e7; border: 1px solid #e8dfd3; border-radius: 20px; overflow: hidden; }
+.figma-catalog .mobile-category { display: none; }
+.figma-catalog .mobile-category-label { display: none; }
+.figma-catalog summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; padding: 18px; font-size: 20px; font-weight: 700; cursor: pointer; list-style: none; }
+.figma-catalog summary::-webkit-details-marker { display: none; }
+.figma-catalog summary img { grid-column: 1 / -1; width: 100%; aspect-ratio: 1.28; object-fit: contain; }
+.figma-catalog details[open] summary app-icon { rotate: -90deg; }
+.category-brands { display: grid; padding: 0 18px 18px; gap: 5px; }
+.category-brands a { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: #fffaf4; border-radius: 8px; }
+.category-brands a:hover { background: #f4bd77; }
+.catalog-gallery { position: relative; isolation: isolate; width: min(1415px, 74%); aspect-ratio: 1415 / 800; margin: clamp(24px, 2.85vw, 55px) auto 0; }
+.catalog-gallery-image { position: absolute; overflow: hidden; border: 2px solid #24211e; border-radius: clamp(8px, .84vw, 16px); }
+.catalog-gallery-image img { position: absolute; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.catalog-gallery-image img.cropped { object-fit: fill; }
+.catalog-gallery-copy { position: absolute; z-index: 7; top: 11.1%; right: 1.8%; width: 26%; }
+.catalog-gallery-copy h2 { margin: 0; font-size: clamp(19px, 1.85vw, 36px); }
+.catalog-gallery-copy p { margin: clamp(9px, 1vw, 19px) 0 clamp(20px, 4.3vw, 83px); font-size: clamp(11px, 1.18vw, 23px); font-weight: 700; }
+.catalog-gallery-copy a { display: grid; place-items: center; width: 77%; margin-inline: 8%; min-height: clamp(27px, 2.76vw, 53px); padding: 3px 8px; border-radius: 10px; background: #fac487; font-size: clamp(10px, .9vw, 17px); font-weight: 700; }
+@media (min-width: 761px) {
+  :host(:has(.figma-catalog)) { display: block; padding-bottom: clamp(36px, 6.7vw, 129px); background: #f9f3e7; }
+  .figma-catalog { padding: clamp(24px, 2.95vw, 56px) 0 0; }
+  .figma-catalog-grid { column-gap: clamp(14px, 2.19vw, 42px); row-gap: clamp(18px, 2.6vw, 50px); }
+  .figma-catalog details { border-radius: 13px; background: white; box-shadow: 0 5px 12px #29211b20; }
+  .figma-catalog summary { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: 5px; aspect-ratio: 442 / 491; padding: clamp(7px, 1.05vw, 21px) clamp(6px, .65vw, 12px) clamp(10px, 1.55vw, 29px); font-size: clamp(12px, 1.24vw, 24px); text-align: center; }
+  .figma-catalog summary img { aspect-ratio: 417 / 278; border-radius: 10px; object-fit: cover; }
+  .figma-catalog summary app-icon { display: none; }
+  .category-cta { display: grid; place-items: center; min-height: clamp(27px, 2.88vw, 55px); width: 100%; padding: 3px; border-radius: 10px; background: #fac487; font-size: clamp(11px, 1.14vw, 22px); }
+}
+@media (max-width: 760px) {
+  .catalog-gallery { display: none; }
+  .figma-catalog { width: calc(100% - 32px); padding-top: 20px; }
+  .figma-catalog h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .figma-catalog-grid { grid-template-columns: 1fr; gap: 9px; }
+  .figma-catalog details { border-radius: 10px; order: var(--mobile-order); border: 0; background: #102d3e; color: #fff; }
+  .figma-catalog .mobile-category { display: block; }
+  .figma-catalog .mobile-category-label { display: block; }
+  .figma-catalog :is(.desktop-category, .category-cta) { display: none; }
+  .figma-catalog summary { min-height: 62px; font-size: 14px; font-weight: 400; padding: 9px 16px; }
+  .figma-catalog summary img { display: none; }
+  .figma-catalog summary app-icon { display: grid; color: #ff9a37; }
+  .figma-catalog details[open] summary app-icon { rotate: 180deg; }
+  .category-brands { padding: 0 12px 12px; color: #102d3e; }
+}

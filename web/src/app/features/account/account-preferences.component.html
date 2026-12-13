@@ -1,0 +1,70 @@
+@if (feedback(); as result) {
+  <p [class]="result.error ? 'customer-error' : 'customer-success'" role="status">{{ result.message }}</p>
+}
+@if (preferences(); as data) {
+  @switch (section()) {
+    @case ('identity') {
+      <form class="customer-panel customer-preferences-form" (ngSubmit)="save(data)">
+        <h2 class="customer-wide">نوع حساب و اطلاعات صدور پیش‌فاکتور</h2>
+        <label>نوع حساب <select name="type" [(ngModel)]="data.type"><option value="personal">حقیقی</option><option value="company">حقوقی</option></select></label>
+        <label>{{ data.type === 'company' ? 'شناسه ملی' : 'کد ملی' }} <input name="nationalId" [(ngModel)]="data.nationalId" inputmode="numeric" maxlength="20"></label>
+        @if (data.type === 'company') {
+          <label>کد اقتصادی <input name="economicCode" [(ngModel)]="data.economicCode" inputmode="numeric" maxlength="20"></label>
+          <label>نام نماینده خرید <input name="buyer" [(ngModel)]="data.buyer" maxlength="100"></label>
+          <label>تلفن شرکت <input name="companyPhone" [(ngModel)]="data.companyPhone" type="tel" maxlength="30"></label>
+        }
+        <div class="customer-wide"><button class="customer-primary" type="submit" [disabled]="busy()">ذخیره اطلاعات</button></div>
+      </form>
+    }
+    @case ('addresses') {
+      <div class="customer-section-head"><h2>آدرس‌های ذخیره‌شده</h2>
+        <button class="customer-primary" type="button" [disabled]="busy() || data.addresses.length >= 10" (click)="addAddress()">افزودن آدرس</button>
+      </div>
+      <div class="customer-addresses">
+        @for (address of data.addresses; track address.id) {
+          <article class="customer-panel">
+            <h3>{{ address.label }}</h3>
+            <p>{{ address.province }}، {{ address.city }}، {{ address.address }}</p>
+            <p>{{ address.name }} · {{ address.phone }}</p>
+            @if (address.postalCode) { <p>کد پستی {{ address.postalCode }}</p> }
+            @if (deleting() === address.id) {
+              <p>آدرس از فهرست آدرس‌های ذخیره‌شده حذف شود؟</p>
+              <button type="button" class="customer-primary" [disabled]="busy()" (click)="deleteAddress(data, address.id)">حذف آدرس</button>
+              <button type="button" class="customer-secondary" (click)="deleting.set(null)">انصراف</button>
+            } @else {
+              <button type="button" class="customer-secondary" (click)="editing.set({ ...address })">ویرایش</button>
+              <button type="button" class="customer-secondary" (click)="deleting.set(address.id)">حذف</button>
+            }
+          </article>
+        } @empty { <p class="customer-panel">هنوز آدرسی ذخیره نشده است.</p> }
+      </div>
+      @if (editing(); as address) {
+        <form class="customer-panel customer-preferences-form" (ngSubmit)="saveAddress(data, address)">
+          <h2 class="customer-wide">مشخصات آدرس</h2>
+          <label>عنوان آدرس <input required name="label" [(ngModel)]="address.label" maxlength="60"></label>
+          <label>نام تحویل‌گیرنده <input required name="name" [(ngModel)]="address.name" maxlength="100"></label>
+          <label>شماره تماس <input required name="phone" [(ngModel)]="address.phone" type="tel" maxlength="30"></label>
+          <label>کد پستی <input name="postalCode" [(ngModel)]="address.postalCode" inputmode="numeric" maxlength="10"></label>
+          <label>استان <input required name="province" [(ngModel)]="address.province" maxlength="60"></label>
+          <label>شهر <input required name="city" [(ngModel)]="address.city" maxlength="60"></label>
+          <label class="customer-wide">نشانی <textarea required name="address" [(ngModel)]="address.address" rows="2" maxlength="350"></textarea></label>
+          <div class="customer-wide"><button class="customer-primary" type="submit" [disabled]="busy()">ذخیره آدرس</button>
+            <button type="button" class="customer-secondary" (click)="editing.set(null)">انصراف</button></div>
+        </form>
+      }
+    }
+    @case ('channels') {
+      <section class="customer-panel">
+        <h2>روش‌های دریافت پیام</h2>
+        <p>روش‌های انتخاب‌شده به‌صورت پیش‌فرض در فرم درخواست جدید پیشنهاد می‌شوند.</p>
+        <div class="customer-channels">
+          <label><input type="checkbox" checked disabled>پیام داخل پنل</label>
+          @for (channel of channels; track channel) {
+            <label><input type="checkbox" [checked]="data.channels.includes(channel)" (change)="changeChannel(data, channel)">{{ channel }}</label>
+          }
+        </div>
+        <button class="customer-primary" type="button" [disabled]="busy()" (click)="save(data)">ذخیره تنظیمات</button>
+      </section>
+    }
+  }
+} @else if (!feedback()) { <p class="customer-panel" role="status">در حال بارگیری اطلاعات حساب…</p> }

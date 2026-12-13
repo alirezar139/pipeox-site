@@ -18,7 +18,7 @@ export interface SettingsTranslation {
 
 export interface SiteSettings {
   site: { name: string; nameFa: string; url: string; title: string; description: string };
-  contact: { phone: string; email: string; whatsapp: string; address: string; hours: string };
+  contact: { phone: string; email: string; whatsapp: string; address: string; hours: string; telegram?: string; rubika?: string; bale?: string };
   hero: { kicker: string; title: string; titleAccent: string; text: string };
   showcase: { title: string; text: string };
   stats: { value: number; label: string; icon: string }[];
@@ -155,6 +155,27 @@ export interface Account {
   company: string;
 }
 
+export interface CustomerAddress {
+  id: string;
+  label: string;
+  name: string;
+  phone: string;
+  province: string;
+  city: string;
+  address: string;
+  postalCode: string;
+}
+
+export interface CustomerPreferences {
+  type: 'personal' | 'company';
+  nationalId: string;
+  economicCode: string;
+  buyer: string;
+  companyPhone: string;
+  addresses: CustomerAddress[];
+  channels: string[];
+}
+
 export type InquiryStatus = 'new' | 'contacted' | 'quoted' | 'won' | 'closed';
 
 export interface Inquiry {
@@ -167,6 +188,8 @@ export interface Inquiry {
   notes: string;
   page: string;
   attachment: { name: string; size: number } | null;
+  additionalAttachments?: { name: string; size: number }[];
+  proforma?: { name: string; size: number } | null;
   user: { _id: string; email: string; name: string } | null;
   createdAt: string;
 }

@@ -1,0 +1,47 @@
+.figma-about {
+  width: min(1430px, calc(100% - 40px));
+  margin-inline: auto;
+  padding-block: 36px 64px;
+}
+.figma-about-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(18px, 3vw, 56px);
+  align-items: start;
+}
+.figma-about-intro > img {
+  width: 100%;
+  min-height: 420px;
+  object-fit: cover;
+  border-radius: 22px;
+}
+.about-story h1 { font-size: clamp(24px, 2.45vw, 43px); }
+.about-story p, .about-vision p { margin-block: 12px; }
+.about-video {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  min-height: 250px;
+  margin-block: 30px;
+  color: #fff;
+  background: #284760;
+  border-radius: 18px;
+}
+.about-vision { padding-block: 28px; }
+.about-vision h2 { margin-top: 20px; font-size: clamp(22px, 2vw, 34px); }
+.about-vision h3 { margin-top: 7px; }
+.about-mission-banner {
+  display: grid;
+  align-content: center;
+  min-height: 253px;
+  padding: clamp(22px, 4vw, 65px);
+  background: linear-gradient(to left, #273541dc, #27354117), url('/assets/img/figma-home/about-mission.webp') center / cover;
+  color: #fff;
+  border-radius: 18px;
+}
+.about-mission-banner p { max-width: 680px; }
+@media (max-width: 760px) {
+  .figma-about-intro { grid-template-columns: 1fr; }
+  .figma-about-intro > img { min-height: 0; aspect-ratio: 1.3; }
+}

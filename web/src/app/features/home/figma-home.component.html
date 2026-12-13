@@ -1,0 +1,103 @@
+
+<section class="design-wrap design-categories">
+  <div class="design-heading"><h2><span class="desktop-label">محصولات</span><span class="mobile-label">دسته‌بندی محصولات</span></h2>
+    <a class="mobile-label" routerLink="/products">مشاهده همه <app-icon name="chevron" /></a>
+  </div>
+  <div class="catalog-desktop">
+    <div class="catalog-nav">
+      <strong>دسته‌بندی محصولات</strong>
+      @for (item of categories; track item.title; let index = $index) {
+        <button type="button" [attr.aria-pressed]="index === active()" (click)="active.set(index)">
+          محصولات {{ item.title }} <app-icon name="chevron" />
+        </button>
+      }
+    </div>
+    <div class="catalog-brands">
+      @for (brand of desktopBrands(); track brand.title) {
+        <article class="catalog-card">
+          <img [src]="image(brand.image)" alt="" loading="lazy">
+          <h3>{{ brand.title }}</h3>
+          <a [routerLink]="brandPath(brand.title)">مشاهده جزئیات</a>
+        </article>
+      }
+    </div>
+  </div>
+  <div class="catalog-mobile">
+    @for (item of mobileCategories; track item.title) {
+      <a routerLink="/products" [queryParams]="{ category: item.image }" [fragment]="'category-' + item.image">
+        <img [src]="image(item.image)" alt="" loading="lazy">
+        <b>{{ item.title === 'پنج‌لایه و تک‌لایه' ? 'پنج‌لایه' : item.title }}</b>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="design-wrap design-brands" id="home-brands">
+  <div class="design-heading"><h2><span class="desktop-label">برندهای ما</span><span class="mobile-label">برندهای منتخب</span></h2></div>
+  <div class="brand-carousel desktop-label">
+    <button class="carousel-button next" type="button" aria-label="برندهای قبلی" (click)="brandStrip.scrollBy({ left: 420, behavior: 'smooth' })">›</button>
+    <div class="brand-strip" #brandStrip>
+      @for (brand of brands; track brand.latin) {
+        <a [routerLink]="brandPath(brand.title)">
+          <span class="brand-initial" aria-hidden="true">{{ brand.mark }}</span>
+          <span><b>{{ brand.title }}</b><small>{{ brand.latin }}</small></span>
+        </a>
+      }
+    </div>
+    <button class="carousel-button previous" type="button" aria-label="برندهای بعدی" (click)="brandStrip.scrollBy({ left: -420, behavior: 'smooth' })">‹</button>
+  </div>
+  <div class="brand-strip mobile-brand-strip">
+    @for (brand of mobileBrands; track brand.latin) {
+      <a [routerLink]="brandPath(brand.title)" [style.color]="brand.color">
+        <span><b>{{ brand.title }}</b><small>{{ brand.latin }}</small></span>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="design-wrap design-gallery" id="home-gallery">
+  <div class="gallery-copy">
+    <div class="design-heading"><h2>گالری</h2></div>
+    <p>تصویرهایی از پروژه‌ها و محصولات، در مسیر ساخت آینده‌ای مطمئن‌تر.</p>
+    <a routerLink="/projects">مشاهده بیشتر ←</a>
+  </div>
+  <div class="gallery-carousel">
+    <button class="carousel-button next" type="button" aria-label="تصویر قبلی" (click)="moveGallery(-1)">›</button>
+    <div class="gallery-strip">
+      @for (item of gallery(); track item) {
+        <a routerLink="/projects"><img [src]="image('gallery-' + item)" [alt]="'تصویر ' + item + ' از گالری'" loading="lazy"></a>
+      }
+    </div>
+    <button class="carousel-button previous" type="button" aria-label="تصویر بعدی" (click)="moveGallery(1)">‹</button>
+    <div class="gallery-dots">
+      @for (item of galleryImages; track item; let index = $index) {
+        <button type="button" [attr.aria-label]="'نمایش تصویر ' + item" [attr.aria-pressed]="galleryIndex() === index" (click)="galleryIndex.set(index)"></button>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="design-wrap design-articles">
+  <div class="design-heading"><h2>مقالات</h2></div>
+  <div class="article-strip">
+    @for (article of homeArticles(); track article.title) {
+      <article>
+        <h3>{{ article.title }}</h3>
+        <p>{{ article.description }}</p>
+        <a [routerLink]="article.slug ? ['/insights', article.slug] : ['/insights']">
+          {{ article.slug ? 'ادامه مطلب' : 'مشاهدهٔ مقالات' }} <span aria-hidden="true">···</span>
+        </a>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="design-wrap design-benefits">
+  <div class="benefits-copy"><h2>چرا پایپُکس؟</h2><p>تأمین مطمئن لوله و اتصالات ساختمانی<br>با استفاده از هوش مصنوعی</p></div>
+  <div class="benefits-grid">
+    @for (benefit of benefits; track benefit.icon) {
+      <article><span><app-icon [name]="benefit.icon" /></span><b class="desktop-label">{{ benefit.title }}</b>
+        <b class="mobile-label">{{ benefit.mobile }}</b><small>{{ benefit.text }}</small></article>
+    }
+  </div>
+</section>

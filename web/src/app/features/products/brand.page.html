@@ -1,0 +1,126 @@
+@if (design(); as brand) {
+  <section class="brand-hero">
+    <p class="brand-tagline">پلتفرم هوشمند تأمین لوله و اتصالات ساختمانی</p>
+    <picture>
+      <source media="(max-width: 760px)" [srcset]="asset(brand.mobileHero)">
+      <img [src]="asset(brand.hero)" alt="" fetchpriority="high">
+    </picture>
+    <div class="brand-lead" [style.--hero-right]="placement()[0] + '%'" [style.--hero-top]="placement()[1] + 'vw'">
+      <h1>{{ brand.title }}</h1><p>{{ brand.lead }}</p>
+    </div>
+  </section>
+  <div class="brand-content">
+    <section class="brand-actions">
+      <h2 class="brand-mobile-only">دانلود لیست قیمت و کاتالوگ</h2>
+      <img [src]="asset(brand.product)" alt="" loading="lazy">
+      <div>
+        <a class="brand-catalog" href="#figma-quote" (click)="requestDocument($event, 'دریافت کاتالوگ')" aria-label="درخواست دریافت کاتالوگ">
+          <span class="brand-desktop-only">دریافت کاتالوگ</span>
+          <app-icon class="brand-mobile-only" name="book" /><b class="brand-mobile-only">کاتالوگ محصولات</b><span class="brand-mobile-only brand-download-label">↓ دریافت فایل</span>
+        </a>
+        <a class="brand-price" href="#figma-quote" (click)="requestDocument($event, 'دریافت لیست قیمت')" aria-label="درخواست دریافت لیست قیمت">
+          <span class="brand-desktop-only">دریافت لیست قیمت</span>
+          <app-icon class="brand-mobile-only" name="doc" /><b class="brand-mobile-only">لیست قیمت</b><span class="brand-mobile-only brand-download-label">↓ دریافت فایل</span>
+        </a>
+      </div>
+    </section>
+    <section class="brand-intro" [class.secondary-illustration]="!brand.cover">
+      <div>
+        <h1 class="brand-mobile-only">معرفی برند {{ mobileName() }}</h1>
+        <p class="brand-mobile-only brand-mobile-description">{{ mobileContent()?.summary || brand.lead }}</p>
+        <h2 class="brand-desktop-only">{{ hasBioHeading() ? bio()[0] : 'معرفی برند ' + brandName() }}</h2>
+        @for (paragraph of bioSummary(); track $index) {
+          <p class="brand-desktop-only">{{ paragraph }}</p>
+        }
+        @if (hasExtendedBio()) {
+          <div class="brand-desktop-only" id="brand-intro-details" [hidden]="!bioExpanded()">
+            @if (bioExpanded()) {
+              @for (paragraph of bioDetails(); track $index) {
+                <p>{{ paragraph }}</p>
+              }
+            }
+          </div>
+          <button type="button" class="brand-desktop-only brand-intro-toggle"
+            aria-controls="brand-intro-details" [attr.aria-expanded]="bioExpanded()" (click)="bioExpanded.set(!bioExpanded())">
+            {{ bioExpanded() ? 'مشاهده کمتر −' : 'مشاهده بیشتر +' }}
+          </button>
+        }
+      </div>
+      <img [src]="asset(illustration())" alt="" loading="lazy">
+    </section>
+    <section class="brand-buy">
+      <h2>چگونگی خرید و دریافت پیش‌فاکتور</h2>
+      <ol>
+        <li><app-icon name="doc" />ثبت درخواست پیش‌فاکتور</li>
+        <li><app-icon name="search" />بررسی و استعلام قیمت</li>
+        <li><app-icon name="cloud-upload" />بارگذاری و ارسال پیش‌فاکتور</li>
+      </ol>
+      <p>برای ثبت درخواست، از گزینه «پیش‌فاکتور» در منوی پایین صفحه استفاده کنید.</p>
+    </section>
+    @if (mobilePhotos().length) {
+      <section class="brand-mobile-only mobile-gallery" aria-labelledby="brand-mobile-gallery-title">
+        <h2 id="brand-mobile-gallery-title">گالری تصاویر محصولات {{ mobileName() }}</h2>
+        <div class="mobile-gallery-grid" [class.single-photo]="mobilePhotos().length === 1">
+          @for (photo of (morePhotos() ? mobilePhotos() : mobilePhotos().slice(0, 6)); track photo; let index = $index) {
+            <a [href]="asset(photo)"><img [src]="asset(photo)" [alt]="'تصویر ' + (index + 1) + ' محصولات ' + mobileName()" loading="lazy"></a>
+          }
+        </div>
+        @if (mobilePhotos().length > 6) {
+          <button type="button" class="mobile-gallery-toggle" [attr.aria-expanded]="morePhotos()" (click)="morePhotos.set(!morePhotos())">
+            {{ morePhotos() ? 'نمایش تصاویر کمتر −' : 'نمایش تصاویر بیشتر +' }}
+          </button>
+        }
+      </section>
+    }
+    <section class="reference-gallery" aria-labelledby="reference-gallery-title">
+      <h2 id="reference-gallery-title">گالری محصولات</h2>
+      <div class="reference-gallery-layout">
+        <div class="reference-gallery-description">
+          <p>تصویرهایی از پروژه‌ها و محصولات، در مسیر ساخت آینده‌ای مطمئن‌تر.</p>
+          @if (photos().length > 1) {
+            <button class="reference-gallery-more" type="button" aria-controls="brand-gallery-photos" [attr.aria-expanded]="morePhotos()" (click)="morePhotos.set(!morePhotos())">
+              {{ morePhotos() ? 'نمایش کمتر ↑' : 'مشاهده بیشتر ←' }}
+            </button>
+          } @else {
+            <a class="reference-gallery-more" [href]="asset(photos()[0])">مشاهده بیشتر ←</a>
+          }
+        </div>
+        <div class="reference-carousel" [class.has-controls]="photos().length > 1 && !morePhotos()">
+          <div class="reference-photo-row" id="brand-gallery-photos" [class.single-photo]="photos().length === 1" [class.expanded-photos]="morePhotos()">
+            @for (photo of (morePhotos() ? photos() : orderedPhotos()); track photo) {
+              <a [href]="asset(photo)"><img [src]="asset(photo)" [alt]="'محصولات ' + brandName()" loading="lazy"></a>
+            }
+          </div>
+          @if (photos().length > 1 && !morePhotos()) {
+            <button type="button" class="reference-carousel-next" aria-label="تصویر بعدی" (click)="changePhoto(-1)">›</button>
+            <button type="button" class="reference-carousel-previous" aria-label="تصویر قبلی" (click)="changePhoto(1)">‹</button>
+            <div class="reference-carousel-indicators">
+              @for (photo of photos(); track photo; let index = $index) {
+                <button type="button" [attr.aria-label]="'نمایش تصویر ' + (index + 1)" [attr.aria-pressed]="galleryIndex() === index" (click)="galleryIndex.set(index)"></button>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+    <section class="brand-quote" id="figma-quote">
+      <app-quote-form heading="استعلام قیمت سریع و آسان محصولات ساختمانی" [selectedProduct]="brand.title + ' — ' + requestType()" [figma]="true" [brandReference]="true" />
+    </section>
+    <app-quote-dialog [selectedProduct]="brand.title + ' — ' + requestType()" />
+  </div>
+} @else if (design() === null) {
+  <section class="brand-content brand-directory">
+    <h1>برند پیدا نشد</h1>
+    <p>نشانی این برند معتبر نیست. <a routerLink="/brands">مشاهدهٔ همهٔ برندها</a></p>
+  </section>
+} @else {
+  <section class="brand-content brand-directory">
+    <h1>برندهای پایپکس</h1>
+    <p>برند موردنظر را برای مشاهدهٔ محصولات و درخواست پیش‌فاکتور انتخاب کنید.</p>
+    <div>
+      @for (brand of brands; track brand.slug) {
+        <a [routerLink]="['/brands', brand.slug]">{{ brand.name }} <app-icon name="chevron" /></a>
+      }
+    </div>
+  </section>
+}

@@ -1,0 +1,288 @@
+.figma-wordmark, .figma-links, .figma-phone, .figma-quote-link, .figma-footer, .design-bottom { display: none; }
+
+body:has(.figma-public) {
+  --header-h: 70px;
+  background: #fff;
+}
+
+app-site-layout.figma-public .site-header {
+  height: 70px;
+  background: #f3ede7 !important;
+  color: #24211e;
+  border: 0;
+}
+app-site-layout.figma-public .site-header .nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  width: calc(100% - 32px);
+  gap: 16px;
+  height: 100%;
+  margin-top: 0;
+  padding-inline: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+app-site-layout.figma-public .site-header :is(app-logo, .links, .nav-sep, .btn-cta, .hamb) { display: none; }
+app-site-layout.figma-public .figma-wordmark {
+  display: inline-block;
+  color: #26323a;
+  font: 800 36px/1 Montserrat, Vazirmatn, sans-serif;
+}
+app-site-layout.figma-public .figma-wordmark span { color: inherit; }
+app-site-layout.figma-public .site-header .figma-wordmark { grid-area: 1 / 2; }
+app-site-layout.figma-public .figma-links { display: flex; grid-area: 1 / 1; align-items: center; gap: clamp(6px, .7vw, 15px); font-size: clamp(11px, .76vw, 15px); }
+app-site-layout.figma-public .figma-links a:hover { color: #a75419; }
+.figma-links .brands-trigger { display: inline-flex; gap: 2px; align-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.product-menu-anchor { display: flex; position: relative; align-items: center; }
+.header-catalog {
+  position: absolute; z-index: 1; inset: calc(100% + 17px) min(-6vw, -40px) auto auto;
+  width: min(1370px, 85vw); display: grid; grid-template-columns: minmax(130px, 18%) 1fr; gap: 10px;
+  padding: 9px; border: 1px solid #e8dfd3; border-radius: 14px; background: #fbf7f0; box-shadow: 0 14px 28px #2b3e5138;
+}
+.header-catalog-tabs { overflow: hidden; border-radius: 7px; }
+.header-catalog-tabs :is(button, a) { display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 100%; min-height: 38px; padding: 6px 11px; border: 0; background: #f9f4ed; cursor: pointer; text-align: start; }
+.header-catalog-tabs a { background: #ded3c6; font-weight: 700; }
+.header-catalog-tabs button[aria-pressed='true'], .header-catalog-tabs button:hover { background: #f4bd77; }
+.header-catalog-brands { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+.header-catalog-brands article { display: grid; grid-template-rows: auto 1fr auto; justify-items: center; gap: 8px; padding: 11px; border-radius: 11px; background: #f7f0e3; box-shadow: 0 5px 9px #30241b18; }
+.header-catalog-brands img { display: block; width: 100%; height: auto; aspect-ratio: 216 / 174; object-fit: contain; border-radius: 8px; border: 1px solid #9c9284; }
+.header-catalog-brands strong { padding-top: 6px; align-self: start; }
+.header-catalog-brands a { width: 100%; min-height: 36px; display: grid; place-items: center; border: 1px solid #9c9284; border-radius: 6px; background: #fffaf4; text-align: center; }
+.brands-trigger app-icon { rotate: -90deg; }
+.brands-menu { display: none; }
+.figma-public .brands-menu {
+  display: block; position: absolute; inset: 100% 0 auto; width: min(1510px, calc(100vw - 32px)); max-height: calc(100dvh - 85px);
+  margin-inline: auto; overflow: auto; padding: 24px; background: #fffaf4; color: #273541; border: 1px solid #e8dfd3;
+  box-shadow: 0 16px 34px #2b3e5126; border-radius: 0 0 16px 16px;
+}
+.brands-menu h2::after { content: ''; display: block; width: 105px; height: 4px; background: #e97724; margin-top: 6px; }
+.brands-menu > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.brands-menu a { display: grid; place-items: center; padding: 6px; min-height: 56px; background: #f7f0e7; border-radius: 8px; }
+.brands-menu a:hover, .brands-menu a:focus-visible { background: #f4bd77; }
+app-site-layout.figma-public .nav-actions {
+  grid-area: 1 / 3;
+  display: flex; align-items: center; flex-wrap: wrap; justify-content: end; gap: 8px; margin: 0;
+}
+app-site-layout.figma-public .search {
+  display: flex; order: 4; width: clamp(96px, 9vw, 164px); border: 0; height: 37px;
+  color: #453b33; background: #f9f6f3; padding-inline: 9px;
+}
+app-site-layout.figma-public .search input { color: #24211e; min-width: 0; }
+app-site-layout.figma-public .search input::placeholder { color: #554a40; }
+app-site-layout.figma-public .figma-phone { display: inline-flex; order: 3; align-items: center; gap: 4px; white-space: nowrap; font-size: 11px; }
+app-site-layout.figma-public .figma-phone-mobile { display: none; }
+app-site-layout.figma-public .figma-quote-link { display: inline-flex; order: 2; align-items: center; justify-content: center; font-weight: 700; width: clamp(115px, 11.46vw, 220px); min-height: 44px; border-radius: 9px; padding: 4px 11px; background: #f4bb7d; font-size: 12px; }
+app-site-layout.figma-public .nav-actions :is(.lang-btn, .nav-account, .nav-cart) { background: transparent; border-color: #dfd4c8; color: #24211e; padding-inline: 6px; gap: 0; }
+app-site-layout.figma-public .nav-account span { display: none; }
+app-site-layout.figma-public .site-footer { color: #24211e; background: #d8ccc0; padding: 0; border: 0; }
+app-site-layout.figma-public .site-footer > :not(.figma-footer) { display: none; }
+app-site-layout.figma-public .figma-footer { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; width: min(91%, 1800px); margin: auto; min-height: 241px; padding: 28px 0; }
+.figma-footer p { max-width: 270px; margin: 8px 0; overflow-wrap: anywhere; }
+.figma-footer-shortcuts, .figma-mobile-only { display: none; }
+.contact-channels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+.contact-channels > :is(a, .channel-disabled) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  gap: 7px;
+  border-radius: 8px;
+  background: #f3e9de;
+  color: #273541;
+}
+.contact-channels :is(img, .ico) { width: 21px; height: 21px; object-fit: contain; }
+.contact-channels > :is(a, .channel-disabled) span { display: none; }
+.contact-channels-labels {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+.contact-channels-labels > :is(a, .channel-disabled) { width: auto; height: auto; min-height: 97px; background: #f9f3e7; }
+.contact-channels-labels > :is(a, .channel-disabled) span { display: inline; }
+.contact-channels-labels :is(img, .ico) { width: clamp(23px, 4vw, 55px); height: clamp(23px, 4vw, 55px); }
+
+.figma-public {
+  --bg: #fff;
+  --bg-2: #fffaf4;
+  --surface: #f9f3e7;
+  --surface-2: #f3ede7;
+  --ink: #24211e;
+  --ink-2: #3a322b;
+  --muted: #625952;
+  --line: #e8dfd3;
+  --line-2: #dbcdbb;
+  color: var(--ink);
+  background: var(--bg);
+}
+.figma-public .page-hero { background: #f9f3e7; color: var(--ink); }
+.figma-public:has(.figma-catalog) { --bg: #f9f3e7; }
+.figma-public:has(.insights-hero) #main { background: #f9f3e7; }
+app-site-layout.figma-public:has(.insights-hero) > .site-footer { margin-top: 0; }
+.figma-public .page-hero .breadcrumb { color: var(--muted); }
+.figma-public .page-hero .lead { color: var(--ink-2); }
+.figma-public .page-hero::before, .figma-public .page-hero::after { display: none; }
+
+.quote.quote-figma {
+  --ink: #24211e;
+  --ink-2: #3a322b;
+  --muted: #60544a;
+  --line: #e0d5c3;
+  --line-2: #d5c7b1;
+  --surface: #fff;
+  min-width: 0; color: var(--ink); background: #eae0ce; border: 0; border-radius: 0;
+  padding: clamp(16px, 1.5vw, 29px); box-shadow: none; backdrop-filter: none;
+}
+.quote-figma::after { display: none; }
+.quote-figma .quote-kicker { border-inline-start: 3px solid #e89536; padding-inline-start: 7px; font-size: 12px; }
+.quote-figma h2 { font-size: clamp(18px, 1.5vw, 27px); margin-top: 6px; }
+.quote-figma > p { font-size: 12px; margin: 8px 0 15px; }
+.quote-figma .formgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.quote-figma .field, .quote-figma :is(.captcha-input, .captcha-img, .captcha-refresh) { background: #fff; color: #24211e; min-height: 40px; }
+.quote-figma .field :is(input,textarea), .quote-figma .captcha-input input { color: #24211e; }
+.quote-figma .field :is(input,textarea)::placeholder, .quote-figma .captcha-input input::placeholder { color: #675c51; }
+.quote-figma .formgrid > :not(.field:nth-child(-n+2)) { grid-column: 1 / -1; }
+.quote-message .formgrid > .field:nth-child(-n+4) { grid-column: auto; }
+.quote-figma .quote-delivery { border: 0; margin: 0; padding: 0; min-width: 0; font-size: 12px; }
+.quote-delivery div { display: flex; flex-wrap: wrap; gap: 5px; }
+.quote-delivery label { flex: 1; display: flex; justify-content: center; align-items: center; gap: 4px; padding: 4px; min-height: 32px; background: #fffaf4; border-radius: 7px; cursor: pointer; }
+.quote-delivery label:has(input:checked) { background: #f4bb7d; }
+.quote-delivery input { accent-color: #a45312; margin: 0; }
+.quote-figma .file-field { justify-content: center; min-height: 64px; border-style: dashed; }
+.quote-figma .field-area textarea { min-height: 35px; max-height: 170px; }
+.quote-figma .btn { background: #f09f59; color: #24211e; border: 0; min-height: 40px; box-shadow: none; }
+.quote-figma .formnote { font-size: 11px; }
+.quote-mobile-lead, .quote-delivery-mobile { display: none; }
+.quote-channel-image, .mobile-upload-copy, .desktop-upload-copy, .quote-submit-desktop { display: none; }
+
+@media (min-width: 761px) {
+  body:is(.is-home, :has(.products-hero, .insights-hero, app-brand-page.brand-reference)):has(.figma-public) { --header-h: clamp(48px, 3.75vw, 72px); }
+  body:is(.is-home, :has(.products-hero, .insights-hero, app-brand-page.brand-reference)) app-site-layout.figma-public .site-header { height: var(--header-h); }
+  body:is(.is-home, :has(.products-hero, .insights-hero, app-brand-page.brand-reference)) app-site-layout.figma-public .figma-quote-link { min-height: clamp(32px, 2.3vw, 44px); }
+  body:is(.is-home, :has(.products-hero, .insights-hero, app-brand-page.brand-reference)) app-site-layout.figma-public .search { direction: ltr; height: clamp(26px, 1.94vw, 37px); }
+  body:is(.is-home, :has(.products-hero, .insights-hero, app-brand-page.brand-reference)) app-site-layout.figma-public .search input { width: auto; opacity: 1; text-align: center; direction: rtl; font-size: clamp(9px, .75vw, 14px); }
+  body:is(.is-home, :has(.products-hero, .insights-hero, app-brand-page.brand-reference)) app-site-layout.figma-public .figma-footer { min-height: clamp(137px, 12.5vw, 241px); }
+  .home-hero .quote.quote-figma { padding: clamp(10px, 1.12vw, 22px) clamp(10px, 1.5vw, 29px); }
+  .home-hero .quote-kicker { display: block; width: fit-content; font-size: clamp(8px, .59vw, 12px); line-height: 1.3; }
+  .home-hero .quote h2 { margin: 3px 0; font-size: clamp(15px, 1.47vw, 28px); line-height: 1.3; }
+  .home-hero .quote > p { margin: 4px 0 8px; font-size: clamp(8px, .73vw, 14px); line-height: 1.4; }
+  .home-hero .quote .formgrid { gap: clamp(4px, .46vw, 9px); }
+  .home-hero .quote .field { min-height: clamp(25px, 2.3vw, 44px); padding-inline: 8px; border-color: #e9b879; border-radius: 6px; background: #fffaf4; }
+  .home-hero .quote .field :is(input, textarea) { padding-block: 4px; font-size: clamp(10px, .78vw, 15px); }
+  .home-hero .field .ico { width: 14px; height: 14px; }
+  .home-hero .quote-delivery { font-size: clamp(9px, .72vw, 14px); line-height: 1.35; }
+  .home-hero .quote-delivery legend { margin-bottom: 4px; font-weight: 700; }
+  .home-hero .quote-delivery > div { gap: clamp(6px, 1.2vw, 23px); }
+  .home-hero .quote-delivery label { position: relative; min-height: clamp(19px, 1.67vw, 32px); padding: 1px 3px; border: 1px solid #e9b879; border-radius: 5px; }
+  .home-hero .quote-delivery input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .home-hero .quote-delivery label:focus-within { outline: 2px solid #28475f; }
+  .home-hero .quote .file-field { min-height: clamp(45px, 4.75vw, 91px); background: #f9f4eb; border-color: #e1caac; }
+  .home-hero .file-field > :is(app-icon, .file-label) { display: none; }
+  .home-hero .desktop-upload-copy { display: grid; justify-items: center; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
+  .home-hero .desktop-upload-copy strong { display: flex; align-items: center; gap: 5px; font-size: clamp(10px, .83vw, 16px); }
+  .home-hero .desktop-upload-copy small { color: #675849; font-size: clamp(8px, .65vw, 12px); }
+  .home-hero .quote .field-area textarea { min-height: clamp(25px, 2.25vw, 43px); height: clamp(25px, 2.25vw, 43px); }
+  .home-hero .quote .btn { min-height: clamp(26px, 2.16vw, 42px); padding: 2px 6px; margin: 0; border-radius: 6px; font-size: clamp(10px, .8vw, 15px); }
+  .home-hero .quote-submit-desktop { display: inline-flex; align-items: center; gap: 5px; }
+  .home-hero .quote-submit-mobile { display: none; }
+  .home-hero .quote .formnote { display: none; }
+}
+
+@media (max-width: 1100px) and (min-width: 761px) {
+  app-site-layout.figma-public .site-header .nav { gap: 9px; grid-template-columns: auto auto minmax(0, 1fr); }
+  app-site-layout.figma-public .site-header .figma-wordmark { font-size: 24px; }
+  app-site-layout.figma-public .figma-phone { display: none; }
+}
+@media (max-width: 760px) {
+  app-site-layout.figma-public .figma-phone-desktop { display: none; }
+  app-site-layout.figma-public .figma-phone-mobile { display: inline-flex; }
+  body:has(.figma-public) { --header-h: 45px; }
+  app-site-layout.figma-public .site-header { height: 45px; background: #fff !important; }
+  app-site-layout.figma-public .site-header .nav { grid-template-columns: auto minmax(0, 1fr); width: calc(100% - 24px); gap: 7px; }
+  app-site-layout.figma-public .site-header .figma-wordmark { grid-area: 1 / 1; font-size: 19px; font-weight: 500; }
+  app-site-layout.figma-public .figma-wordmark .reference-mobile-wordmark { color: inherit; }
+  app-site-layout.figma-public .figma-wordmark .reference-mobile-wordmark span { color: #f47c12; }
+  app-site-layout.figma-public .nav-actions { grid-area: 1 / 2; justify-content: stretch; flex-wrap: nowrap; gap: 7px; }
+  app-site-layout.figma-public .search { order: 0; flex: 1; width: 0; height: 34px; direction: ltr; background: #f9f3e7; }
+  app-site-layout.figma-public .search input { direction: rtl; text-align: center; font-size: 11px; }
+  app-site-layout.figma-public .nav-actions :is(.nav-account, .figma-quote-link), app-site-layout.figma-public .figma-links { display: none; }
+  app-site-layout.figma-public .figma-phone { font-size: 10px; }
+  app-site-layout.figma-public .figma-phone .ico { width: 22px; height: 22px; }
+  app-site-layout.figma-public .site-footer { color: #fff; background: #102d40; }
+  app-site-layout.figma-public .figma-footer { grid-template-columns: 1fr; gap: 22px; width: calc(100% - 48px); min-height: 789px; padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
+  app-site-layout.figma-public .figma-footer .figma-wordmark { color: #fff; }
+  .figma-mobile-only, .figma-footer-shortcuts { display: block; }
+  .figma-footer-brand .figma-mobile-only { display: inline; }
+  .figma-footer-shortcuts, .figma-footer-social { border-top: 1px solid #426071; padding-top: 14px; }
+  .figma-footer-shortcuts nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 12px; margin-top: 15px; }
+  .figma-footer-social .contact-channels { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .figma-footer-social .contact-channels > :is(a, .channel-disabled) { width: auto; height: 32px; color: #f9f3e7; background: #25495b; font-size: 11px; }
+  .figma-footer-social .contact-channels > :is(a, .channel-disabled) span { display: inline; }
+  .figma-footer-social .contact-channels :is(img, .ico) { display: none; }
+  .figma-footer-social small { margin-top: 14px; text-align: start; color: #a8bdc7; }
+  .contact-channels-labels { gap: 4px; }
+  .contact-channels-labels > :is(a, .channel-disabled) { flex-direction: column; min-height: 64px; font-size: 11px; gap: 3px; }
+  .contact-cards.contact-channels-labels { gap: 7px; }
+  .contact-cards.contact-channels-labels > :is(a, .channel-disabled) { min-height: 82px; gap: 3px; background: transparent; }
+  .contact-cards.contact-channels-labels img { width: 48px; max-width: 100%; height: 42px; }
+  .hero-quote.quote-figma { padding: 8px 12px 14px; color: #102d40; background: #fbf7f1; }
+  .hero-quote :is(.quote-kicker, h2, .quote-standard-lead, .quote-delivery-desktop, .formnote) { display: none; }
+  .hero-quote :is(.quote-mobile-lead, .quote-delivery-mobile) { display: block; }
+  .hero-quote > .quote-mobile-lead { margin: 4px 0 11px; color: #625952; font-size: 11px; line-height: 1.65; }
+  .hero-quote .formgrid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .hero-quote .field { min-width: 0; min-height: 42px; border-radius: 12px; }
+  .hero-quote .field :is(input, textarea) { padding-block: 4px; font-size: 13px; }
+  .hero-quote .field input:placeholder-shown, .hero-quote .field textarea:placeholder-shown { text-align: left; }
+  .hero-quote .quote-delivery { padding: 9px; border: 1px solid #ded5c9; border-radius: 13px; background: #fff; }
+  .hero-quote .quote-delivery legend { float: inline-start; width: 100%; padding: 0; }
+  .hero-quote .quote-delivery-mobile { display: flex; justify-content: space-between; align-items: start; width: 100%; min-height: 49px; padding: 2px 0; border: 0; background: transparent; color: #102d40; font-size: 14px; font-weight: 700; cursor: pointer; }
+  .hero-quote .quote-delivery-mobile span { color: #b65100; }
+  .hero-quote .quote-delivery div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 3px; clear: both; }
+  .hero-quote .quote-delivery .delivery-collapsed { display: none; }
+  .hero-quote .quote-delivery:has(.delivery-collapsed) .quote-delivery-mobile { min-height: 26px; }
+  .hero-quote .quote-delivery label { position: relative; display: grid; justify-items: center; gap: 4px; padding: 6px 1px; min-height: 69px; border: 1px solid #e4d8c8; border-radius: 10px; background: #fdfaf7; font-size: 10px; font-weight: 700; }
+  .hero-quote .quote-delivery label:has(input:checked) { border-color: #f47c12; background: #fff1e0; }
+  .hero-quote .quote-delivery label:nth-child(3) { order: -3; }
+  .hero-quote .quote-delivery label:nth-child(4) { order: -2; }
+  .hero-quote .quote-delivery label:nth-child(5) { order: -1; }
+  .hero-quote .quote-delivery label:nth-child(1) { order: 2; }
+  .hero-quote .quote-delivery input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+  .hero-quote .quote-delivery label:focus-within { outline: 2px solid #285168; }
+  .hero-quote .quote-channel-image { display: block; width: 28px; height: 28px; object-fit: contain; scale: 1.28; }
+  .hero-quote .file-field { display: block; min-height: 172px; padding: 10px; border-style: solid; }
+  .hero-quote .file-field > :is(.file-label, app-icon) { display: none; }
+  .hero-quote .mobile-upload-copy { display: grid; gap: 9px; }
+  .hero-quote .mobile-upload-copy strong { display: flex; align-items: center; gap: 6px; min-height: 30px; color: #102d40; font-size: 14px; }
+  .hero-quote .quote-dropzone { display: flex; justify-content: space-between; align-items: center; gap: 7px; min-height: 113px; padding: 10px; border: 1px solid #ded5c9; border-radius: 11px; background: #fdfaf7; }
+  .hero-quote .quote-dropzone small { min-width: 0; color: #625952; font-size: 10px; overflow-wrap: anywhere; }
+  .hero-quote .quote-dropzone b { display: flex; align-items: center; flex-shrink: 0; gap: 4px; font-size: 11px; color: #102d40; }
+  .hero-quote .field-area { min-height: 39px; }
+  .hero-quote .field-area > app-icon { display: none; }
+  .hero-quote .field-area textarea { min-height: 37px; height: 37px; resize: vertical; }
+  .hero-quote .formgrid .btn { min-height: 48px; margin: 0; border-radius: 12px; background: #f47c12; color: #25180d; font-size: 16px; }
+  .hero-quote .quote-submit-mobile { display: inline-flex; gap: 8px; align-items: center; }
+  app-site-layout.figma-public app-support-fab { display: none; }
+  .design-bottom {
+    display: grid; grid-template-columns: 1fr 1fr 1.32fr 1fr 1fr; align-items: center; gap: 6px;
+    position: fixed; z-index: 52; inset: auto 0 0; padding: 0 10px env(safe-area-inset-bottom);
+    min-height: 88px; border-radius: 30px 30px 0 0; background: #fdfdfd;
+  }
+  .design-bottom :is(a, button) { display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 60px; font-size: 10px; text-align: center; }
+  .design-bottom a { min-height: 64px; border: 1px solid #b9b5b0; border-radius: 23px; }
+  .design-bottom a[aria-current] { color: #98500d; }
+  .design-bottom button { min-height: 86px; border-radius: 50%; background: #ffa95d; border: 1px solid #bc793e; line-height: 1.9; cursor: pointer; }
+  .design-bottom .ico { width: 24px; height: 24px; }
+}
+@media print {
+  html:has(app-figma-article-page), body:has(app-figma-article-page) { background: white !important; }
+  app-site-layout:has(app-figma-article-page) > :is(app-header, app-footer, app-support-fab, .skip-link) { display: none; }
+  app-site-layout:has(app-figma-article-page) main#main { padding-top: 0; }
+}

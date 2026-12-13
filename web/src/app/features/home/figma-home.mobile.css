@@ -1,0 +1,25 @@
+@media (max-width: 760px) {
+  :host { padding-bottom: 0; }
+  .desktop-label, .catalog-desktop, .brand-initial, .carousel-button, .design-gallery, .design-articles { display: none; }
+  .design-wrap { width: 100%; padding-inline: 20px; }
+  .design-heading { align-items: center; margin-bottom: 14px; min-height: 46px; }
+  .design-heading h2 { color: #102d40; font-size: 20px; }
+  .design-heading h2::before { display: none; }
+  .design-heading a.mobile-label { display: inline-flex; color: #a64c00; font-size: 13px; font-weight: 700; }
+  .mobile-label { display: inline; }
+  .design-categories { margin-top: 0; padding-block: 18px 24px; }
+  .catalog-mobile { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px 6px; }
+  .catalog-mobile a { display: grid; grid-template-rows: 76px 1fr; align-items: center; justify-items: center; min-width: 0; min-height: 113px; padding: 4px 2px; text-align: center; font-size: 11px; color: #102d40; border-radius: 13px; border: 1px solid #24211e; }
+  .catalog-mobile img { width: 100%; height: 76px; object-fit: contain; }
+  .design-brands { margin-top: 0; padding-block: 12px 22px; background: #f9f3e7; }
+  .brand-strip { gap: 3px; padding: 2px; background: #fff; border-radius: 10px; }
+  .brand-strip a { flex-basis: calc((100% - 9px) / 4); min-height: 76px; text-align: center; font-size: 12px; background: #fff; border-radius: 9px; }
+  .brand-strip small { font-size: 9px; }
+  .mobile-brand-strip { display: flex; }
+  .design-benefits { display: block; padding-block: 14px 22px; margin-block: 0; border-radius: 0; color: #24211e; background: #f9f3e7; }
+  .benefits-copy h2 { font-size: 18px; margin-bottom: 16px; }
+  .benefits-copy p, .benefits-grid small { display: none; }
+  .benefits-grid { gap: 6px; }
+  .benefits-grid article { min-height: 105px; font-size: 11px; background: #fffaf3; border: 1px solid #eaddcb; }
+  .benefits-grid article span { width: 34px; height: 34px; background: #f9dfbb; }
+}

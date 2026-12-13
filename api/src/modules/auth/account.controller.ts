@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, HttpCode, Patch, Post, Res, UseGuards } from '@nestjs/common';
+import { BadRequestException, Body, Controller, Get, HttpCode, Patch, Post, Put, Res, UseGuards } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Throttle } from '@nestjs/throttler';
 import type { Response } from 'express';
@@ -12,6 +12,24 @@ import { SessionService } from './session.service.js';
 
 const profileSchema = z.object({ name: requiredText(100, 'لطفاً نام خود را وارد کنید.'), phone, company: text(150).default('') });
 const passwordSchema = z.object({ current: z.string().max(200), password });
+const customerPreferences = z.object({
+  type: z.enum(['personal', 'company']),
+  nationalId: text(20),
+  economicCode: text(20),
+  buyer: text(100),
+  companyPhone: text(30),
+  channels: z.array(z.enum(['واتساپ', 'تلگرام', 'جیمیل / ایمیل', 'اینستاگرام'])).max(4),
+  addresses: z.array(z.object({
+    id: z.uuid(),
+    label: requiredText(60, 'نام آدرس را وارد کنید.'),
+    name: requiredText(100, 'نام تحویل‌گیرنده را وارد کنید.'),
+    phone,
+    province: requiredText(60, 'استان را وارد کنید.'),
+    city: requiredText(60, 'شهر را وارد کنید.'),
+    address: requiredText(350, 'نشانی را کامل وارد کنید.'),
+    postalCode: text(10),
+  })).max(10),
+});
 
 /** Logged-in customer: profile and password. (Their inquiries: InquiriesController.) */
 @UseGuards(CustomerGuard)
@@ -27,6 +45,21 @@ export class AccountController {
     Object.assign(me, body);
     await me.save();
     return { user: toAccount(me) };
+  }
+
+  @Get('preferences')
+  preferences(@CurrentUser() me: UserDocument) {
+    return me.preferences ?? { type: 'personal', nationalId: '', economicCode: '', buyer: '', companyPhone: '', addresses: [], channels: [] };
+  }
+
+  @Put('preferences')
+  async savePreferences(@CurrentUser() me: UserDocument, @Body({ schema: customerPreferences }) body: z.infer<typeof customerPreferences>) {
+    if (new Set(body.addresses.map(({ id }) => id)).size !== body.addresses.length) {
+      throw new BadRequestException('شناسهٔ آدرس‌ها تکراری است.');
+    }
+    me.preferences = { ...body, channels: [...new Set(body.channels)] };
+    await me.save();
+    return me.preferences;
   }
 
   @Throttle({ default: { limit: 10, ttl: 900_000 } })

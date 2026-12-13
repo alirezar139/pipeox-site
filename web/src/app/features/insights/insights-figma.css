@@ -1,0 +1,72 @@
+:host { display: block; }
+.figma-insights {
+  --insights-unit: min(.0520833vw, 1px);
+  width: min(1415px, 73.7vw);
+  margin-inline: auto;
+  padding-block: calc(81 * var(--insights-unit)) calc(264 * var(--insights-unit));
+}
+.figma-featured-article {
+  position: relative; display: grid; grid-template-columns: minmax(0, 52.8%) minmax(0, 1fr);
+  min-height: calc(444 * var(--insights-unit)); overflow: hidden;
+  border-radius: max(9px, calc(16 * var(--insights-unit))); background: #fff4e3;
+}
+.figma-featured-copy {
+  display: flex; flex-direction: column; align-items: flex-start;
+  padding: calc(29 * var(--insights-unit)) calc(34 * var(--insights-unit)) 0 calc(10 * var(--insights-unit));
+  color: #2b3e51;
+}
+.figma-featured-copy h2 { margin: 0 0 calc(26 * var(--insights-unit)); font-size: clamp(15px, 1.042vw, 20px); }
+.figma-featured-copy p { margin: 0 0 calc(20 * var(--insights-unit)); font-size: clamp(11px, .78125vw, 15px); line-height: 1.6; }
+.figma-study {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto;
+  min-width: calc(209 * var(--insights-unit)); min-height: max(28px, calc(39 * var(--insights-unit)));
+  padding-inline: calc(25 * var(--insights-unit)); border-radius: 999px;
+  background: #f5a141; color: #080808; font-size: clamp(13px, 1.042vw, 20px); font-weight: 700;
+}
+.figma-study span { font-size: 1.4em; line-height: 1; }
+.figma-featured-image {
+  position: absolute; inset: 0 auto 0 0; width: 52.65%; height: 100%; object-fit: cover;
+  clip-path: polygon(0 0, 87% 0, 63% 100%, 0 100%);
+}
+.figma-insights-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr;
+  gap: calc(50 * var(--insights-unit)) calc(32 * var(--insights-unit)); margin-top: calc(122 * var(--insights-unit));
+}
+.figma-insights-grid article {
+  display: grid; min-width: 0; min-height: calc(336 * var(--insights-unit));
+  padding: calc(20 * var(--insights-unit)) calc(16 * var(--insights-unit)) calc(13 * var(--insights-unit));
+  border: 1px solid #e8dfd3; border-radius: max(9px, calc(20 * var(--insights-unit)));
+  background: #fff; box-shadow: 0 calc(7 * var(--insights-unit)) calc(12 * var(--insights-unit)) #3022151a;
+}
+.figma-article-card { display: flex; flex-direction: column; min-width: 0; }
+.figma-article-card:hover h2 { color: #a75419; }
+.figma-card-media {
+  display: block; width: 100%; height: auto; aspect-ratio: 417 / 218; object-fit: cover;
+  border-radius: max(7px, calc(14 * var(--insights-unit))); background: #d0c6bd;
+}
+.figma-insights-grid h2 {
+  margin: calc(8 * var(--insights-unit)) calc(18 * var(--insights-unit));
+  color: #24211e; font-size: clamp(11px, .702vw, 13.5px); line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.figma-read-more {
+  display: flex; align-items: center; justify-content: space-between;
+  width: max(86px, calc(127 * var(--insights-unit))); min-height: 30px;
+  align-self: flex-end; margin-top: auto; margin-inline-end: calc(10 * var(--insights-unit));
+  color: #24211e; font-size: clamp(9px, .502vw, 10px); line-height: 1.2;
+}
+.figma-read-more span {
+  display: grid; place-items: center; width: max(20px, calc(30 * var(--insights-unit))); aspect-ratio: 1;
+  border-radius: 50%; background: #f9c58c; font-size: 16px; font-weight: 700;
+}
+@media (max-width: 760px) {
+  .figma-insights { width: calc(100% - 32px); padding-block: 24px 48px; }
+  .figma-featured-article { display: flex; flex-direction: column-reverse; }
+  .figma-featured-image { position: static; width: 100%; height: auto; aspect-ratio: 745 / 320; clip-path: none; }
+  .figma-featured-copy { padding: 18px; }
+  .figma-featured-copy h2, .figma-featured-copy p { margin-bottom: 12px; }
+  .figma-study { padding-inline: 14px; min-height: 38px; }
+  .figma-insights-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }
+  .figma-insights-grid article { padding: 8px; }
+  .figma-insights-grid h2 { margin: 7px 0; }
+}

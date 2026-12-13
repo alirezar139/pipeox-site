@@ -10,6 +10,9 @@ export interface Dashboard {
   subscribers: number;
   products: number;
   articles: number;
+  proformas: number;
+  byStatus: Partial<Record<InquiryStatus, number>>;
+  daily: { date: string; count: number }[];
   latest: { _id: string; name: string; category: string; status: InquiryStatus; createdAt: string }[];
 }
 
@@ -154,6 +157,11 @@ export class AdminApi {
   inquiries = (q: { status?: string; user?: string }) =>
     this.api.get<{ items: Inquiry[]; counts: Partial<Record<InquiryStatus, number>> }>('/api/admin/inquiries', q);
   updateInquiry = (id: string, body: { status: InquiryStatus; notes: string }) => this.api.patch(`/api/admin/inquiries/${id}`, body);
+  uploadProforma(id: string, file: File) {
+    const body = new FormData();
+    body.set('file', file);
+    return this.api.post(`/api/admin/inquiries/${id}/proforma`, body);
+  }
 
   products = () => this.api.get<Product[]>('/api/admin/products');
   product = (id: string) => this.api.get<Product>(`/api/admin/products/${id}`);

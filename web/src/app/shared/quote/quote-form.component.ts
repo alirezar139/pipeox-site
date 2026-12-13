@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
+import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { AuthStore } from '../../core/auth.store';
@@ -20,11 +21,13 @@ const ACCEPT = '.pdf,.xlsx,.xls,.docx,.doc,.csv,.jpg,.jpeg,.png';
 @Component({
   selector: 'app-quote-form',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, IconComponent, RouterLink, CaptchaComponent, TPipe, LinkPipe],
-  host: { class: 'quote glass', '[attr.id]': 'anchor() ? "contact" : null' },
+  imports: [FormsModule, IconComponent, RouterLink, CaptchaComponent, TPipe, LinkPipe, NgTemplateOutlet],
+  host: { class: 'quote glass', '[attr.id]': 'anchor() ? "contact" : null', '[class.quote-figma]': 'figma() || message()', '[class.quote-message]': 'message()', '[class.hero-quote]': 'hero()', '[class.brand-reference-quote]': 'brandReference()' },
   template: `
+    @if (figma() && !brandReference()) { <strong class="quote-kicker">درخواست پیش‌فاکتور</strong> }
     <h2>{{ title() }}</h2>
-    <p>{{ 'quote.lead' | t }}</p>
+    <p class="quote-standard-lead">{{ brandReference() || homeBanner() ? 'درخواست خود را در چند مرحله ثبت کنید تا کارشناسان ما در سریع‌ترین زمان با شما تماس بگیرند.' : message() ? 'برای راهنمایی خرید، پیگیری سفارش یا ثبت انتقاد و شکایت، موضوع و پیام خود را بنویسید. همهٔ فیلدها الزامی‌اند.' : ('quote.lead' | t) }}</p>
+    @if (hero()) { <p class="quote-mobile-lead">مشخصات درخواست خود را تکمیل کنید تا پیش‌فاکتور در کوتاه‌ترین زمان برای شما ارسال شود.</p> }
 
     @if (sent()) {
       <div class="quote-done" role="status">
@@ -37,12 +40,40 @@ const ACCEPT = '.pdf,.xlsx,.xls,.docx,.doc,.csv,.jpg,.jpeg,.png';
       <form class="formgrid" (ngSubmit)="submit()" novalidate>
         <label class="field" [class.invalid]="error()?.field === 'name'">
           <app-icon name="user" />
-          <input name="name" [(ngModel)]="name" required maxlength="100" autocomplete="name" [placeholder]="'quote.name' | t" [attr.aria-label]="'quote.name' | t" [attr.aria-invalid]="error()?.field === 'name' || null">
+          <input name="name" [(ngModel)]="name" required maxlength="100" autocomplete="name" [placeholder]="(mobileLayout() ? '* ' : '') + ('quote.name' | t)" [attr.aria-label]="'quote.name' | t" [attr.aria-invalid]="error()?.field === 'name' || null">
         </label>
         <label class="field" [class.invalid]="error()?.field === 'phone'">
           <app-icon name="phone" />
-          <input name="phone" [(ngModel)]="phone" required type="tel" inputmode="tel" maxlength="30" autocomplete="tel" [placeholder]="'quote.phone' | t" [attr.aria-label]="'quote.phone' | t" [attr.aria-invalid]="error()?.field === 'phone' || null">
+          <input name="phone" [(ngModel)]="phone" required type="tel" inputmode="tel" maxlength="30" autocomplete="tel" [placeholder]="brandReference() ? 'شماره موبایل' : (mobileLayout() ? '* ' : '') + ('quote.phone' | t)" [attr.aria-label]="'quote.phone' | t" [attr.aria-invalid]="error()?.field === 'phone' || null">
         </label>
+        @if (message()) {
+          <label class="field"><app-icon name="mail" /><input name="email" type="email" [(ngModel)]="replyEmail" maxlength="190" placeholder="ایمیل" aria-label="ایمیل" autocomplete="email"></label>
+          <label class="field"><app-icon name="list" /><input name="subject" [(ngModel)]="subject" required maxlength="100" placeholder="موضوع پیام" aria-label="موضوع پیام"></label>
+        } @else if (figma()) {
+          <fieldset class="quote-delivery">
+            <legend>
+              <span class="quote-delivery-desktop">{{ brandReference() || homeBanner() ? '⌁ ' : '' }}پیش‌فاکتور از چه طریقی برایتان ارسال شود؟</span>
+              <button type="button" class="quote-delivery-mobile" [attr.aria-expanded]="methodsOpen()" (click)="methodsOpen.set(!methodsOpen())">انتخاب پیام‌رسان <span aria-hidden="true">{{ methodsOpen() ? '⌃' : '⌄' }}</span></button>
+            </legend>
+            <div [class.delivery-collapsed]="!methodsOpen()">
+              @for (method of methods; track method.name) {
+                <label>
+                  <input type="radio" name="delivery" [value]="method.name" [ngModel]="selectedDelivery()" (ngModelChange)="delivery.set($event)" [attr.aria-label]="mobileLayout() ? method.mobileName : method.name">
+                  @if (hero()) {
+                    <img class="quote-channel-image" [src]="'/assets/img/figma-home/contact-' + method.icon + '.webp'" alt="" width="28" height="28">
+                  }
+                  <span>{{ mobileLayout() ? method.mobileName : method.name }}</span>
+                </label>
+              }
+            </div>
+          </fieldset>
+          @if (delivery() && (!mobileLayout() || delivery() !== 'واتساپ')) {
+            <label class="field quote-recipient">
+              <app-icon name="user" />
+              <input name="recipient" [(ngModel)]="recipient" maxlength="100" placeholder="شماره یا شناسهٔ دریافت پیش‌فاکتور" aria-label="شماره یا شناسهٔ دریافت پیش‌فاکتور">
+            </label>
+          }
+        } @else {
         <label class="field">
           <app-icon name="list" />
           <select name="category" [(ngModel)]="category" [attr.aria-label]="'quote.category' | t">
@@ -51,23 +82,50 @@ const ACCEPT = '.pdf,.xlsx,.xls,.docx,.doc,.csv,.jpg,.jpeg,.png';
             <option [value]="'quote.projectSupply' | t">{{ 'quote.projectSupply' | t }}</option>
           </select>
         </label>
+        }
+        @if (figma()) { <ng-container [ngTemplateOutlet]="attachment" /> }
         <label class="field field-area">
           <app-icon name="doc" />
-          <textarea name="details" [(ngModel)]="details" rows="3" maxlength="3000" [attr.aria-label]="'quote.details' | t"
-            [placeholder]="'quote.detailsHint' | t"></textarea>
+          <textarea name="details" [(ngModel)]="details" rows="3" [attr.maxlength]="message() ? 2700 : figma() ? 2800 : 3000"
+            [attr.aria-label]="message() ? 'متن پیام' : ('quote.details' | t)" [placeholder]="message() ? 'متن پیام' : mobileLayout() ? 'توضیحات' : figma() ? 'توضیحات (اختیاری)' : ('quote.detailsHint' | t)"></textarea>
         </label>
-        <label class="field file-field" [class.has-file]="file()" [class.invalid]="error()?.field === 'attachment'">
-          <app-icon name="clip" />
-          <input type="file" [accept]="accept" (change)="pick($event)">
-          <span class="file-label">{{ file()?.name ?? ('quote.attach' | t) }}</span>
-        </label>
+        @if (!figma() && !message()) { <ng-container [ngTemplateOutlet]="attachment" /> }
+        <ng-template #attachment>
+          <label class="field file-field" [class.has-file]="file()" [class.invalid]="error()?.field === 'attachment'">
+            <input type="file" [accept]="accept" (change)="pick($event)">
+            @if (brandReference()) {
+              <strong class="reference-upload-title">بارگذاری فایل</strong>
+              <span class="reference-upload-detail"><app-icon name="cloud-upload" /><small>{{ file()?.name ?? 'فایل PDF، اکسل یا تصویر را انتخاب کنید' }}</small></span>
+            } @else {
+              <app-icon name="clip" />
+              <span class="file-label">{{ file()?.name ?? ('quote.attach' | t) }}</span>
+              @if (hero()) {
+                <span class="mobile-upload-copy">
+                  <strong><app-icon name="clip" /> بارگذاری فایل</strong>
+                  <span class="quote-dropzone"><small>{{ file()?.name ?? 'انتخاب یا کشیدن فایل به اینجا' }}</small><b><app-icon name="folder" /> انتخاب فایل</b></span>
+                </span>
+                <span class="desktop-upload-copy"><strong><app-icon name="cloud-upload" /> بارگذاری فایل</strong><small>{{ file()?.name ?? 'فایل PDF، اکسل یا تصویر را انتخاب کنید' }}</small></span>
+              }
+            }
+          </label>
+        </ng-template>
         <div class="hp" aria-hidden="true"><label>Website <input name="website" [(ngModel)]="website" tabindex="-1" autocomplete="off"></label></div>
-        <app-captcha [invalid]="error()?.field === 'captcha'" />
+        @if (!(brandReference() || hero()) || showCaptcha()) {
+          @if (brandReference() || hero()) { <p class="reference-captcha-note" role="status">برای ارسال درخواست، کد امنیتی را وارد کنید.</p> }
+          <app-captcha [invalid]="error()?.field === 'captcha'" />
+        }
         <button class="btn btn-block" type="submit" [disabled]="busy()">
-          <app-icon name="send" /><span>{{ (busy() ? 'quote.sending' : 'quote.send') | t }}</span>
+          @if (brandReference() && !busy()) {
+            <span>ارسال درخواست پیش فاکتور</span><app-icon name="arrow" />
+          } @else if (homeBanner() && !busy()) {
+            <span class="quote-submit-desktop">ارسال درخواست پیش‌فاکتور <app-icon name="arrow" /></span>
+            <span class="quote-submit-mobile"><app-icon name="send-outline" /> {{ 'quote.send' | t }}</span>
+          } @else {
+            <app-icon [name]="mobileLayout() ? 'send-outline' : 'send'" /><span>{{ message() && !busy() ? 'ارسال پیام' : ((busy() ? 'quote.sending' : 'quote.send') | t) }}</span>
+          }
         </button>
       </form>
-      <div class="formnote">{{ 'quote.fileNote' | t }}</div>
+      @if (!message() && !brandReference()) { <div class="formnote">{{ 'quote.fileNote' | t }}</div> }
       @if (error(); as e) { <div class="status" data-type="error" role="alert">{{ e.message }}</div> }
     }
   `,
@@ -83,6 +141,11 @@ export class QuoteFormComponent {
   readonly products = input<Product[]>([]);
   /** Gives the card id="contact" (target of in-page links). */
   readonly anchor = input(false);
+  readonly figma = input(false);
+  readonly message = input(false);
+  readonly hero = input(false);
+  readonly homeBanner = input(false);
+  readonly brandReference = input(false);
 
   protected readonly title = computed(() => this.heading() ?? this.i18n.t('quote.title'));
   protected readonly accept = ACCEPT;
@@ -91,14 +154,40 @@ export class QuoteFormComponent {
   protected readonly phone = signal('');
   protected readonly category = signal('');
   protected readonly details = signal('');
+  protected readonly methods = [
+    { name: 'بله', mobileName: 'بله', icon: 'bale' },
+    { name: 'روبیکا', mobileName: 'روبیکا', icon: 'rubika' },
+    { name: 'واتساپ', mobileName: 'واتساپ', icon: 'whatsapp' },
+    { name: 'تلگرام', mobileName: 'تلگرام', icon: 'telegram' },
+    { name: 'Gmail', mobileName: 'جیمیل', icon: 'gmail' },
+  ];
+  protected readonly mobileLayout = signal(false);
+  protected readonly methodsOpen = signal(true);
+  protected readonly delivery = signal('');
+  protected readonly selectedDelivery = computed(() => this.delivery() || (this.mobileLayout() ? 'واتساپ' : ''));
+  protected readonly recipient = signal('');
+  protected readonly replyEmail = signal('');
+  protected readonly subject = signal('');
   protected readonly website = signal('');
   protected readonly file = signal<File | null>(null);
   protected readonly busy = signal(false);
   protected readonly sent = signal(false);
   protected readonly error = signal<ApiError | null>(null);
+  protected readonly showCaptcha = signal(false);
   private readonly captcha = viewChild(CaptchaComponent);
 
   constructor() {
+    const doc = inject(DOCUMENT);
+    const destroy = inject(DestroyRef);
+    afterNextRender(() => {
+      if (!this.hero()) return;
+      const viewport = doc.defaultView?.matchMedia('(max-width: 760px)');
+      if (!viewport) return;
+      const sync = () => this.mobileLayout.set(viewport.matches);
+      sync();
+      viewport.addEventListener('change', sync);
+      destroy.onDestroy(() => viewport.removeEventListener('change', sync));
+    });
     effect(() => this.category.set(this.selectedProduct()));
     effect(() => {
       const u = this.auth.user();
@@ -116,15 +205,33 @@ export class QuoteFormComponent {
   }
 
   async submit() {
+    if (this.busy()) return;
     const phoneDigits = toAsciiDigits(this.phone()).replace(/\D/g, '');
     if (this.name().trim().length < 2) return this.error.set({ statusCode: 400, message: this.i18n.t('quote.needName'), field: 'name' });
     if (phoneDigits.length < 8) return this.error.set({ statusCode: 400, message: this.i18n.t('quote.badPhone'), field: 'phone' });
+    if (this.message()) {
+      if (!this.subject().trim() || !this.details().trim()) {
+        return this.error.set({ statusCode: 400, message: 'موضوع و متن پیام را وارد کنید.' });
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(this.replyEmail().trim())) {
+        return this.error.set({ statusCode: 400, message: 'آدرس ایمیل معتبر وارد کنید.' });
+      }
+    }
+    if ((this.brandReference() || this.hero()) && !this.showCaptcha()) {
+      this.error.set(null);
+      this.showCaptcha.set(true);
+      return;
+    }
 
     const data = new FormData();
     data.set('name', this.name());
     data.set('phone', this.phone());
-    data.set('category', this.category());
-    data.set('details', this.details());
+    data.set('category', this.message() ? this.subject().trim() : this.category());
+    const delivery = this.figma() && this.selectedDelivery();
+    const recipient = this.recipient().trim();
+    data.set('details', this.message() && this.replyEmail().trim() ? 'ایمیل پاسخ: ' + this.replyEmail().trim() + '\n' + this.details() : delivery
+      ? `روش دریافت پیش‌فاکتور: ${delivery}${recipient ? ' — ' + recipient : ''}\n${this.details()}`
+      : this.details());
     data.set('page', location.pathname);
     data.set('website', this.website());
     const cap = this.captcha()?.fields();
@@ -153,6 +260,11 @@ export class QuoteFormComponent {
   reset() {
     this.details.set('');
     this.file.set(null);
+    this.delivery.set('');
+    this.recipient.set('');
+    this.subject.set('');
+    this.replyEmail.set('');
+    this.showCaptcha.set(false);
     this.sent.set(false);
   }
 }

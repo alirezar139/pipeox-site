@@ -8,8 +8,8 @@ import type { Account, ApiError } from '../../core/models';
 import { SeoService } from '../../core/seo.service';
 import { CaptchaComponent } from '../../shared/captcha.component';
 import { IconComponent } from '../../shared/icon.component';
-import { PageHeroComponent } from '../../shared/page-hero.component';
 import { PasswordToggleComponent } from '../../shared/password-toggle.component';
+import { AuthFrameComponent } from './auth-frame.component';
 
 /** Only same-site paths after login (no open redirects); default: the account page in the current language. */
 const safeNext = (next: string | undefined, fallback: string) => (next && /^\/(?![/\\])/.test(next) ? next : fallback);
@@ -42,18 +42,17 @@ abstract class FormPage {
   protected bad = (field: string) => this.error()?.field === field || null;
 }
 
-const SHARED = [FormsModule, RouterLink, IconComponent, PageHeroComponent, CaptchaComponent, PasswordToggleComponent, TPipe, LinkPipe];
+const SHARED = [FormsModule, RouterLink, IconComponent, AuthFrameComponent, CaptchaComponent, PasswordToggleComponent, TPipe, LinkPipe];
 
 @Component({
   selector: 'app-login-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: SHARED,
   template: `
-    <app-page-hero [heading]="'acc.hero' | t" [eyebrow]="'eb.account' | t" [lead]="'acc.heroLead' | t" />
-    <section class="section section-tight">
-      <div class="wrap auth-wrap">
+    <app-auth-frame [heading]="'acc.hero' | t" [lead]="'acc.heroLead' | t">
         <form class="auth-card glass" (ngSubmit)="submit()" novalidate>
-          <h2>{{ 'acc.login' | t }}</h2>
+          @if (i18n.lang() === 'fa') { <h1>{{ 'acc.login' | t }}</h1> }
+          @else { <h2>{{ 'acc.login' | t }}</h2> }
           @if (reason() === 'idle' && !error()) { <p class="notice notice-ok" role="status">{{ 'acc.idle' | t }}</p> }
           @if (error(); as e) { <p class="notice notice-error" role="alert">{{ e.message }}</p> }
           <label class="field"><app-icon name="user" /><input name="login" [(ngModel)]="login" dir="ltr" [placeholder]="'acc.emailOrUser' | t" [attr.aria-label]="'acc.emailOrUser' | t" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="190" required></label>
@@ -65,8 +64,7 @@ const SHARED = [FormsModule, RouterLink, IconComponent, PageHeroComponent, Captc
             <span>{{ 'acc.noAccount' | t }} <a [routerLink]="'/account/register' | link" [queryParams]="{ next: next() }">{{ 'acc.registerLink' | t }}</a></span>
           </div>
         </form>
-      </div>
-    </section>
+    </app-auth-frame>
   `,
 })
 export class LoginPage extends FormPage {
@@ -103,11 +101,10 @@ export class LoginPage extends FormPage {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: SHARED,
   template: `
-    <app-page-hero [heading]="'acc.registerHero' | t" [eyebrow]="'eb.account' | t" [lead]="'acc.registerLead' | t" />
-    <section class="section section-tight">
-      <div class="wrap auth-wrap">
+    <app-auth-frame [heading]="'acc.registerHero' | t" [lead]="'acc.registerLead' | t">
         <form class="auth-card glass" (ngSubmit)="submit()" novalidate>
-          <h2>{{ 'acc.register' | t }}</h2>
+          @if (i18n.lang() === 'fa') { <h1>{{ 'acc.register' | t }}</h1> }
+          @else { <h2>{{ 'acc.register' | t }}</h2> }
           @if (error(); as e) { <p class="notice notice-error" role="alert">{{ e.message }}</p> }
           <label class="field"><app-icon name="user" /><input name="name" [(ngModel)]="f.name" [placeholder]="'quote.name' | t" [attr.aria-label]="'quote.name' | t" autocomplete="name" maxlength="100" required [attr.aria-invalid]="bad('name')"></label>
           <label class="field"><app-icon name="mail" /><input type="email" name="email" [(ngModel)]="f.email" dir="ltr" [placeholder]="'acc.email' | t" [attr.aria-label]="'acc.email' | t" autocomplete="email" maxlength="190" required [attr.aria-invalid]="bad('email')"></label>
@@ -117,10 +114,9 @@ export class LoginPage extends FormPage {
           <div class="hp" aria-hidden="true"><label>Website <input name="website" [(ngModel)]="f.website" tabindex="-1" autocomplete="off"></label></div>
           <app-captcha [invalid]="!!bad('captcha')" />
           <button class="btn btn-block" type="submit" [disabled]="busy()"><span>{{ (busy() ? 'acc.creating' : 'acc.create') | t }}</span></button>
-          <div class="auth-links"><span>{{ 'acc.haveAccount' | t }} <a [routerLink]="'/account/login' | link">{{ 'acc.loginLink' | t }}</a></span></div>
+          <div class="auth-links"><span>{{ 'acc.haveAccount' | t }} <a [routerLink]="'/account/login' | link" [queryParams]="{ next: next() }">{{ 'acc.loginLink' | t }}</a></span></div>
         </form>
-      </div>
-    </section>
+    </app-auth-frame>
   `,
 })
 export class RegisterPage extends FormPage {
@@ -144,13 +140,12 @@ export class RegisterPage extends FormPage {
 @Component({
   selector: 'app-forgot-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RouterLink, IconComponent, PageHeroComponent, CaptchaComponent, TPipe, LinkPipe],
+  imports: [FormsModule, RouterLink, IconComponent, AuthFrameComponent, CaptchaComponent, TPipe, LinkPipe],
   template: `
-    <app-page-hero [heading]="'acc.forgotHero' | t" [eyebrow]="'eb.account' | t" />
-    <section class="section section-tight">
-      <div class="wrap auth-wrap">
+    <app-auth-frame [heading]="'acc.forgotHero' | t">
         <form class="auth-card glass" (ngSubmit)="submit()" novalidate>
-          <h2>{{ 'acc.forgotHero' | t }}</h2>
+          @if (i18n.lang() === 'fa') { <h1>{{ 'acc.forgotHero' | t }}</h1> }
+          @else { <h2>{{ 'acc.forgotHero' | t }}</h2> }
           @if (done(); as d) {
             @if (d.emailEnabled) {
               <p class="notice notice-ok">{{ 'acc.forgotSent' | t }}</p>
@@ -166,8 +161,7 @@ export class RegisterPage extends FormPage {
           }
           <div class="auth-links"><a [routerLink]="'/account/login' | link">{{ 'acc.backToLogin' | t }}</a></div>
         </form>
-      </div>
-    </section>
+    </app-auth-frame>
   `,
 })
 export class ForgotPage extends FormPage {
@@ -189,13 +183,12 @@ export class ForgotPage extends FormPage {
 @Component({
   selector: 'app-reset-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RouterLink, IconComponent, PageHeroComponent, PasswordToggleComponent, TPipe, LinkPipe],
+  imports: [FormsModule, RouterLink, IconComponent, AuthFrameComponent, PasswordToggleComponent, TPipe, LinkPipe],
   template: `
-    <app-page-hero [heading]="'acc.resetHero' | t" [eyebrow]="'eb.account' | t" />
-    <section class="section section-tight">
-      <div class="wrap auth-wrap">
+    <app-auth-frame [heading]="'acc.resetHero' | t">
         <form class="auth-card glass" (ngSubmit)="submit()" novalidate>
-          <h2>{{ 'acc.resetTitle' | t }}</h2>
+          @if (i18n.lang() === 'fa') { <h1>{{ 'acc.resetTitle' | t }}</h1> }
+          @else { <h2>{{ 'acc.resetTitle' | t }}</h2> }
           @if (!token()) {
             <p class="notice notice-error">{{ 'acc.resetInvalid' | t }}</p>
             <div class="auth-links"><a [routerLink]="'/account/forgot' | link">{{ 'acc.newLink' | t }}</a></div>
@@ -205,8 +198,7 @@ export class ForgotPage extends FormPage {
             <button class="btn btn-block" type="submit" [disabled]="busy()"><span>{{ 'acc.savePassword' | t }}</span></button>
           }
         </form>
-      </div>
-    </section>
+    </app-auth-frame>
   `,
 })
 export class ResetPage extends FormPage {

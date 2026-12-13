@@ -1,0 +1,38 @@
+@media (max-width: 760px) {
+  .brand-mobile-only { display: block; }
+  .brand-desktop-only, .brand-lead, .brand-hero::after, .brand-intro img, .brand-actions img, .brand-quote, .reference-gallery { display: none; }
+  .brand-tagline { display: grid; place-items: center; min-height: 38px; margin: 0; padding-inline: 12px; color: #102d40; font-size: 13px; text-align: center; }
+  .brand-hero img { display: block; height: auto; aspect-ratio: 390 / 180; }
+  .brand-content { display: flex; flex-direction: column; width: 100%; padding-bottom: 0; color: #263947; background: #f9f3e7; }
+  .brand-content > section { margin: 0; border-radius: 0; }
+  .brand-content.brand-directory { padding: 22px; }
+
+  .brand-intro { display: block; order: -1; min-height: 220px; padding: 30px 23px 20px; }
+  .brand-intro h1, .brand-buy h2, .mobile-gallery h2 { min-height: 40px; margin: 0; color: #102d40; font-size: 19px; line-height: 1.65; }
+  .brand-intro .brand-mobile-description { margin: 18px 0 0; font-size: 13px; line-height: 2.1; }
+
+  .brand-actions { display: block; min-height: 190px; padding: 12px 23px 13px; }
+  .brand-actions h2 { min-height: 36px; margin: 0 0 10px; text-align: center; font-size: 17px; }
+  .brand-actions div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .brand-actions a {
+    display: grid; grid-template-rows: 30px 25px 30px; justify-items: center; align-items: center;
+    gap: 7px; min-height: 119px; padding: 10px 14px; background: #fff; color: inherit; font-size: 12px; text-align: center;
+  }
+  .brand-actions app-icon { font-size: 20px; }
+  .brand-download-label { display: grid; place-items: center; width: 100%; min-height: 30px; padding: 2px; border-radius: 6px; background: #263947; color: #fff; font-size: 11px; font-weight: 500; }
+  .brand-catalog .brand-download-label { background: #f47c12; color: #23170d; }
+
+  .brand-buy { display: block; min-height: 230px; padding: 14px 18px; background: #efe7dc; }
+  .brand-buy ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; margin: 9px 0; padding: 0; list-style: none; }
+  .brand-buy li { display: grid; justify-items: center; align-content: center; gap: 5px; min-height: 98px; padding: 4px; border-radius: 12px; background: #d5ccc1; text-align: center; font-size: 10px; }
+  .brand-buy app-icon { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: white; font-size: 15px; }
+  .brand-buy p { margin: 0; padding-inline: 6px; font-size: 11px; line-height: 1.9; }
+
+  .mobile-gallery { padding: 24px 23px 30px; }
+  .mobile-gallery-grid { direction: ltr; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+  .mobile-gallery-grid a { display: block; overflow: hidden; border: 1px solid #e6dcd0; border-radius: 12px; background: white; }
+  .mobile-gallery-grid img { display: block; width: 100%; aspect-ratio: 166 / 144; object-fit: cover; }
+  .mobile-gallery-grid.single-photo { grid-template-columns: 1fr; }
+  .mobile-gallery-grid.single-photo img { aspect-ratio: 390 / 180; }
+  .mobile-gallery-toggle { display: block; width: 100%; min-height: 43px; margin-top: 12px; border: 0; border-radius: 9px; background: #e7dccd; color: #102d40; font-size: 13px; cursor: pointer; }
+}

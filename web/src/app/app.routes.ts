@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
-import { CanActivateFn, Router, Routes } from '@angular/router';
+import { ActivatedRouteSnapshot, CanActivateFn, Router, Routes } from '@angular/router';
 import { AuthStore } from './core/auth.store';
+import { useResponseStatus } from './core/http-status';
 import { I18n, type Lang } from './core/i18n';
 import { SiteStore } from './core/site.store';
 import {
@@ -40,6 +41,21 @@ const SITE_PAGES: Routes = [
     loadComponent: () => import('./features/products/product-detail.page').then((m) => m.ProductDetailPage),
     resolve: { product: productResolver, products: productsResolver },
   },
+  { path: 'brands', loadComponent: () => import('./features/products/brand.page').then((m) => m.BrandPage) },
+  {
+    path: 'brands/:slug',
+    loadComponent: () => import('./features/products/brand.page').then((m) => m.BrandPage),
+    resolve: {
+      design: async (route: ActivatedRouteSnapshot) => {
+        const status = useResponseStatus();
+        const { BRAND_DESIGNS } = await import('./features/products/brand-designs');
+        const slug = route.paramMap.get('slug') ?? '';
+        if (Object.hasOwn(BRAND_DESIGNS, slug)) return BRAND_DESIGNS[slug];
+        status(404);
+        return null;
+      },
+    },
+  },
   {
     path: 'insights',
     loadComponent: () => import('./features/insights/insights.page').then((m) => m.InsightsPage),
@@ -69,7 +85,15 @@ const SITE_PAGES: Routes = [
 ];
 
 /** The public site, once per language: / (Persian), /en (English), /de (German). */
-const site = (lang: Lang) => ({ path: lang === 'fa' ? '' : lang, component: SiteLayoutComponent, data: { lang }, canActivate: [enterLang], children: SITE_PAGES });
+const figmaArticleRoutes: Routes = ['heating-system-maintenance', 'building-energy-efficiency'].map((slug) => ({
+  path: 'insights/' + slug,
+  data: { slug },
+  loadComponent: () => import('./features/insights/figma-article.page').then((m) => m.FigmaArticlePage),
+}));
+const site = (lang: Lang) => ({
+  path: lang === 'fa' ? '' : lang, component: SiteLayoutComponent, data: { lang }, canActivate: [enterLang],
+  children: lang === 'fa' ? [...figmaArticleRoutes, ...SITE_PAGES] : SITE_PAGES,
+});
 
 export const routes: Routes = [
   {

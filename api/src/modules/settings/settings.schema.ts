@@ -8,6 +8,7 @@ import { text } from '../../common/utils/text.js';
  */
 const ICONS = ['trophy', 'check-circle', 'users-solid', 'users', 'headset', 'gear', 'shield', 'doc', 'list', 'phone', 'mail', 'calendar', 'send', 'user'] as const;
 const icon = z.enum(ICONS).catch('check-circle');
+const contactLink = z.string().max(250).regex(/^$|^https:\/\/[^\s]+$/, 'لینک تماس باید با https:// شروع شود.').optional();
 
 export const settingsSchema = z.object({
   site: z.object({
@@ -21,6 +22,9 @@ export const settingsSchema = z.object({
     phone: text(40),
     email: z.string().max(150).regex(/^$|^[^\s@]+@[^\s@]+\.[^\s@]+$/, 'ایمیل تماس معتبر نیست.'),
     whatsapp: text(40),
+    telegram: contactLink,
+    rubika: contactLink,
+    bale: contactLink,
     address: text(300),
     hours: text(150),
   }),

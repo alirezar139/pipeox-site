@@ -3,17 +3,21 @@ import { RouterLink } from '@angular/router';
 import { FaDatePipe } from '../../core/format';
 import type { ArticleSummary, Product } from '../../core/models';
 import { SeoService } from '../../core/seo.service';
-import { LinkPipe, TPipe } from '../../core/i18n';
+import { I18n, LinkPipe, TPipe } from '../../core/i18n';
 import { SiteStore } from '../../core/site.store';
 import { IconComponent } from '../../shared/icon.component';
 import { CountUpDirective, GlowDirective, RevealDirective } from '../../shared/motion.directives';
+import { FigmaHomeComponent } from './figma-home.component';
 
 /** Homepage — 1:1 with design/mockup-home.png (1536px reference). Artwork is cut from the mockup. */
 @Component({
   selector: 'app-home-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, IconComponent, RevealDirective, CountUpDirective, GlowDirective, FaDatePipe, TPipe, LinkPipe],
+  imports: [RouterLink, IconComponent, RevealDirective, CountUpDirective, GlowDirective, FaDatePipe, TPipe, LinkPipe, FigmaHomeComponent],
   template: `
+    @if (i18n.lang() === 'fa') {
+      <app-figma-home [articles]="data().articles" />
+    } @else {
     <section class="hero">
       <div class="hero-photo" aria-hidden="true">
         <img src="/assets/img/home/hero-pipes.jpg" alt="" width="1490" height="856" fetchpriority="high">
@@ -112,14 +116,16 @@ import { CountUpDirective, GlowDirective, RevealDirective } from '../../shared/m
         </article>
       </div>
     </section>
+    }
   `,
 })
 export class HomePage {
   /** From the route resolver (home.routes). */
-  readonly data = input.required<{ products: Product[]; latest: ArticleSummary | null }>();
+  readonly data = input.required<{ products: Product[]; articles: ArticleSummary[] }>();
+  protected readonly i18n = inject(I18n);
   protected readonly s = inject(SiteStore).settings;
   protected readonly orbit = computed(() => this.data().products.filter((p) => p.orbit));
-  protected readonly latest = computed(() => this.data().latest);
+  protected readonly latest = computed(() => this.data().articles[0] ?? null);
 
   constructor() {
     const seo = inject(SeoService);

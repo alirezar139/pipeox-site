@@ -50,8 +50,8 @@ export const articleResolver: ResolveFn<Article | null> = async (route) => {
 
 export const projectsResolver: ResolveFn<Project[]> = () => orEmpty(inject(ApiService).projects());
 
-export const homeResolver: ResolveFn<{ products: Product[]; latest: ArticleSummary | null }> = async () => {
+export const homeResolver: ResolveFn<{ products: Product[]; articles: ArticleSummary[] }> = async () => {
   const api = inject(ApiService);
-  const [products, latest] = await Promise.all([orEmpty(api.products()), orEmpty(api.articles(1))]);
-  return { products, latest: latest[0] ?? null };
+  const [products, articles] = await Promise.all([orEmpty(api.products()), orEmpty(api.articles(3))]);
+  return { products, articles };
 };

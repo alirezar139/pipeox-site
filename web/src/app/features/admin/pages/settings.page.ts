@@ -85,6 +85,9 @@ const ICON_LABELS: Record<string, string> = {
           <label class="adm-field"><span class="adm-label">تلفن</span><input class="adm-input" name="phone" [(ngModel)]="s.contact.phone" dir="ltr" placeholder="021-12345678"></label>
           <label class="adm-field"><span class="adm-label">ایمیل</span><input class="adm-input" type="email" name="email" [(ngModel)]="s.contact.email" dir="ltr"></label>
           <label class="adm-field"><span class="adm-label">واتساپ (با کد کشور)</span><input class="adm-input" name="whatsapp" [(ngModel)]="s.contact.whatsapp" dir="ltr" placeholder="989121234567"></label>
+          <label class="adm-field"><span class="adm-label">پیوند تلگرام</span><input class="adm-input" type="url" name="telegram" [(ngModel)]="s.contact.telegram" dir="ltr"></label>
+          <label class="adm-field"><span class="adm-label">پیوند روبیکا</span><input class="adm-input" type="url" name="rubika" [(ngModel)]="s.contact.rubika" dir="ltr"></label>
+          <label class="adm-field"><span class="adm-label">پیوند بله</span><input class="adm-input" type="url" name="bale" [(ngModel)]="s.contact.bale" dir="ltr"></label>
           <label class="adm-field"><span class="adm-label">ساعات پاسخ‌گویی</span><input class="adm-input" name="hours" [(ngModel)]="s.contact.hours" placeholder="شنبه تا چهارشنبه ۸ تا ۱۷"></label>
           <label class="adm-field adm-wide"><span class="adm-label">نشانی</span><input class="adm-input" name="address" [(ngModel)]="s.contact.address"></label>
           <p class="adm-hint adm-wide">موارد خالی در سایت نمایش داده نمی‌شوند.</p>

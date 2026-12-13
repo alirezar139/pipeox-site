@@ -1,12 +1,16 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthStore } from '../core/auth.store';
 import { CartStore } from '../core/cart.store';
 import { FaNumPipe } from '../core/format';
 import { I18n, LANG_LIST, LANG_META, LinkPipe, TPipe, type Lang } from '../core/i18n';
+import { SiteStore } from '../core/site.store';
+import { BRAND_LINKS, brandPath } from '../features/products/brand-paths';
+import { FIGMA_CATEGORIES } from '../features/products/figma-categories';
 import { IconComponent } from '../shared/icon.component';
 import { LogoComponent } from './logo.component';
 import { HEADER_NAV } from './nav';
+import { IRAN_REFERENCE_CONTACT } from './iran-reference-contact';
 
 @Component({
   selector: 'app-header',
@@ -16,23 +20,71 @@ import { HEADER_NAV } from './nav';
     class: 'site-header',
     '[class.scrolled]': 'scrolled() || menuOpen()',
     '(window:scroll)': 'onScroll()',
-    '(document:keydown.escape)': 'menuOpen.set(false); langOpen.set(false)',
-    '(document:click)': 'langOpen.set(false)',
+    '(document:keydown.escape)': 'menuOpen.set(false); langOpen.set(false); brandsOpen.set(false); productsOpen.set(false)',
+    '(document:click)': 'langOpen.set(false); brandsOpen.set(false); productsOpen.set(false)',
   },
   template: `
     <div class="wrap-header nav">
       <app-logo />
+      <a class="figma-wordmark" routerLink="/" aria-label="صفحه اصلی پایپکس" dir="ltr">
+        @if (iranReference()) {
+          <img class="reference-wordmark" src="/assets/img/figma-home/pipeox-wordmark.svg" alt="" width="208" height="46">
+          <span class="reference-mobile-wordmark">PIPE<span>O</span>X</span>
+        } @else { PIPE<span>O</span>X }
+      </a>
       <nav class="links" id="navlinks" [class.open]="menuOpen()" [attr.aria-label]="'nav.main' | t">
         @for (item of nav; track item.path) {
           <a [routerLink]="item.path | link" routerLinkActive="active" ariaCurrentWhenActive="page"
             [routerLinkActiveOptions]="{ exact: item.exact }" (click)="menuOpen.set(false)">{{ item.key | t }}</a>
         }
       </nav>
+      <nav class="figma-links" aria-label="منوی اصلی">
+        <a routerLink="/" routerLinkActive="current" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">صفحه اصلی</a>
+        <div class="product-menu-anchor">
+          <a routerLink="/products">محصولات</a>
+          <button class="brands-trigger" type="button" aria-label="دسته‌بندی محصولات" aria-controls="header-catalog" [attr.aria-expanded]="productsOpen()"
+            (click)="$event.stopPropagation(); brandsOpen.set(false); productsOpen.set(!productsOpen())"><app-icon name="chevron" /></button>
+          @if (productsOpen()) {
+            <nav class="header-catalog" id="header-catalog" aria-label="دسته‌بندی محصولات" (click)="$event.stopPropagation()">
+              <div class="header-catalog-tabs">
+                <a routerLink="/products" (click)="productsOpen.set(false)">دسته‌بندی محصولات</a>
+                @for (category of categories; track category.title; let index = $index) {
+                  <button type="button" [attr.aria-pressed]="activeCategory() === index" (click)="activeCategory.set(index)" (pointerenter)="activeCategory.set(index)">
+                    {{ category.title }} <app-icon name="chevron" />
+                  </button>
+                }
+              </div>
+              <div class="header-catalog-brands">
+                @for (brand of categories[activeCategory()].brands.slice().reverse(); track brand.title) {
+                  <article>
+                    <img [src]="'/assets/img/figma-home/' + brand.image + '.webp'" alt="" width="216" height="174">
+                    <strong>{{ brand.title }}</strong>
+                    <a [routerLink]="brandPath(brand.title)" (click)="productsOpen.set(false)">مشاهده جزئیات</a>
+                  </article>
+                }
+              </div>
+            </nav>
+          }
+        </div>
+        <button class="brands-trigger" type="button" aria-controls="brand-menu" [attr.aria-expanded]="brandsOpen()"
+          (click)="$event.stopPropagation(); productsOpen.set(false); brandsOpen.set(!brandsOpen())">برند <app-icon name="chevron" /></button>
+        <a routerLink="/projects">گالری</a>
+        <a routerLink="/insights">مقالات</a>
+        <a routerLink="/about">درباره ما</a>
+        <a routerLink="/contact">ارتباط با ما</a>
+      </nav>
       <div class="nav-actions">
         <form class="search" role="search" (submit)="search($event, q.value)">
           <label for="site-search" class="search-ico"><app-icon name="search" /></label>
-          <input #q id="site-search" type="search" name="q" [placeholder]="'nav.search' | t" [attr.aria-label]="'nav.searchLabel' | t" autocomplete="off">
+          <input #q id="site-search" type="search" name="q" [placeholder]="designHeader() ? 'جستجوی محصولات...' : ('nav.search' | t)" [attr.aria-label]="'nav.searchLabel' | t" autocomplete="off">
         </form>
+        @if (designHeader()) {
+          @let desktopPhone = site.settings().contact.phone || reference.headerPhone;
+          @let mobilePhone = site.settings().contact.phone || reference.phones[1];
+          <a class="figma-phone figma-phone-desktop" [href]="'tel:' + tel(desktopPhone)" dir="ltr">{{ desktopPhone }}</a>
+          <a class="figma-phone figma-phone-mobile" [href]="'tel:' + tel(mobilePhone)" dir="ltr"><app-icon name="phone" />{{ mobilePhone }}</a>
+        }
+        @if (!designHeader()) {
         <div class="lang-switch" (click)="$event.stopPropagation()">
           <button type="button" class="lang-btn" (click)="langOpen.update((v) => !v)" [attr.aria-expanded]="langOpen()" aria-haspopup="true"
             [attr.aria-label]="('nav.language' | t) + ': ' + meta[i18n.lang()].label">
@@ -61,7 +113,13 @@ import { HEADER_NAV } from './nav';
             <app-icon name="cart" /><em>{{ cart.count() | faNum }}</em>
           </a>
         }
+        }
         <span class="nav-sep" aria-hidden="true"></span>
+        @if (quoteAnchor()) {
+          <a class="figma-quote-link" href="#figma-quote" (click)="$event.preventDefault(); quoteRequested.emit()">درخواست پیش‌فاکتور</a>
+        } @else {
+          <a class="figma-quote-link" routerLink="/contact">درخواست پیش‌فاکتور</a>
+        }
         <a class="btn-cta" [routerLink]="'/contact' | link" routerLinkActive="is-active" ariaCurrentWhenActive="page">
           <span class="cta-full">{{ 'nav.cta' | t }}</span><span class="cta-short">{{ 'nav.ctaShort' | t }}</span><i class="btn-dot"><app-icon name="arrow" /></i>
         </a>
@@ -71,16 +129,40 @@ import { HEADER_NAV } from './nav';
         </button>
       </div>
     </div>
+    @if (brandsOpen()) {
+      <nav class="brands-menu" id="brand-menu" aria-label="برندهای پایپکس" (click)="$event.stopPropagation()">
+        <h2>برندهای پایپکس</h2>
+        <p>برند موردنظر خود را انتخاب کنید.</p>
+        <div>
+          @for (brand of brands; track brand.slug) {
+            <a [routerLink]="['/brands', brand.slug]" (click)="brandsOpen.set(false)">{{ brand.name }}</a>
+          }
+        </div>
+      </nav>
+    }
   `,
 })
 export class HeaderComponent {
+  readonly quoteAnchor = input(false);
+  readonly designHeader = input(false);
+  readonly iranReference = input(false);
+  readonly quoteRequested = output<void>();
+  protected readonly reference = IRAN_REFERENCE_CONTACT;
   protected readonly nav = HEADER_NAV;
   protected readonly langs = LANG_LIST;
+  protected readonly brands = BRAND_LINKS;
+  protected readonly brandsOpen = signal(false);
+  protected readonly categories = FIGMA_CATEGORIES;
+  protected readonly brandPath = brandPath;
+  protected readonly productsOpen = signal(false);
+  protected readonly activeCategory = signal(0);
   protected readonly meta = LANG_META;
   protected readonly auth = inject(AuthStore);
   protected readonly cart = inject(CartStore);
   protected readonly i18n = inject(I18n);
   protected readonly router = inject(Router);
+  protected readonly site = inject(SiteStore);
+  protected tel = (v: string) => v.replace(/[^\d+]/g, '');
   protected readonly scrolled = signal(false);
   protected readonly menuOpen = signal(false);
   protected readonly langOpen = signal(false);
@@ -90,6 +172,8 @@ export class HeaderComponent {
       if (e instanceof NavigationEnd) {
         this.menuOpen.set(false);
         this.langOpen.set(false);
+        this.brandsOpen.set(false);
+        this.productsOpen.set(false);
       }
     });
   }

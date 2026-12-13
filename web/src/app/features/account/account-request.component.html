@@ -1,0 +1,84 @@
+<form class="customer-request" (ngSubmit)="submit()" novalidate>
+  <div class="customer-request-columns">
+    <fieldset class="customer-panel">
+      <legend>اطلاعات درخواست‌کننده</legend>
+      @if (addresses().length) {
+        <label class="customer-wide">آدرس‌های ذخیره‌شده
+          <select (change)="applyAddress($any($event.target).value)"><option value="">انتخاب آدرس</option>
+            @for (item of addresses(); track item.id) { <option [value]="item.id">{{ item.label }}</option> }
+          </select>
+        </label>
+      }
+      <label>نام و نام خانوادگی * <input required name="name" [(ngModel)]="form.name" maxlength="100" autocomplete="name"></label>
+      <label>شماره تماس * <input required name="phone" [(ngModel)]="form.phone" maxlength="30" type="tel" autocomplete="tel"></label>
+      <label>نام شرکت یا مجموعه <input name="company" [(ngModel)]="form.company" maxlength="150" autocomplete="organization"></label>
+      <label>کد پستی <input name="postal" [(ngModel)]="form.postal" maxlength="10" inputmode="numeric" autocomplete="postal-code"></label>
+      <label>استان
+        <select name="province" [(ngModel)]="form.province"><option value="">انتخاب استان</option>
+          @for (region of regions; track region) { <option [value]="region">{{ region }}</option> }
+        </select>
+      </label>
+      <label>شهر <input name="city" [(ngModel)]="form.city" maxlength="60" autocomplete="address-level2"></label>
+      <label class="customer-wide">آدرس کامل محل تحویل <textarea name="address" [(ngModel)]="form.address" maxlength="220" rows="2" autocomplete="street-address"></textarea></label>
+    </fieldset>
+    <fieldset class="customer-panel">
+      <legend>جزئیات درخواست</legend>
+      <label class="customer-wide">عنوان درخواست * <input required name="title" [(ngModel)]="form.title" maxlength="100"></label>
+      <label>دسته‌بندی محصول *
+        <select required name="category" [(ngModel)]="form.category" (ngModelChange)="form.brand = ''">
+          <option value="">انتخاب دسته‌بندی</option>
+          @for (category of categories; track category.title) { <option [value]="category.title">{{ category.title }}</option> }
+        </select>
+      </label>
+      <label>برند
+        <select name="brand" [(ngModel)]="form.brand" [disabled]="!form.category">
+          <option value="">انتخاب برند</option>
+          @for (category of categories; track category.title) {
+            @if (category.title === form.category) {
+              @for (brand of category.brands; track brand.title) { <option [value]="brand.title">{{ brand.title }}</option> }
+            }
+          }
+        </select>
+      </label>
+      <label>نوع درخواست
+        <select name="type" [(ngModel)]="form.type"><option value="">انتخاب نوع درخواست</option><option>استعلام قیمت</option><option>پیش‌فاکتور</option><option>مشاوره خرید</option></select>
+      </label>
+      <label>زمان موردنیاز برای تأمین کالا
+        <select name="timing" [(ngModel)]="form.timing"><option value="">انتخاب زمان</option><option>فوری</option><option>تا یک هفته</option><option>تا یک ماه</option><option>در حال بررسی</option></select>
+      </label>
+      <label class="customer-wide">توضیحات و مشخصات فنی <textarea name="details" [(ngModel)]="form.details" maxlength="2000" rows="2"></textarea></label>
+    </fieldset>
+  </div>
+  <section class="customer-panel">
+    <h2>بارگذاری لیست محصولات یا فایل درخواست</h2>
+    <label class="customer-upload">
+      <app-icon name="clip" />
+      <span>انتخاب فایل‌های درخواست</span>
+      <input type="file" multiple accept=".pdf,.xlsx,.xls,.docx,.doc,.csv,.jpg,.jpeg,.png" (change)="pick($event)">
+      <small>تا ۵ فایل، حداکثر ۲۰ مگابایت برای هر فایل</small>
+    </label>
+    @if (files().length) {
+      <ul>@for (file of files(); track $index) { <li>{{ file.name }}</li> }</ul>
+    }
+  </section>
+  <section class="customer-panel">
+    <h2>روش دریافت پاسخ</h2>
+    <div class="customer-channels">
+      <label><input type="checkbox" checked disabled>پیام داخل پنل کاربری</label>
+      @for (method of methods; track method) {
+        <label><input type="checkbox" [checked]="channels().includes(method)" (change)="selectMethod(method)">{{ method }}</label>
+      }
+    </div>
+    @if (channels().length) {
+      <label>شماره یا شناسهٔ روش انتخاب‌شده <input name="recipient" [(ngModel)]="form.recipient" maxlength="100"></label>
+    }
+  </section>
+  <div class="hp" aria-hidden="true"><label>Website <input name="website" [(ngModel)]="website" tabindex="-1" autocomplete="off"></label></div>
+  <app-captcha />
+  @if (error()) { <p class="customer-error" role="alert">{{ error() }}</p> }
+  <div class="customer-request-actions">
+    <button class="customer-primary" type="submit" [disabled]="busy()">{{ busy() ? 'در حال ثبت درخواست…' : 'ثبت و ارسال درخواست' }}</button>
+    <button class="customer-secondary" type="button" [disabled]="busy()" (click)="saveDraft()">ذخیره پیش‌نویس</button>
+    @if (draftSaved()) { <small role="status">پیش‌نویس در این نشست مرورگر ذخیره شد. فایل پیوست را دوباره انتخاب کنید.</small> }
+  </div>
+</form>

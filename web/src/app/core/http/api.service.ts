@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import type { Account, Article, ArticleSummary, Gateway, Order, OrderStatus, Product, Project, SiteSettings, Unit } from '../models';
+import type { Account, Article, ArticleSummary, CustomerPreferences, Gateway, Order, OrderStatus, Product, Project, SiteSettings, Unit } from '../models';
 
 /** A cart line priced by the server (error = why it cannot be ordered as is). */
 export interface PricedLine {
@@ -61,10 +61,13 @@ export class ApiService {
 
   /* ───────── Forms ───────── */
   sendInquiry = (data: FormData) => this.post<{ ok: true }>('/api/inquiries', data);
+  sendCustomerInquiry = (data: FormData) => this.post<{ ok: true }>('/api/account/inquiries', data);
   subscribe = (email: string, website: string, captcha: object) => this.post<{ ok: true }>('/api/subscribers', { email, website, ...captcha });
 
   /* ───────── Customer account ───────── */
   me = () => this.get<{ user: Account | null }>('/api/auth/me');
+  customerPreferences = () => this.get<CustomerPreferences>('/api/account/preferences');
+  saveCustomerPreferences = (preferences: CustomerPreferences) => this.put<CustomerPreferences>('/api/account/preferences', preferences);
 
   /* ───────── Shop ───────── */
   priceCart = (items: { slug: string; sku: string; qty: number }[]) => this.post<{ lines: PricedLine[]; gateways: Gateway[] }>('/api/cart/price', { items });

@@ -66,6 +66,7 @@ async function cap() {
 
 /** One admin session for the whole run — admin login is limited to 5 attempts per 15 minutes per IP. */
 let admin: ReturnType<typeof agent> | null = null;
+let cookieCustomer: ReturnType<typeof agent>;
 async function adminAgent() {
   if (!admin) {
     admin = agent();
@@ -208,7 +209,8 @@ describe('security', () => {
   it('sets httpOnly session cookies', async () => {
     const r = await agent().post('/api/auth/login').set(H).send({ email: 'nobody@example.com', password: 'whatever1', ...(await cap()) });
     expect(r.status).toBe(401);
-    const reg = await agent().post('/api/auth/register').set(H).send({ name: 'کوکی', email: 'cookie@example.com', phone: '09120000009', password: 'goodpass123', ...(await cap()) });
+    cookieCustomer = agent();
+    const reg = await cookieCustomer.post('/api/auth/register').set(H).send({ name: 'کوکی', email: 'cookie@example.com', phone: '09120000009', password: 'goodpass123', ...(await cap()) });
     expect(String(reg.headers['set-cookie'])).toMatch(/pipeox_session=.*HttpOnly.*SameSite=Lax/i);
   });
 });
@@ -264,7 +266,10 @@ describe('admin content management', () => {
     const a = await adminAgent();
     const { settings } = (await a.get('/api/admin/settings').expect(200)).body;
     await a.put('/api/admin/settings').set(H).send({ ...settings, site: { ...settings.site, url: 'not a url' } }).expect(400);
-    await a.put('/api/admin/settings').set(H).send({ ...settings, hero: { ...settings.hero, title: 'عنوان جدید' } }).expect(200);
+    await a.put('/api/admin/settings').set(H).send({ ...settings, contact: { ...settings.contact, telegram: 'http://example.test/pipeox' } }).expect(400);
+    await a.put('/api/admin/settings').set(H).send({ ...settings, contact: { ...settings.contact, telegram: 'https://example.test/pipeox' }, hero: { ...settings.hero, title: 'عنوان جدید' } }).expect(200);
+    const updated = (await request(host).get('/api/site').expect(200)).body;
+    expect(updated.contact.telegram).toBe('https://example.test/pipeox');
     expect((await request(host).get('/api/site').expect(200)).body.hero.title).toBe('عنوان جدید');
   });
 });
@@ -289,11 +294,46 @@ describe('customer accounts and inquiries', () => {
     const list = (await a.get('/api/admin/inquiries').expect(200)).body.items;
     const inq = list.find((i: { details: string }) => i.details === '۱۰۰ متر لوله');
     expect(inq.user.email).toBe('buyer@example.com');
-    await a.patch(`/api/admin/inquiries/${inq._id}`).set(H).send({ status: 'quoted', notes: 'یادداشت محرمانه' }).expect(200);
+    await a.patch(`/api/admin/inquiries/${inq._id}`).set(H).send({ status: 'new', notes: 'یادداشت محرمانه' }).expect(200);
+    const adminProforma = `/api/admin/inquiries/${inq._id}/proforma`;
+    const customerProforma = `/api/account/inquiries/${inq._id}/proforma`;
+    await c.get(customerProforma).expect(404);
+    await c.post(adminProforma).set(H).attach('file', Buffer.from('%PDF-1.4\n%%EOF'), 'quote.pdf').expect(401);
+    await a.post(adminProforma).set(H).attach('file', JPEG, 'quote.pdf').expect(415);
+    await a.post(adminProforma).set(H).attach('file', Buffer.from('%PDF-1.4\n%%EOF'), 'quote.pdf').expect(201);
+    await request(host).get(customerProforma).expect(401);
+    const otherCustomer = cookieCustomer;
+    await otherCustomer.get(customerProforma).expect(404);
+    await c.get(customerProforma + '?download=1').expect(200).expect('Content-Type', /application\/pdf/).expect('Content-Disposition', /attachment/);
+    const prefs = (await c.get('/api/account/preferences').expect(200)).body;
+    const address = {
+      id: '36a54e8c-82f7-4697-a663-0bb9092a172e', label: 'انبار', name: customer.name, phone: customer.phone,
+      postalCode: '1234567890', province: 'تهران', city: 'تهران', address: 'نشانی آزمایشی',
+    };
+    await c.put('/api/account/preferences').set(H).send({ ...prefs, addresses: [address], channels: ['واتساپ'] }).expect(200);
+    const storedPrefs = (await c.get('/api/account/preferences').expect(200)).body;
+    expect(storedPrefs.addresses).toEqual([{ ...address, phone: '09121234567' }]);
+    expect(storedPrefs.channels).toEqual(['واتساپ']);
+    expect((await otherCustomer.get('/api/account/preferences').expect(200)).body.addresses).toEqual([]);
 
     const after = (await c.get('/api/account/inquiries').expect(200)).body[0];
     expect(after.status).toBe('quoted');
     expect(after.notes).toBeUndefined();
+    expect(after.proforma).toEqual({ name: 'quote.pdf' });
+    const dashboard = (await a.get('/api/admin/dashboard').expect(200)).body;
+    expect(dashboard.proformas).toBe(1);
+    expect(dashboard.byStatus.quoted).toBe(1);
+    expect(dashboard.daily).toEqual(expect.arrayContaining([expect.objectContaining({ count: 1 })]));
+
+    const requestCaptcha = await cap();
+    await c.post('/api/account/inquiries').set(H)
+      .field('captchaId', requestCaptcha.captchaId).field('captcha', requestCaptcha.captcha)
+      .field('name', customer.name).field('phone', '09121234567').field('details', 'درخواست با چند پیوست')
+      .attach('attachments', JPEG, 'part-1.jpg').attach('attachments', JPEG, 'part-2.jpg').expect(200);
+    const multi = (await c.get('/api/account/inquiries').expect(200)).body.find((item: { details: string }) => item.details === 'درخواست با چند پیوست');
+    expect(multi.attachment).toEqual({ name: 'part-1.jpg' });
+    expect(multi.additionalAttachments).toEqual([{ name: 'part-2.jpg' }]);
+    await a.get(`/api/admin/inquiries/${multi._id}/attachment?index=1`).expect(200).expect('Content-Disposition', /part-2\.jpg/);
   });
 
   it('logs in, rejects wrong passwords, and revokes sessions on password change', async () => {

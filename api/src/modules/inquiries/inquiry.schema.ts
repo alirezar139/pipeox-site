@@ -21,6 +21,8 @@ export class Inquiry {
   @Prop({ default: '' }) category: string;
   @Prop({ default: '' }) details: string;
   @Prop({ type: SchemaFactory.createForClass(Attachment), default: null }) attachment: Attachment | null;
+  @Prop({ type: [SchemaFactory.createForClass(Attachment)], default: [] }) additionalAttachments: Attachment[];
+  @Prop({ type: SchemaFactory.createForClass(Attachment), default: null }) proforma: Attachment | null;
   @Prop({ default: '' }) page: string;
   @Prop({ default: '', index: true }) ip: string;
   @Prop({ default: '' }) userAgent: string;

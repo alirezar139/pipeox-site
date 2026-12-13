@@ -1,0 +1,106 @@
+:host(.brand-reference) { background: #f9f3e7; color: #080808; }
+.brand-mobile-only { display: none; }
+
+.reference-gallery-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); gap: 5%; align-items: start; }
+.reference-gallery h2 { display: flex; align-items: center; gap: 25px; margin-bottom: clamp(24px, 5vw, 88px); font-size: clamp(20px, 1.6vw, 32px); }
+.reference-gallery h2::before { content: ''; width: 86px; height: 6px; background: #6e6b68; }
+.reference-gallery-description { padding-block: 10px 0; }
+.reference-gallery-description p { margin: 0 0 clamp(20px, 5vw, 94px); }
+.reference-gallery-more { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding-inline: 19px; border: 0; border-radius: 999px; background: #f9bd6e; color: inherit; font-weight: 700; font-size: 12px; cursor: pointer; }
+.reference-carousel { position: relative; }
+.reference-carousel.has-controls { padding-inline: 45px; }
+.reference-photo-row { direction: ltr; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.reference-photo-row a { display: block; min-width: 0; overflow: hidden; border: 2px solid #080808; border-radius: 22px; background: #fff; transform: skewX(-3deg); }
+.reference-photo-row img { display: block; width: 100%; aspect-ratio: 220 / 190; object-fit: cover; transform: skewX(3deg) scale(1.05); }
+.reference-photo-row.expanded-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.reference-photo-row.single-photo { grid-template-columns: minmax(0, 780px); justify-content: center; }
+.reference-photo-row.single-photo :is(a, img) { transform: none; }
+.reference-photo-row.single-photo img { aspect-ratio: 390 / 180; }
+.reference-carousel > button {
+  position: absolute; z-index: 1; top: 37%; translate: 0 -50%;
+  display: grid; place-items: center; width: 32px; height: 40px;
+  padding: 0; border: 1px solid #dcd0c3; border-radius: 999px;
+  background: #fffdf9; color: #080808; box-shadow: 0 3px 7px #24211e23;
+  font-size: 26px; line-height: 1; cursor: pointer;
+}
+.reference-carousel-next { right: 0; }
+.reference-carousel-previous { left: 0; }
+.reference-carousel-indicators { display: flex; justify-content: center; gap: 8px; margin-top: 21px; }
+.reference-carousel-indicators button { display: grid; place-items: center; width: 21px; height: 22px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.reference-carousel-indicators button::after { content: ''; width: 13px; height: 5px; border-radius: 99px; background: #d7c8ba; }
+.reference-carousel-indicators button[aria-pressed='true']::after { width: 21px; background: #eb9c3d; }
+
+@media (min-width: 761px) {
+  :host(.brand-reference) .brand-hero img { height: clamp(350px, 30.94vw, 594px); }
+  :host(.brand-reference) .brand-hero::after { height: 18.5%; background: linear-gradient(transparent, #dfbb9d45); }
+  :host(.brand-reference) .brand-lead { inset: var(--hero-top) var(--hero-right) auto auto; width: min(43%, 842px); color: #000; text-shadow: none; }
+  :host(.brand-reference) .brand-lead h1 { font-size: clamp(36px, 3.34vw, 64px); font-weight: 750; line-height: 1.4; }
+  :host(.brand-reference) .brand-lead p { margin: clamp(10px, 1.04vw, 20px) 0 0; font-size: clamp(13px, 1.25vw, 24px); font-weight: 650; white-space: pre-line; }
+  :host(.brand-reference) .brand-content { width: min(1415px, 73.7vw); padding-bottom: 0; }
+  :host(.brand-reference) .brand-actions {
+    container-type: inline-size; position: relative; z-index: 1; overflow: hidden;
+    justify-content: flex-start; min-height: 0; aspect-ratio: 1415 / 213;
+    margin: -29px 0 0; border-radius: 16px; background: #28475f;
+  }
+  :host(.brand-reference) .brand-actions img {
+    position: absolute; top: 0; left: -3.32%; width: 28.13%;
+    height: 149.3%; max-height: none; object-fit: cover;
+  }
+  :host(.brand-reference) .brand-actions div { gap: 4.52cqw; flex-wrap: nowrap; padding-inline-start: 4.73cqw; }
+  :host(.brand-reference) .brand-actions a {
+    justify-content: center; width: 19.72cqw; height: 4.38cqw; min-height: 36px;
+    padding: 4px; border-radius: 8px; color: #080808; font-size: clamp(13px, 1vw, 19px);
+  }
+  :host(.brand-reference) .brand-actions .brand-price { background: #f4b15e; order: -1; }
+  :host(.brand-reference) .brand-actions .brand-catalog { background: #ebeced; }
+  :host(.brand-reference) .brand-intro {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, min(42.55vw, 817px));
+    width: 100vw; gap: 0; align-items: start; padding: 0 max(13.15vw, calc((100vw - 1415px) / 2)) 0 0;
+    margin: clamp(32px, 3.4vw, 65px) calc((100% - 100vw) / 2) 28px;
+    background: transparent; border-radius: 0;
+  }
+  :host(.brand-reference) .brand-intro h2 { margin: 0 0 clamp(22px, 2.3vw, 44px); font-size: clamp(20px, 1.75vw, 33px); font-weight: 550; }
+  :host(.brand-reference) .brand-intro p { margin: 0; font-size: clamp(14px, 1.04vw, 20px); line-height: 1.75; text-align: justify; }
+  :host(.brand-reference) .brand-intro img { width: 85%; justify-self: end; aspect-ratio: 817 / 485; object-fit: cover; object-position: center; border-radius: 0; mix-blend-mode: multiply; }
+  .brand-intro-toggle {
+    display: block; min-width: clamp(135px, 11.46vw, 220px); min-height: clamp(35px, 2.5vw, 48px);
+    margin: 12px auto 0 0; padding: 4px 14px; border: 0; border-radius: 8px;
+    background: #f9bd6e; color: #080808; font: inherit; font-size: clamp(12px, .75vw, 14px); cursor: pointer;
+  }
+  #brand-intro-details { margin-top: 16px; }
+  :host(.brand-reference) .brand-quote { margin-top: clamp(54px, 7.3vw, 140px); padding: 0 0 clamp(65px, 6.3vw, 121px); border-radius: 0; background: transparent; }
+  :host(.brand-reference) .brand-quote app-quote-form { max-width: 100%; }
+}
+
+@media (min-width: 1200px) {
+  :host(.brand-reference) { --brand-unit: min(.0520833vw, 1px); }
+  :host(.brand-reference) .brand-hero img { display: block; height: calc(594 * var(--brand-unit)); }
+  :host(.brand-reference) .brand-actions { margin-top: calc(-31 * var(--brand-unit)); }
+  :host(.brand-reference) .brand-intro {
+    grid-template-columns: minmax(0, calc(858 * var(--brand-unit))) minmax(0, calc(817 * var(--brand-unit)));
+    justify-content: space-between;
+    min-height: calc(550 * var(--brand-unit));
+    margin-block: calc(48 * var(--brand-unit)) 0;
+    padding-inline: max(13.7vw, calc((100vw - 1415px) / 2)) 0;
+  }
+  :host(.brand-reference) .brand-intro > div { padding-top: calc(18 * var(--brand-unit)); padding-bottom: 12px; }
+  :host(.brand-reference) .brand-intro img { width: 100%; margin-top: calc(16 * var(--brand-unit)); }
+  :host(.brand-reference) .brand-intro.secondary-illustration img { margin-top: calc(57 * var(--brand-unit)); }
+  .reference-gallery { min-height: calc(417 * var(--brand-unit)); }
+  .reference-gallery h2 {
+    min-height: calc(70 * var(--brand-unit)); margin: 0 0 calc(33 * var(--brand-unit));
+    gap: calc(25 * var(--brand-unit)); font-size: calc(26 * var(--brand-unit));
+  }
+  .reference-gallery h2::before { width: calc(86 * var(--brand-unit)); height: calc(6 * var(--brand-unit)); }
+  .reference-gallery-layout { grid-template-columns: minmax(0, 300fr) minmax(0, 1055fr); gap: calc(55 * var(--brand-unit)); }
+  .reference-gallery-description { padding-block-start: calc(26 * var(--brand-unit)); }
+  .reference-gallery-description p { margin-bottom: calc(90 * var(--brand-unit)); font-size: clamp(13px, .885vw, 17px); line-height: 1.8; }
+  .reference-gallery-more { min-height: calc(42 * var(--brand-unit)); min-width: calc(122 * var(--brand-unit)); }
+  .reference-carousel.has-controls { padding-inline: calc(60 * var(--brand-unit)); }
+  .reference-photo-row { gap: calc(12 * var(--brand-unit)); }
+  .reference-photo-row a { aspect-ratio: 220 / 190; border-radius: calc(22 * var(--brand-unit)); }
+  .reference-photo-row img { height: 100%; }
+  .reference-photo-row.single-photo { grid-template-columns: minmax(0, calc(412 * var(--brand-unit))); }
+  .reference-photo-row.single-photo a { aspect-ratio: 390 / 180; }
+  :host(.brand-reference) .brand-quote { margin-top: calc(78 * var(--brand-unit)); padding-bottom: calc(122 * var(--brand-unit)); }
+}

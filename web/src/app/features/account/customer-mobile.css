@@ -1,0 +1,54 @@
+.customer-mobile, .customer-mobile-header, .customer-mobile-tabs, .customer-mobile-copyright { display: none; }
+
+.customer-mobile-card { border-radius: 12px; background: #fff; }
+.customer-mobile-empty { display: grid; align-content: center; gap: 12px; min-height: 232px; padding: 24px; }
+.customer-mobile-empty p, .customer-caption { margin: 0; color: #716c65; font-size: 13px; }
+.customer-mobile-empty span { color: #9c4600; font-size: 12px; }
+.customer-mobile-action { margin-block: 20px; }
+.customer-mobile-links { display: grid; gap: 8px; }
+.customer-mobile-links > :is(a, span) { display: flex; align-items: center; justify-content: space-between; min-height: 53px; padding: 10px 20px; border-radius: 12px; background: #fff; }
+.customer-mobile-links .ico { width: 14px; color: #b75906; }
+
+@media (min-width: 761px) {
+  .customer-desktop-dashboard .customer-stats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .customer-desktop-dashboard .customer-stats b { border-inline-start: 4px solid #2a4357; padding-inline-start: 8px; }
+  .customer-desktop-dashboard .customer-stats a:nth-child(2) b { border-inline-start-color: #e87913; }
+  .customer-recent-table { overflow-x: auto; }
+  .customer-recent-table h2 { text-align: center; margin-bottom: 12px; }
+  .customer-recent-table table { width: 100%; min-width: 480px; border-collapse: separate; border-spacing: 0 7px; text-align: start; }
+  .customer-recent-table :is(th, td) { padding: 8px 11px; text-align: start; }
+  .customer-recent-table th { background: #efe7d9; }
+  .customer-recent-table td { background: #f8f6f2; overflow-wrap: anywhere; }
+  .customer-desktop-steps ol { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; list-style: none; padding: 0; }
+  .customer-desktop-steps li { display: grid; justify-items: center; gap: 8px; text-align: center; }
+  .customer-desktop-steps li span { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #293d50; color: #fff; }
+  .customer-desktop-steps li:first-child span { background: #a64b00; }
+}
+
+@media (max-width: 760px) {
+  .customer-mobile, .customer-mobile-copyright { display: block; }
+  :host .customer-desktop, :host .customer-topbar, :host .customer-nav { display: none; }
+  .customer-main { display: flex; flex-direction: column; min-height: 100dvh; padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+  .customer-mobile-header { display: flex; align-items: center; justify-content: space-between; min-height: 74px; padding-inline: 25px; background: #fff; }
+  .customer-mobile-header .customer-wordmark { color: #263a4d; font-size: 20px; letter-spacing: 1px; }
+  .customer-mobile-back { display: grid; justify-items: center; gap: 3px; color: #a64b00; font-size: 10px; }
+  .customer-mobile-back .ico { width: 19px; height: 19px; }
+  .customer-content { padding: 29px 25px 20px; }
+  .customer-content h1 { margin: 0 0 3px; font-size: 23px; }
+  .customer-caption { margin-bottom: 27px; }
+  .customer-mobile-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .customer-mobile-stats a { display: grid; gap: 7px; min-height: 94px; padding: 15px 20px; align-content: center; }
+  .customer-mobile-stats span { color: #676159; font-size: 12px; }
+  :host .customer-mobile-action { display: grid; align-content: center; gap: 8px; width: 100%; min-height: 56px; justify-content: stretch; text-align: start; padding: 15px 21px; border: 0; border-radius: 12px; color: white; background: #283d50; }
+  .customer-mobile-stats + .customer-mobile-action { min-height: 100px; }
+  .customer-mobile-action small { font-size: 12px; }
+  .customer-mobile-access { font-size: 16px; margin: 26px 0 10px; }
+  .customer-mobile-identity { margin: 40px 0 45px; }
+  .customer-mobile-identity dt { margin: 12px 12px 6px; color: #716c65; font-size: 12px; }
+  .customer-mobile-identity dd { display: grid; align-items: center; min-height: 54px; margin: 0; padding: 5px 22px; background: #fff; border-radius: 12px; }
+  .customer-mobile-copyright { margin-top: auto; padding: 22px 0 14px; text-align: center; color: #716c65; font-size: 10px; }
+  .customer-mobile-tabs { position: fixed; inset: auto 0 0; z-index: 45; direction: ltr; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); min-height: calc(86px + env(safe-area-inset-bottom)); padding: 6px 6px env(safe-area-inset-bottom); background: #fff; }
+  .customer-mobile-tabs a { display: grid; justify-items: center; align-content: center; gap: 10px; font-size: 10px; text-align: center; }
+  .customer-mobile-tabs a[aria-current] { color: #ac4a00; }
+  .customer-mobile-tabs .ico { width: 22px; height: 22px; }
+}

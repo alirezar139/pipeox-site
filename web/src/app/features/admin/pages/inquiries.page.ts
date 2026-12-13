@@ -41,6 +41,20 @@ import { ToastService } from '../ui/toast.service';
         @if (q.attachment) {
           <a class="adm-attach" [href]="'/api/admin/inquiries/' + q._id + '/attachment'"><app-icon name="clip" /> {{ q.attachment.name }}</a>
         }
+        @for (file of q.additionalAttachments ?? []; track $index) {
+          <a class="adm-attach" [href]="'/api/admin/inquiries/' + q._id + '/attachment?index=' + ($index + 1)"><app-icon name="clip" /> {{ file.name }}</a>
+        }
+        @if (q.proforma; as file) {
+          <a class="adm-attach" [href]="'/api/admin/inquiries/' + q._id + '/proforma'" target="_blank" rel="noopener"><app-icon name="doc" /> {{ file.name }}</a>
+        }
+        @if (q.user && !api.isSupport()) {
+          <form class="adm-inq-update" (ngSubmit)="issue(q, pdf)">
+            <label>{{ q.proforma ? 'جایگزینی پیش‌فاکتور PDF' : 'پیش‌فاکتور PDF' }}
+              <input class="adm-input" #pdf type="file" accept=".pdf,application/pdf" required>
+            </label>
+            <button type="submit" class="adm-btn adm-btn-sm" [disabled]="uploading()">{{ uploading() ? 'در حال بارگذاری…' : 'ثبت پیش‌فاکتور' }}</button>
+          </form>
+        }
         <form class="adm-inq-update" (ngSubmit)="save(q)">
           <select class="adm-input" name="status" [(ngModel)]="q.status">
             @for (s of statuses; track s) { <option [value]="s">{{ labels[s] }}</option> }
@@ -64,6 +78,7 @@ export class AdminInquiriesPage {
   protected readonly items = signal<Inquiry[]>([]);
   protected readonly counts = signal<Partial<Record<InquiryStatus, number>>>({});
   protected readonly loading = signal(true);
+  protected readonly uploading = signal(false);
   protected readonly total = computed(() => Object.values(this.counts()).reduce((a, b) => a + (b ?? 0), 0));
   protected tel = (v: string) => v.replace(/[^\d+]/g, '');
 
@@ -92,6 +107,22 @@ export class AdminInquiriesPage {
       await this.load(this.status(), this.user());
     } catch (e) {
       this.toast.error(e);
+    }
+  }
+
+  protected async issue(inquiry: Inquiry, input: HTMLInputElement) {
+    const file = input.files?.[0];
+    if (!file || this.uploading()) return;
+    this.uploading.set(true);
+    try {
+      await this.api.uploadProforma(inquiry._id, file);
+      input.value = '';
+      this.toast.show('پیش‌فاکتور در پنل مشتری قرار گرفت.');
+      await this.load(this.status(), this.user());
+    } catch (error) {
+      this.toast.error(error);
+    } finally {
+      this.uploading.set(false);
     }
   }
 }

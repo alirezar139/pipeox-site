@@ -1,0 +1,12 @@
+.overview-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 20px; align-items: stretch; margin-bottom: 20px; }
+.overview-grid .adm-card { min-width: 0; margin: 0; }
+.daily-chart { display: flex; align-items: stretch; gap: 4px; min-height: 180px; padding: 9px 4px; background: repeating-linear-gradient(to top, #e6e8eb 0 1px, transparent 1px 42px); }
+.daily-chart > div { flex: 1; display: flex; align-items: end; }
+.daily-chart i { width: 100%; min-height: 2px; border-radius: 4px 4px 0 0; background: #e97724; }
+.chart-filter { max-width: 45%; border: 1px solid #e6e8eb; border-radius: 7px; color: #2b3e51; background: #fff; padding: 2px 6px; font-size: 12px; }
+.chart-dates { display: flex; direction: ltr; justify-content: space-between; font-size: 12px; color: #657280; margin-top: 6px; }
+.status-chart { display: grid; gap: 9px; }
+.status-chart > div > div { display: flex; justify-content: space-between; }
+.status-chart i, .status-chart i span { display: block; height: 7px; background: #e6e8eb; border-radius: 6px; }
+.status-chart i span { background: #3b5267; }
+@media (max-width: 1050px) { .overview-grid { grid-template-columns: minmax(0, 1fr); } }
