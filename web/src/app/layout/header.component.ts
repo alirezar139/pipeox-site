@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthStore } from '../core/auth.store';
 import { CartStore } from '../core/cart.store';
@@ -20,8 +20,8 @@ import { IRAN_REFERENCE_CONTACT } from './iran-reference-contact';
     class: 'site-header',
     '[class.scrolled]': 'scrolled() || menuOpen()',
     '(window:scroll)': 'onScroll()',
-    '(document:keydown.escape)': 'menuOpen.set(false); langOpen.set(false); brandsOpen.set(false); productsOpen.set(false)',
-    '(document:click)': 'langOpen.set(false); brandsOpen.set(false); productsOpen.set(false)',
+    '(document:keydown.escape)': 'menuOpen.set(false); langOpen.set(false); closeBrands(); productsOpen.set(false)',
+    '(document:click)': 'langOpen.set(false); closeBrands(); productsOpen.set(false)',
   },
   template: `
     <div class="wrap-header nav">
@@ -43,7 +43,7 @@ import { IRAN_REFERENCE_CONTACT } from './iran-reference-contact';
         <div class="product-menu-anchor">
           <a routerLink="/products">محصولات</a>
           <button class="brands-trigger" type="button" aria-label="دسته‌بندی محصولات" aria-controls="header-catalog" [attr.aria-expanded]="productsOpen()"
-            (click)="$event.stopPropagation(); brandsOpen.set(false); productsOpen.set(!productsOpen())"><app-icon name="chevron" /></button>
+            (click)="$event.stopPropagation(); closeBrands(); productsOpen.set(!productsOpen())"><app-icon name="chevron" /></button>
           @if (productsOpen()) {
             <nav class="header-catalog" id="header-catalog" aria-label="دسته‌بندی محصولات" (click)="$event.stopPropagation()">
               <div class="header-catalog-tabs">
@@ -66,8 +66,18 @@ import { IRAN_REFERENCE_CONTACT } from './iran-reference-contact';
             </nav>
           }
         </div>
-        <button class="brands-trigger" type="button" aria-controls="brand-menu" [attr.aria-expanded]="brandsOpen()"
-          (click)="$event.stopPropagation(); productsOpen.set(false); brandsOpen.set(!brandsOpen())">برند <app-icon name="chevron" /></button>
+        <details #brandDisclosure class="brand-disclosure" (click)="$event.stopPropagation()">
+          <summary class="brands-trigger" aria-controls="brand-menu" (click)="productsOpen.set(false)">برند <app-icon name="chevron" /></summary>
+          <nav class="brands-menu" id="brand-menu" aria-label="برندهای پایپکس">
+            <h2>برندهای پایپکس</h2>
+            <p>برند موردنظر خود را انتخاب کنید.</p>
+            <div>
+              @for (brand of brands; track brand.slug) {
+                <a [routerLink]="['/brands', brand.slug]" (click)="closeBrands()">{{ brand.name }}</a>
+              }
+            </div>
+          </nav>
+        </details>
         <a routerLink="/projects">گالری</a>
         <a routerLink="/insights">مقالات</a>
         <a routerLink="/about">درباره ما</a>
@@ -129,17 +139,6 @@ import { IRAN_REFERENCE_CONTACT } from './iran-reference-contact';
         </button>
       </div>
     </div>
-    @if (brandsOpen()) {
-      <nav class="brands-menu" id="brand-menu" aria-label="برندهای پایپکس" (click)="$event.stopPropagation()">
-        <h2>برندهای پایپکس</h2>
-        <p>برند موردنظر خود را انتخاب کنید.</p>
-        <div>
-          @for (brand of brands; track brand.slug) {
-            <a [routerLink]="['/brands', brand.slug]" (click)="brandsOpen.set(false)">{{ brand.name }}</a>
-          }
-        </div>
-      </nav>
-    }
   `,
 })
 export class HeaderComponent {
@@ -151,7 +150,7 @@ export class HeaderComponent {
   protected readonly nav = HEADER_NAV;
   protected readonly langs = LANG_LIST;
   protected readonly brands = BRAND_LINKS;
-  protected readonly brandsOpen = signal(false);
+  private readonly brandDisclosure = viewChild<ElementRef<HTMLDetailsElement>>('brandDisclosure');
   protected readonly categories = FIGMA_CATEGORIES;
   protected readonly brandPath = brandPath;
   protected readonly productsOpen = signal(false);
@@ -172,10 +171,15 @@ export class HeaderComponent {
       if (e instanceof NavigationEnd) {
         this.menuOpen.set(false);
         this.langOpen.set(false);
-        this.brandsOpen.set(false);
+        this.closeBrands();
         this.productsOpen.set(false);
       }
     });
+  }
+
+  protected closeBrands() {
+    const details = this.brandDisclosure()?.nativeElement;
+    if (details) details.open = false;
   }
 
   onScroll() {

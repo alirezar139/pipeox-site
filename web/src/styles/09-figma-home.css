@@ -36,6 +36,8 @@ app-site-layout.figma-public .site-header .figma-wordmark { grid-area: 1 / 2; }
 app-site-layout.figma-public .figma-links { display: flex; grid-area: 1 / 1; align-items: center; gap: clamp(6px, .7vw, 15px); font-size: clamp(11px, .76vw, 15px); }
 app-site-layout.figma-public .figma-links a:hover { color: #a75419; }
 .figma-links .brands-trigger { display: inline-flex; gap: 2px; align-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.brand-disclosure > summary { list-style: none; }
+.brand-disclosure > summary::-webkit-details-marker { display: none; }
 .product-menu-anchor { display: flex; position: relative; align-items: center; }
 .header-catalog {
   position: absolute; z-index: 1; inset: calc(100% + 17px) min(-6vw, -40px) auto auto;
@@ -53,7 +55,7 @@ app-site-layout.figma-public .figma-links a:hover { color: #a75419; }
 .header-catalog-brands a { width: 100%; min-height: 36px; display: grid; place-items: center; border: 1px solid #9c9284; border-radius: 6px; background: #fffaf4; text-align: center; }
 .brands-trigger app-icon { rotate: -90deg; }
 .brands-menu { display: none; }
-.figma-public .brands-menu {
+.figma-public .brand-disclosure[open] .brands-menu {
   display: block; position: absolute; inset: 100% 0 auto; width: min(1510px, calc(100vw - 32px)); max-height: calc(100dvh - 85px);
   margin-inline: auto; overflow: auto; padding: 24px; background: #fffaf4; color: #273541; border: 1px solid #e8dfd3;
   box-shadow: 0 16px 34px #2b3e5126; border-radius: 0 0 16px 16px;

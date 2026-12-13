@@ -4,6 +4,7 @@
 .figma-catalog details { background: #f9f3e7; border: 1px solid #e8dfd3; border-radius: 20px; overflow: hidden; }
 .figma-catalog .mobile-category { display: none; }
 .figma-catalog .mobile-category-label { display: none; }
+.mobile-brands-link { display: none; }
 .figma-catalog summary { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; padding: 18px; font-size: 20px; font-weight: 700; cursor: pointer; list-style: none; }
 .figma-catalog summary::-webkit-details-marker { display: none; }
 .figma-catalog summary img { grid-column: 1 / -1; width: 100%; aspect-ratio: 1.28; object-fit: contain; }
@@ -32,6 +33,7 @@
 @media (max-width: 760px) {
   .catalog-gallery { display: none; }
   .figma-catalog { width: calc(100% - 32px); padding-top: 20px; }
+  .mobile-brands-link { display: flex; align-items: center; justify-content: space-between; min-height: 44px; margin-bottom: 10px; padding-inline: 12px; color: #102d3e; font-weight: 700; }
   .figma-catalog h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .figma-catalog-grid { grid-template-columns: 1fr; gap: 9px; }
   .figma-catalog details { border-radius: 10px; order: var(--mobile-order); border: 0; background: #102d3e; color: #fff; }

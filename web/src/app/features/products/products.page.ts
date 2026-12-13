@@ -19,6 +19,7 @@ import { brandPath } from './brand-paths';
     @if (i18n.lang() === 'fa' && !q()) {
       <section class="figma-catalog wrap" aria-labelledby="products-heading">
         <h1 id="products-heading">محصولات پایپکس</h1>
+        <a class="mobile-brands-link" routerLink="/brands">مشاهدهٔ همهٔ برندها <app-icon name="chevron" /></a>
         <div class="figma-catalog-grid">
           @for (category of categories; track category.key) {
             <details name="product-category" [class.mobile-category]="category.mobileOnly" [style.--mobile-order]="category.mobileOrder"
