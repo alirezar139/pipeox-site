@@ -1,23 +1,15 @@
+import { DesignTextPipe } from '../../core/design-text';
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
-import { FaNumPipe } from '../../core/format';
 import type { Project } from '../../core/models';
-import { I18n, LinkPipe, TPipe } from '../../core/i18n';
+import { I18n } from '../../core/i18n';
 import { SeoService } from '../../core/seo.service';
 import { SiteStore } from '../../core/site.store';
-import { RevealDirective } from '../../shared/motion.directives';
-import { PageHeroComponent } from '../../shared/page-hero.component';
 
-const MARKETS = [
-  { num: '01', tag: 'eb.energy', title: 'projects.m1', text: 'projects.m1Text' },
-  { num: '02', tag: 'eb.process', title: 'projects.m2', text: 'projects.m2Text' },
-  { num: '03', tag: 'eb.infra', title: 'projects.m3', text: 'projects.m3Text' },
-] as const;
 
 @Component({
   selector: 'app-projects-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageHeroComponent, RevealDirective, RouterLink, FaNumPipe, TPipe, LinkPipe],
+  imports: [DesignTextPipe],
   styles: `
     .figma-gallery { width: min(1400px, 73.7%, calc(100% - 34px)); padding: 44px 0 64px; }
     .figma-gallery h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -35,96 +27,42 @@ const MARKETS = [
     }
   `,
   template: `
-    @if (i18n.lang() === 'fa') {
-      <section class="wrap figma-gallery">
-        <h1>گالری</h1>
-        <div class="gallery-filters" aria-label="دسته‌بندی گالری">
-          <button type="button" [attr.aria-pressed]="filter() === 'products'" (click)="filter.set('products')">محصولات</button>
-          <button type="button" [attr.aria-pressed]="filter() === 'video'" (click)="filter.set('video')">ویدیو</button>
-          <button type="button" [attr.aria-pressed]="filter() === 'projects'" (click)="filter.set('projects')">پروژه‌ها</button>
-        </div>
-        @switch (filter()) {
-          @case ('products') {
-            <div class="gallery-grid">
-              @for (tile of galleryTiles; track tile.path; let index = $index) {
-                <a [href]="tile.path" [style.--tile-area]="tile.area">
-                  <img [src]="tile.path" [alt]="tile.alt" [attr.loading]="index < 2 ? 'eager' : 'lazy'">
-                </a>
-              }
-            </div>
-          }
-          @case ('video') {
-            @if (settings().projects.video; as video) {
-              <a class="gallery-video" [href]="video" target="_blank" rel="noopener">
-                <img src="/assets/img/home/projects.jpg" alt="" loading="lazy">مشاهده ویدیو
-              </a>
-            } @else { <p>ویدیویی برای نمایش ثبت نشده است.</p> }
-          }
-          @case ('projects') {
-            <div class="project-grid">
-              @for (pr of projects(); track pr._id) {
-                <article class="project-card">
-                  @if (pr.image) { <img [src]="pr.image" [alt]="pr.title" loading="lazy" width="600" height="400"> }
-                  <div><h2>{{ pr.title }}</h2><p>{{ pr.scope }}</p></div>
-                </article>
-              } @empty { <p>پروژه‌ای برای نمایش ثبت نشده است.</p> }
-            </div>
-          }
-        }
-      </section>
-    } @else {
-    <app-page-hero [heading]="'projects.title' | t" [eyebrow]="'eb.projects' | t" [crumbs]="crumbs" [lead]="'projects.lead' | t" />
-
-    <section class="section">
-      <div class="wrap">
-        <div class="section-head" appReveal>
-          <div><div class="eyebrow">{{ 'eb.markets' | t }}</div><h2>{{ 'projects.markets' | t }}</h2></div>
-          <p>{{ 'projects.marketsLead' | t }}</p>
-        </div>
-        <div class="markets">
-          @for (m of markets; track m.num) {
-            <article class="market" appReveal [attr.data-num]="m.num">
-              <span class="num">{{ m.num | faNum }} / {{ m.tag | t }}</span><h3>{{ m.title | t }}</h3><p>{{ m.text | t }}</p>
-            </article>
-          }
-        </div>
+    <section class="wrap figma-gallery">
+      <h1>{{ 'گالری' | designText }}</h1>
+      <div class="gallery-filters" [attr.aria-label]="'دسته‌بندی گالری' | designText">
+        <button type="button" [attr.aria-pressed]="filter() === 'products'" (click)="filter.set('products')">{{ 'محصولات' | designText }}</button>
+        <button type="button" [attr.aria-pressed]="filter() === 'video'" (click)="filter.set('video')">{{ 'ویدیو' | designText }}</button>
+        <button type="button" [attr.aria-pressed]="filter() === 'projects'" (click)="filter.set('projects')">{{ 'پروژه‌ها' | designText }}</button>
       </div>
-    </section>
-
-    @if (projects().length) {
-      <div class="flowline" aria-hidden="true"><i></i></div>
-      <section class="section">
-        <div class="wrap">
-          <div class="section-head" appReveal><div><div class="eyebrow">{{ 'eb.featured' | t }}</div><h2>{{ 'projects.featured' | t }}</h2></div></div>
-          <div class="project-grid">
-            @for (pr of projects(); track pr._id) {
-              <article class="project-card" appReveal>
-                @if (pr.image) { <img [src]="pr.image" [alt]="pr.title" loading="lazy" width="600" height="400"> }
-                <div>
-                  <small>{{ pr.industry }}@if (pr.year) { · {{ pr.year | faNum }} }</small>
-                  <h3>{{ pr.title }}</h3>
-                  @if (pr.client) { <p class="project-client">{{ pr.client }}</p> }
-                  @if (pr.scope) { <p class="pre-line">{{ pr.scope }}</p> }
-                </div>
-              </article>
+      @switch (filter()) {
+        @case ('products') {
+          <div class="gallery-grid">
+            @for (tile of galleryTiles; track tile.path; let index = $index) {
+              <a [href]="tile.path" [style.--tile-area]="tile.area">
+                <img [src]="tile.path" [alt]="i18n.rtl() ? tile.alt : ('گالری محصولات' | designText) + ' ' + (index + 1)" [attr.loading]="index < 2 ? 'eager' : 'lazy'">
+              </a>
             }
           </div>
-        </div>
-      </section>
-    }
-
-    <section class="section section-alt">
-      <div class="wrap capgrid">
-        <div class="capimage" appReveal><img src="/assets/img/refinery-pipeline.webp" [alt]="'projects.imgAlt' | t" loading="lazy" width="1180" height="720"></div>
-        <div class="capcopy" appReveal>
-          <div class="eyebrow">{{ 'eb.supply' | t }}</div>
-          <h2>{{ 'projects.supply' | t }}</h2>
-          <p>{{ 'projects.supplyText' | t }}</p>
-          <a class="btn btn-pill" [routerLink]="'/contact' | link"><span>{{ 'projects.sendMto' | t }}</span></a>
-        </div>
-      </div>
+        }
+        @case ('video') {
+          @if (settings().projects.video; as video) {
+            <a class="gallery-video" [href]="video" target="_blank" rel="noopener">
+              <img src="/assets/img/home/projects.jpg" alt="" loading="lazy">{{ 'مشاهده ویدیو' | designText }}
+            </a>
+          } @else { <p>{{ 'ویدیویی برای نمایش ثبت نشده است.' | designText }}</p> }
+        }
+        @case ('projects') {
+          <div class="project-grid">
+            @for (pr of projects(); track pr._id) {
+              <article class="project-card">
+                @if (pr.image) { <img [src]="pr.image" [alt]="pr.title" loading="lazy" width="600" height="400"> }
+                <div><h2>{{ pr.title }}</h2><p>{{ pr.scope }}</p></div>
+              </article>
+            } @empty { <p>{{ 'پروژه‌ای برای نمایش ثبت نشده است.' | designText }}</p> }
+          </div>
+        }
+      }
     </section>
-    }
   `,
 })
 export class ProjectsPage {
@@ -149,7 +87,6 @@ export class ProjectsPage {
     { label: this.i18n.t('nav.home'), url: '/' },
     { label: this.i18n.t('nav.projects'), url: '/projects' },
   ];
-  protected readonly markets = MARKETS;
 
   constructor() {
     inject(SeoService).set({

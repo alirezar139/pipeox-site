@@ -44,7 +44,7 @@ const LOCALES = { fa: 'fa-IR', en: 'en-GB', de: 'de-DE' } as const;
           </div>
           @if (!chat.started()) {
             <div class="support-links">
-              <a [routerLink]="'/contact' | link" (click)="toggle(false)"><app-icon name="send" />{{ 'support.formShort' | t }}</a>
+              <a [routerLink]="'/contact' | link" fragment="figma-quote" (click)="toggle(false)"><app-icon name="send" />{{ 'support.formShort' | t }}</a>
               @if (c().phone) { <a [href]="'tel:' + tel(c().phone)"><app-icon name="phone" />{{ 'contact.phone' | t }}</a> }
               @if (c().whatsapp) { <a [href]="'https://wa.me/' + tel(c().whatsapp)" target="_blank" rel="noopener"><app-icon name="headset" />{{ 'footer.whatsapp' | t }}</a> }
               @if (c().email) { <a [href]="'mailto:' + c().email"><app-icon name="mail" />{{ 'contact.email' | t }}</a> }
@@ -79,7 +79,7 @@ const LOCALES = { fa: 'fa-IR', en: 'en-GB', de: 'de-DE' } as const;
         </form>
       </div>
     }
-    <button type="button" class="support-btn" [attr.aria-expanded]="open()" aria-controls="support-card" (click)="toggle()">
+    <button type="button" class="support-btn" [attr.aria-label]="'support.label' | t" [attr.aria-expanded]="open()" aria-controls="support-card" (click)="toggle()">
       <span class="support-ico"><app-icon [name]="open() ? 'close' : 'headset'" /></span>
       <span class="support-label">{{ 'support.label' | t }}</span>
       @if (!open() && chat.unseen() > 0) {

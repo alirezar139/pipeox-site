@@ -5,11 +5,12 @@ import { AdminApi } from './admin-api.service';
 
 /** The real check is server-side (every /api/admin call); this only routes to the login screen. */
 const adminOnly: CanActivateFn = async () => {
+  const router = inject(Router);
   const admin = await inject(AdminApi).me().catch(() => null);
-  return !!admin || inject(Router).createUrlTree(['/account/login'], { queryParams: { next: '/admin' } });
+  return !!admin || router.createUrlTree(['/account/login'], { queryParams: { next: '/admin' } });
 };
 
-/** Support accounts only reach inquiries, chats and their own password (the API enforces it too). */
+/** Support accounts can handle inquiries, orders, chats and their own password. */
 const managers: CanActivateFn = () => !inject(AdminApi).isSupport() || inject(Router).createUrlTree(['/admin/chats']);
 
 /** The System page is for developer accounts (the API enforces it too). */

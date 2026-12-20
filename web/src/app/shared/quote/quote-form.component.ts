@@ -1,3 +1,4 @@
+import { DesignTextPipe } from '../../core/design-text';
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { DOCUMENT, NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -21,13 +22,13 @@ const ACCEPT = '.pdf,.xlsx,.xls,.docx,.doc,.csv,.jpg,.jpeg,.png';
 @Component({
   selector: 'app-quote-form',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, IconComponent, RouterLink, CaptchaComponent, TPipe, LinkPipe, NgTemplateOutlet],
+  imports: [DesignTextPipe, FormsModule, IconComponent, RouterLink, CaptchaComponent, TPipe, LinkPipe, NgTemplateOutlet],
   host: { class: 'quote glass', '[attr.id]': 'anchor() ? "contact" : null', '[class.quote-figma]': 'figma() || message()', '[class.quote-message]': 'message()', '[class.hero-quote]': 'hero()', '[class.brand-reference-quote]': 'brandReference()' },
   template: `
-    @if (figma() && !brandReference()) { <strong class="quote-kicker">درخواست پیش‌فاکتور</strong> }
+    @if (figma() && !brandReference()) { <strong class="quote-kicker">{{ 'درخواست پیش‌فاکتور' | designText }}</strong> }
     <h2>{{ title() }}</h2>
-    <p class="quote-standard-lead">{{ brandReference() || homeBanner() ? 'درخواست خود را در چند مرحله ثبت کنید تا کارشناسان ما در سریع‌ترین زمان با شما تماس بگیرند.' : message() ? 'برای راهنمایی خرید، پیگیری سفارش یا ثبت انتقاد و شکایت، موضوع و پیام خود را بنویسید. همهٔ فیلدها الزامی‌اند.' : ('quote.lead' | t) }}</p>
-    @if (hero()) { <p class="quote-mobile-lead">مشخصات درخواست خود را تکمیل کنید تا پیش‌فاکتور در کوتاه‌ترین زمان برای شما ارسال شود.</p> }
+    <p class="quote-standard-lead">{{ (brandReference() || homeBanner() ? 'درخواست خود را در چند مرحله ثبت کنید تا کارشناسان ما در سریع‌ترین زمان با شما تماس بگیرند.' : message() ? 'برای راهنمایی خرید، پیگیری سفارش یا ثبت انتقاد و شکایت، موضوع و پیام خود را بنویسید. همهٔ فیلدها الزامی‌اند.' : ('quote.lead' | t)) | designText }}</p>
+    @if (hero()) { <p class="quote-mobile-lead">{{ 'مشخصات درخواست خود را تکمیل کنید تا پیش‌فاکتور در کوتاه‌ترین زمان برای شما ارسال شود.' | designText }}</p> }
 
     @if (sent()) {
       <div class="quote-done" role="status">
@@ -44,25 +45,25 @@ const ACCEPT = '.pdf,.xlsx,.xls,.docx,.doc,.csv,.jpg,.jpeg,.png';
         </label>
         <label class="field" [class.invalid]="error()?.field === 'phone'">
           <app-icon name="phone" />
-          <input name="phone" [(ngModel)]="phone" required type="tel" inputmode="tel" maxlength="30" autocomplete="tel" [placeholder]="brandReference() ? 'شماره موبایل' : (mobileLayout() ? '* ' : '') + ('quote.phone' | t)" [attr.aria-label]="'quote.phone' | t" [attr.aria-invalid]="error()?.field === 'phone' || null">
+          <input name="phone" [(ngModel)]="phone" required type="tel" inputmode="tel" maxlength="30" autocomplete="tel" [placeholder]="(brandReference() ? 'شماره موبایل' : (mobileLayout() ? '* ' : '') + ('quote.phone' | t)) | designText" [attr.aria-label]="'quote.phone' | t" [attr.aria-invalid]="error()?.field === 'phone' || null">
         </label>
         @if (message()) {
-          <label class="field"><app-icon name="mail" /><input name="email" type="email" [(ngModel)]="replyEmail" maxlength="190" placeholder="ایمیل" aria-label="ایمیل" autocomplete="email"></label>
-          <label class="field"><app-icon name="list" /><input name="subject" [(ngModel)]="subject" required maxlength="100" placeholder="موضوع پیام" aria-label="موضوع پیام"></label>
+          <label class="field"><app-icon name="mail" /><input name="email" type="email" [(ngModel)]="replyEmail" maxlength="190" [placeholder]="'ایمیل' | designText" [attr.aria-label]="'ایمیل' | designText" autocomplete="email"></label>
+          <label class="field"><app-icon name="list" /><input name="subject" [(ngModel)]="subject" required maxlength="100" [placeholder]="'موضوع پیام' | designText" [attr.aria-label]="'موضوع پیام' | designText"></label>
         } @else if (figma()) {
           <fieldset class="quote-delivery">
             <legend>
-              <span class="quote-delivery-desktop">{{ brandReference() || homeBanner() ? '⌁ ' : '' }}پیش‌فاکتور از چه طریقی برایتان ارسال شود؟</span>
-              <button type="button" class="quote-delivery-mobile" [attr.aria-expanded]="methodsOpen()" (click)="methodsOpen.set(!methodsOpen())">انتخاب پیام‌رسان <span aria-hidden="true">{{ methodsOpen() ? '⌃' : '⌄' }}</span></button>
+              <span class="quote-delivery-desktop">{{ brandReference() || homeBanner() ? '⌁ ' : '' }} {{ 'پیش‌فاکتور از چه طریقی برایتان ارسال شود؟' | designText }}</span>
+              <button type="button" class="quote-delivery-mobile" [attr.aria-expanded]="methodsOpen()" (click)="methodsOpen.set(!methodsOpen())">{{ 'انتخاب پیام‌رسان' | designText }} <span aria-hidden="true">{{ methodsOpen() ? '⌃' : '⌄' }}</span></button>
             </legend>
             <div [class.delivery-collapsed]="!methodsOpen()">
               @for (method of methods; track method.name) {
                 <label>
-                  <input type="radio" name="delivery" [value]="method.name" [ngModel]="selectedDelivery()" (ngModelChange)="delivery.set($event)" [attr.aria-label]="mobileLayout() ? method.mobileName : method.name">
+                  <input type="radio" name="delivery" [value]="method.name" [ngModel]="selectedDelivery()" (ngModelChange)="delivery.set($event)" [attr.aria-label]="(mobileLayout() ? method.mobileName : method.name) | designText">
                   @if (hero()) {
                     <img class="quote-channel-image" [src]="'/assets/img/figma-home/contact-' + method.icon + '.webp'" alt="" width="28" height="28">
                   }
-                  <span>{{ mobileLayout() ? method.mobileName : method.name }}</span>
+                  <span>{{ (mobileLayout() ? method.mobileName : method.name) | designText }}</span>
                 </label>
               }
             </div>
@@ -70,7 +71,7 @@ const ACCEPT = '.pdf,.xlsx,.xls,.docx,.doc,.csv,.jpg,.jpeg,.png';
           @if (delivery() && (!mobileLayout() || delivery() !== 'واتساپ')) {
             <label class="field quote-recipient">
               <app-icon name="user" />
-              <input name="recipient" [(ngModel)]="recipient" maxlength="100" placeholder="شماره یا شناسهٔ دریافت پیش‌فاکتور" aria-label="شماره یا شناسهٔ دریافت پیش‌فاکتور">
+              <input name="recipient" [(ngModel)]="recipient" maxlength="100" [placeholder]="'شماره یا شناسهٔ دریافت پیش‌فاکتور' | designText" [attr.aria-label]="'شماره یا شناسهٔ دریافت پیش‌فاکتور' | designText">
             </label>
           }
         } @else {
@@ -87,41 +88,41 @@ const ACCEPT = '.pdf,.xlsx,.xls,.docx,.doc,.csv,.jpg,.jpeg,.png';
         <label class="field field-area">
           <app-icon name="doc" />
           <textarea name="details" [(ngModel)]="details" rows="3" [attr.maxlength]="message() ? 2700 : figma() ? 2800 : 3000"
-            [attr.aria-label]="message() ? 'متن پیام' : ('quote.details' | t)" [placeholder]="message() ? 'متن پیام' : mobileLayout() ? 'توضیحات' : figma() ? 'توضیحات (اختیاری)' : ('quote.detailsHint' | t)"></textarea>
+            [attr.aria-label]="(message() ? 'متن پیام' : ('quote.details' | t)) | designText" [placeholder]="(message() ? 'متن پیام' : mobileLayout() ? 'توضیحات' : figma() ? 'توضیحات (اختیاری)' : ('quote.detailsHint' | t)) | designText"></textarea>
         </label>
         @if (!figma() && !message()) { <ng-container [ngTemplateOutlet]="attachment" /> }
         <ng-template #attachment>
           <label class="field file-field" [class.has-file]="file()" [class.invalid]="error()?.field === 'attachment'">
             <input type="file" [accept]="accept" (change)="pick($event)">
             @if (brandReference()) {
-              <strong class="reference-upload-title">بارگذاری فایل</strong>
-              <span class="reference-upload-detail"><app-icon name="cloud-upload" /><small>{{ file()?.name ?? 'فایل PDF، اکسل یا تصویر را انتخاب کنید' }}</small></span>
+              <strong class="reference-upload-title">{{ 'بارگذاری فایل' | designText }}</strong>
+              <span class="reference-upload-detail"><app-icon name="cloud-upload" /><small>{{ file()?.name ?? ('فایل PDF، اکسل یا تصویر را انتخاب کنید' | designText) }}</small></span>
             } @else {
               <app-icon name="clip" />
-              <span class="file-label">{{ file()?.name ?? ('quote.attach' | t) }}</span>
+              <span class="file-label">{{ file()?.name ?? (('quote.attach' | t) | designText) }}</span>
               @if (hero()) {
                 <span class="mobile-upload-copy">
-                  <strong><app-icon name="clip" /> بارگذاری فایل</strong>
-                  <span class="quote-dropzone"><small>{{ file()?.name ?? 'انتخاب یا کشیدن فایل به اینجا' }}</small><b><app-icon name="folder" /> انتخاب فایل</b></span>
+                  <strong><app-icon name="clip" /> {{ 'بارگذاری فایل' | designText }}</strong>
+                  <span class="quote-dropzone"><small>{{ file()?.name ?? ('انتخاب یا کشیدن فایل به اینجا' | designText) }}</small><b><app-icon name="folder" /> {{ 'انتخاب فایل' | designText }}</b></span>
                 </span>
-                <span class="desktop-upload-copy"><strong><app-icon name="cloud-upload" /> بارگذاری فایل</strong><small>{{ file()?.name ?? 'فایل PDF، اکسل یا تصویر را انتخاب کنید' }}</small></span>
+                <span class="desktop-upload-copy"><strong><app-icon name="cloud-upload" /> {{ 'بارگذاری فایل' | designText }}</strong><small>{{ file()?.name ?? ('فایل PDF، اکسل یا تصویر را انتخاب کنید' | designText) }}</small></span>
               }
             }
           </label>
         </ng-template>
         <div class="hp" aria-hidden="true"><label>Website <input name="website" [(ngModel)]="website" tabindex="-1" autocomplete="off"></label></div>
         @if (!(brandReference() || hero()) || showCaptcha()) {
-          @if (brandReference() || hero()) { <p class="reference-captcha-note" role="status">برای ارسال درخواست، کد امنیتی را وارد کنید.</p> }
+          @if (brandReference() || hero()) { <p class="reference-captcha-note" role="status">{{ 'برای ارسال درخواست، کد امنیتی را وارد کنید.' | designText }}</p> }
           <app-captcha [invalid]="error()?.field === 'captcha'" />
         }
         <button class="btn btn-block" type="submit" [disabled]="busy()">
           @if (brandReference() && !busy()) {
-            <span>ارسال درخواست پیش فاکتور</span><app-icon name="arrow" />
+            <span>{{ 'ارسال درخواست پیش فاکتور' | designText }}</span><app-icon name="arrow" />
           } @else if (homeBanner() && !busy()) {
-            <span class="quote-submit-desktop">ارسال درخواست پیش‌فاکتور <app-icon name="arrow" /></span>
+            <span class="quote-submit-desktop">{{ 'ارسال درخواست پیش‌فاکتور' | designText }} <app-icon name="arrow" /></span>
             <span class="quote-submit-mobile"><app-icon name="send-outline" /> {{ 'quote.send' | t }}</span>
           } @else {
-            <app-icon [name]="mobileLayout() ? 'send-outline' : 'send'" /><span>{{ message() && !busy() ? 'ارسال پیام' : ((busy() ? 'quote.sending' : 'quote.send') | t) }}</span>
+            <app-icon [name]="mobileLayout() ? 'send-outline' : 'send'" /><span>{{ (message() && !busy() ? 'ارسال پیام' : ((busy() ? 'quote.sending' : 'quote.send') | t)) | designText }}</span>
           }
         </button>
       </form>

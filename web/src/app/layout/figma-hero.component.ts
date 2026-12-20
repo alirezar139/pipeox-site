@@ -1,3 +1,4 @@
+import { DesignTextPipe } from '../core/design-text';
 import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, inject, Injector, input, signal } from '@angular/core';
 import { IconComponent } from '../shared/icon.component';
 import { QuoteFormComponent } from '../shared/quote/quote-form.component';
@@ -16,7 +17,7 @@ export type FigmaPage = keyof typeof BANNERS;
 @Component({
   selector: 'app-figma-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IconComponent, QuoteFormComponent],
+  imports: [DesignTextPipe, IconComponent, QuoteFormComponent],
   templateUrl: './figma-hero.component.html',
   styleUrl: './figma-hero.component.css',
 })

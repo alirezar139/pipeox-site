@@ -1,14 +1,14 @@
 
 <section class="design-wrap design-categories">
-  <div class="design-heading"><h2><span class="desktop-label">محصولات</span><span class="mobile-label">دسته‌بندی محصولات</span></h2>
-    <a class="mobile-label" routerLink="/products">مشاهده همه <app-icon name="chevron" /></a>
+  <div class="design-heading"><h2><span class="desktop-label">{{ 'محصولات' | designText }}</span><span class="mobile-label">{{ 'دسته‌بندی محصولات' | designText }}</span></h2>
+    <a class="mobile-label" [routerLink]="'/products' | link">{{ 'مشاهده همه' | designText }} <app-icon name="chevron" /></a>
   </div>
   <div class="catalog-desktop">
     <div class="catalog-nav">
-      <strong>دسته‌بندی محصولات</strong>
+      <strong>{{ 'دسته‌بندی محصولات' | designText }}</strong>
       @for (item of categories; track item.title; let index = $index) {
         <button type="button" [attr.aria-pressed]="index === active()" (click)="active.set(index)">
-          محصولات {{ item.title }} <app-icon name="chevron" />
+          {{ i18n.rtl() ? 'محصولات ' : '' }}{{ (item.title) | designText }} <app-icon name="chevron" />
         </button>
       }
     </div>
@@ -16,40 +16,40 @@
       @for (brand of desktopBrands(); track brand.title) {
         <article class="catalog-card">
           <img [src]="image(brand.image)" alt="" loading="lazy">
-          <h3>{{ brand.title }}</h3>
-          <a [routerLink]="brandPath(brand.title)">مشاهده جزئیات</a>
+          <h3>{{ (brand.title) | designText }}</h3>
+          <a [routerLink]="brandPath(brand.title) | link">{{ 'مشاهده جزئیات' | designText }}</a>
         </article>
       }
     </div>
   </div>
   <div class="catalog-mobile">
     @for (item of mobileCategories; track item.title) {
-      <a routerLink="/products" [queryParams]="{ category: item.image }" [fragment]="'category-' + item.image">
+      <a [routerLink]="'/products' | link" [queryParams]="{ category: item.image }" [fragment]="'category-' + item.image">
         <img [src]="image(item.image)" alt="" loading="lazy">
-        <b>{{ item.title === 'پنج‌لایه و تک‌لایه' ? 'پنج‌لایه' : item.title }}</b>
+        <b>{{ (item.title === 'پنج‌لایه و تک‌لایه' ? 'پنج‌لایه' : item.title) | designText }}</b>
       </a>
     }
   </div>
 </section>
 
 <section class="design-wrap design-brands" id="home-brands">
-  <div class="design-heading"><h2><span class="desktop-label">برندهای ما</span><span class="mobile-label">برندهای منتخب</span></h2></div>
+  <div class="design-heading"><h2><span class="desktop-label">{{ 'برندهای ما' | designText }}</span><span class="mobile-label">{{ 'برندهای منتخب' | designText }}</span></h2></div>
   <div class="brand-carousel desktop-label">
-    <button class="carousel-button next" type="button" aria-label="برندهای قبلی" (click)="brandStrip.scrollBy({ left: 420, behavior: 'smooth' })">›</button>
+    <button class="carousel-button next" type="button" [attr.aria-label]="'برندهای قبلی' | designText" (click)="brandStrip.scrollBy({ left: 420, behavior: 'smooth' })">›</button>
     <div class="brand-strip" #brandStrip>
       @for (brand of brands; track brand.latin) {
-        <a [routerLink]="brandPath(brand.title)">
+        <a [routerLink]="brandPath(brand.title) | link">
           <span class="brand-initial" aria-hidden="true">{{ brand.mark }}</span>
-          <span><b>{{ brand.title }}</b><small>{{ brand.latin }}</small></span>
+          <span><b>{{ (brand.title) | designText }}</b><small>{{ i18n.rtl() ? brand.latin : brand.title }}</small></span>
         </a>
       }
     </div>
-    <button class="carousel-button previous" type="button" aria-label="برندهای بعدی" (click)="brandStrip.scrollBy({ left: -420, behavior: 'smooth' })">‹</button>
+    <button class="carousel-button previous" type="button" [attr.aria-label]="'برندهای بعدی' | designText" (click)="brandStrip.scrollBy({ left: -420, behavior: 'smooth' })">‹</button>
   </div>
   <div class="brand-strip mobile-brand-strip">
     @for (brand of mobileBrands; track brand.latin) {
-      <a [routerLink]="brandPath(brand.title)" [style.color]="brand.color">
-        <span><b>{{ brand.title }}</b><small>{{ brand.latin }}</small></span>
+      <a [routerLink]="brandPath(brand.title) | link" [style.color]="brand.color">
+        <span><b>{{ (brand.title) | designText }}</b><small>{{ i18n.rtl() ? brand.latin : brand.title }}</small></span>
       </a>
     }
   </div>
@@ -57,35 +57,35 @@
 
 <section class="design-wrap design-gallery" id="home-gallery">
   <div class="gallery-copy">
-    <div class="design-heading"><h2>گالری</h2></div>
-    <p>تصویرهایی از پروژه‌ها و محصولات، در مسیر ساخت آینده‌ای مطمئن‌تر.</p>
-    <a routerLink="/projects">مشاهده بیشتر ←</a>
+    <div class="design-heading"><h2>{{ 'گالری' | designText }}</h2></div>
+    <p>{{ 'تصویرهایی از پروژه‌ها و محصولات، در مسیر ساخت آینده‌ای مطمئن‌تر.' | designText }}</p>
+    <a [routerLink]="'/projects' | link">{{ 'مشاهده بیشتر ←' | designText }}</a>
   </div>
   <div class="gallery-carousel">
-    <button class="carousel-button next" type="button" aria-label="تصویر قبلی" (click)="moveGallery(-1)">›</button>
+    <button class="carousel-button next" type="button" [attr.aria-label]="'تصویر قبلی' | designText" (click)="moveGallery(-1)">›</button>
     <div class="gallery-strip">
       @for (item of gallery(); track item) {
-        <a routerLink="/projects"><img [src]="image('gallery-' + item)" [alt]="'تصویر ' + item + ' از گالری'" loading="lazy"></a>
+        <a [routerLink]="'/projects' | link"><img [src]="image('gallery-' + item)" [alt]="('تصویر ' + item + ' از گالری') | designText" loading="lazy"></a>
       }
     </div>
-    <button class="carousel-button previous" type="button" aria-label="تصویر بعدی" (click)="moveGallery(1)">‹</button>
+    <button class="carousel-button previous" type="button" [attr.aria-label]="'تصویر بعدی' | designText" (click)="moveGallery(1)">‹</button>
     <div class="gallery-dots">
       @for (item of galleryImages; track item; let index = $index) {
-        <button type="button" [attr.aria-label]="'نمایش تصویر ' + item" [attr.aria-pressed]="galleryIndex() === index" (click)="galleryIndex.set(index)"></button>
+        <button type="button" [attr.aria-label]="('نمایش تصویر ' + item) | designText" [attr.aria-pressed]="galleryIndex() === index" (click)="galleryIndex.set(index)"></button>
       }
     </div>
   </div>
 </section>
 
 <section class="design-wrap design-articles">
-  <div class="design-heading"><h2>مقالات</h2></div>
+  <div class="design-heading"><h2>{{ 'مقالات' | designText }}</h2></div>
   <div class="article-strip">
     @for (article of homeArticles(); track article.title) {
       <article>
-        <h3>{{ article.title }}</h3>
-        <p>{{ article.description }}</p>
-        <a [routerLink]="article.slug ? ['/insights', article.slug] : ['/insights']">
-          {{ article.slug ? 'ادامه مطلب' : 'مشاهدهٔ مقالات' }} <span aria-hidden="true">···</span>
+        <h3>{{ article.title | designText }}</h3>
+        <p>{{ article.description | designText }}</p>
+        <a [routerLink]="('/insights' + (article.slug ? '/' + article.slug : '')) | link">
+          {{ (article.slug ? 'ادامه مطلب' : 'مشاهدهٔ مقالات') | designText }} <span aria-hidden="true">···</span>
         </a>
       </article>
     }
@@ -93,11 +93,11 @@
 </section>
 
 <section class="design-wrap design-benefits">
-  <div class="benefits-copy"><h2>چرا پایپُکس؟</h2><p>تأمین مطمئن لوله و اتصالات ساختمانی<br>با استفاده از هوش مصنوعی</p></div>
+  <div class="benefits-copy"><h2>{{ 'چرا پایپُکس؟' | designText }}</h2><p>{{ 'تأمین مطمئن لوله و اتصالات ساختمانی' | designText }}<br>{{ 'با استفاده از هوش مصنوعی' | designText }}</p></div>
   <div class="benefits-grid">
     @for (benefit of benefits; track benefit.icon) {
-      <article><span><app-icon [name]="benefit.icon" /></span><b class="desktop-label">{{ benefit.title }}</b>
-        <b class="mobile-label">{{ benefit.mobile }}</b><small>{{ benefit.text }}</small></article>
+      <article><span><app-icon [name]="benefit.icon" /></span><b class="desktop-label">{{ (benefit.title) | designText }}</b>
+        <b class="mobile-label">{{ (benefit.mobile) | designText }}</b><small>{{ (benefit.text) | designText }}</small></article>
     }
   </div>
 </section>

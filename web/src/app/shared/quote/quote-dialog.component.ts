@@ -1,3 +1,4 @@
+import { DesignTextPipe } from '../../core/design-text';
 import { ChangeDetectionStrategy, Component, ElementRef, input, signal, viewChild } from '@angular/core';
 import { IconComponent } from '../icon.component';
 import { QuoteFormComponent } from './quote-form.component';
@@ -5,14 +6,14 @@ import { QuoteFormComponent } from './quote-form.component';
 @Component({
   selector: 'app-quote-dialog',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [IconComponent, QuoteFormComponent],
+  imports: [DesignTextPipe, IconComponent, QuoteFormComponent],
   template: `
-    <dialog #dialog aria-label="فرم درخواست پیش‌فاکتور" (close)="visible.set(false)">
+    <dialog #dialog [attr.aria-label]="'فرم درخواست پیش‌فاکتور' | designText" (close)="visible.set(false)">
       <div class="quote-dialog-panel">
-        <header><app-icon name="clipboard" /><strong>فرم درخواست پیش‌فاکتور</strong></header>
+        <header><app-icon name="clipboard" /><strong>{{ 'فرم درخواست پیش‌فاکتور' | designText }}</strong></header>
         @if (visible()) { <app-quote-form [figma]="true" [hero]="true" [selectedProduct]="selectedProduct()" /> }
       </div>
-      <button class="close-quote" type="button" (click)="close()">بستن</button>
+      <button class="close-quote" type="button" (click)="close()">{{ 'بستن' | designText }}</button>
     </dialog>
   `,
   styles: `

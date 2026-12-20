@@ -1,3 +1,4 @@
+import { DesignTextPipe } from '../../core/design-text';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { Product } from '../../core/models';
@@ -13,26 +14,26 @@ import { brandPath } from './brand-paths';
 @Component({
   selector: 'app-products-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageHeroComponent, ProductCardComponent, RouterLink, TPipe, LinkPipe, IconComponent],
+  imports: [DesignTextPipe, PageHeroComponent, ProductCardComponent, RouterLink, TPipe, LinkPipe, IconComponent],
   styleUrl: './products-figma.css',
   template: `
-    @if (i18n.lang() === 'fa' && !q()) {
+    @if (!q()) {
       <section class="figma-catalog wrap" aria-labelledby="products-heading">
-        <h1 id="products-heading">محصولات پایپکس</h1>
-        <a class="mobile-brands-link" routerLink="/brands">مشاهدهٔ همهٔ برندها <app-icon name="chevron" /></a>
+        <h1 id="products-heading">{{ 'محصولات پایپکس' | designText }}</h1>
+        <a class="mobile-brands-link" [routerLink]="'/brands' | link">{{ 'مشاهدهٔ همهٔ برندها' | designText }} <app-icon name="chevron" /></a>
         <div class="figma-catalog-grid">
           @for (category of categories; track category.key) {
             <details name="product-category" [class.mobile-category]="category.mobileOnly" [style.--mobile-order]="category.mobileOrder"
               [attr.id]="'category-' + category.key" [open]="selectedCategory() === category.key">
               <summary>
                 <img [src]="'/assets/img/figma-home/' + category.image + '.webp'" alt="" loading="lazy">
-                <span class="desktop-category">محصولات {{ category.desktopLabel }}</span>
-                <span class="mobile-category-label">{{ category.mobileLabel }}</span>
-                <span class="category-cta">مشاهده برندها</span><app-icon name="chevron-down" />
+                <span class="desktop-category">{{ i18n.rtl() ? 'محصولات ' : '' }}{{ (category.desktopLabel) | designText }}</span>
+                <span class="mobile-category-label">{{ (category.mobileLabel) | designText }}</span>
+                <span class="category-cta">{{ 'مشاهده برندها' | designText }}</span><app-icon name="chevron-down" />
               </summary>
               <div class="category-brands">
                 @for (brand of category.brands; track brand.title) {
-                  <a [routerLink]="brandPath(brand.title)">{{ brand.title }} <app-icon name="chevron" /></a>
+                  <a [routerLink]="brandPath(brand.title) | link">{{ (brand.title) | designText }} <app-icon name="chevron" /></a>
                 }
               </div>
             </details>
@@ -41,9 +42,9 @@ import { brandPath } from './brand-paths';
       </section>
       <section class="catalog-gallery" aria-labelledby="catalog-gallery-title">
         <div class="catalog-gallery-copy">
-          <h2 id="catalog-gallery-title">گالری ما</h2>
-          <p>محصولات و برندهای متنوع<br>ساختمانی و صنعتی ما را کاوش کنید.</p>
-          <a routerLink="/projects">مشاهده گالری</a>
+          <h2 id="catalog-gallery-title">{{ 'گالری ما' | designText }}</h2>
+          <p>{{ 'محصولات و برندهای متنوع' | designText }}<br>{{ 'ساختمانی و صنعتی ما را کاوش کنید.' | designText }}</p>
+          <a [routerLink]="'/projects' | link">{{ 'مشاهده گالری' | designText }}</a>
         </div>
         @for (image of galleryImages; track $index) {
           <div class="catalog-gallery-image" [style.left.%]="image.frame[0] / 1415 * 100" [style.top.%]="image.frame[1] / 800 * 100"

@@ -1,3 +1,5 @@
+import { DesignTextPipe } from '../../core/design-text';
+import { I18n, LinkPipe } from '../../core/i18n';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked, viewChild } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -14,11 +16,12 @@ import { BRAND_MOBILE_CONTENT } from './brand-mobile-content';
   selector: 'app-brand-page',
   host: { '[class.brand-reference]': '!!design()' },
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, IconComponent, QuoteFormComponent, QuoteDialogComponent],
+  imports: [DesignTextPipe, LinkPipe, RouterLink, IconComponent, QuoteFormComponent, QuoteDialogComponent],
   templateUrl: './brand.page.html',
   styleUrls: ['./brand.page.css', './brand-reference.css', './brand-mobile.css'],
 })
 export class BrandPage {
+  protected readonly i18n = inject(I18n);
   readonly design = input<BrandDesign | null>();
   readonly slug = input('');
   protected readonly brands = BRAND_LINKS;
@@ -82,8 +85,11 @@ export class BrandPage {
 
   protected requestDocument(event: MouseEvent, type: string) {
     this.requestType.set(type);
-    if (!this.document.defaultView?.matchMedia('(max-width: 760px)').matches) return;
     event.preventDefault();
+    if (!this.document.defaultView?.matchMedia('(max-width: 760px)').matches) {
+      this.document.getElementById('figma-quote')?.scrollIntoView({ block: 'start' });
+      return;
+    }
     this.quoteDialog()?.open();
   }
 }

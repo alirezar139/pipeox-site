@@ -1,3 +1,4 @@
+import { DesignTextPipe } from '../core/design-text';
 import { ChangeDetectionStrategy, Component, ElementRef, inject, input, output, signal, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthStore } from '../core/auth.store';
@@ -15,7 +16,7 @@ import { IRAN_REFERENCE_CONTACT } from './iran-reference-contact';
 @Component({
   selector: 'app-header',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, RouterLinkActive, IconComponent, LogoComponent, TPipe, LinkPipe, FaNumPipe],
+  imports: [DesignTextPipe, RouterLink, RouterLinkActive, IconComponent, LogoComponent, TPipe, LinkPipe, FaNumPipe],
   host: {
     class: 'site-header',
     '[class.scrolled]': 'scrolled() || menuOpen()',
@@ -26,7 +27,7 @@ import { IRAN_REFERENCE_CONTACT } from './iran-reference-contact';
   template: `
     <div class="wrap-header nav">
       <app-logo />
-      <a class="figma-wordmark" routerLink="/" aria-label="صفحه اصلی پایپکس" dir="ltr">
+      <a class="figma-wordmark" [routerLink]="'/' | link" [attr.aria-label]="'nav.home' | t" dir="ltr">
         @if (iranReference()) {
           <img class="reference-wordmark" src="/assets/img/figma-home/pipeox-wordmark.svg" alt="" width="208" height="46">
           <span class="reference-mobile-wordmark">PIPE<span>O</span>X</span>
@@ -38,19 +39,19 @@ import { IRAN_REFERENCE_CONTACT } from './iran-reference-contact';
             [routerLinkActiveOptions]="{ exact: item.exact }" (click)="menuOpen.set(false)">{{ item.key | t }}</a>
         }
       </nav>
-      <nav class="figma-links" aria-label="منوی اصلی">
-        <a routerLink="/" routerLinkActive="current" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">صفحه اصلی</a>
+      <nav class="figma-links" [attr.aria-label]="'nav.main' | t">
+        <a [routerLink]="'/' | link" routerLinkActive="current" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page">{{ 'صفحه اصلی' | designText }}</a>
         <div class="product-menu-anchor">
-          <a routerLink="/products">محصولات</a>
-          <button class="brands-trigger" type="button" aria-label="دسته‌بندی محصولات" aria-controls="header-catalog" [attr.aria-expanded]="productsOpen()"
-            (click)="$event.stopPropagation(); closeBrands(); productsOpen.set(!productsOpen())"><app-icon name="chevron" /></button>
+          <a [routerLink]="'/products' | link">{{ 'محصولات' | designText }}</a>
+          <button class="brands-trigger" type="button" [attr.aria-label]="'دسته‌بندی محصولات' | designText" aria-controls="header-catalog" [attr.aria-expanded]="productsOpen()"
+            (click)="$event.stopPropagation(); langOpen.set(false); closeBrands(); productsOpen.set(!productsOpen())"><app-icon name="chevron" /></button>
           @if (productsOpen()) {
-            <nav class="header-catalog" id="header-catalog" aria-label="دسته‌بندی محصولات" (click)="$event.stopPropagation()">
+            <nav class="header-catalog" id="header-catalog" [attr.aria-label]="'دسته‌بندی محصولات' | designText" (click)="$event.stopPropagation()">
               <div class="header-catalog-tabs">
-                <a routerLink="/products" (click)="productsOpen.set(false)">دسته‌بندی محصولات</a>
+                <a [routerLink]="'/products' | link" (click)="productsOpen.set(false)">{{ 'دسته‌بندی محصولات' | designText }}</a>
                 @for (category of categories; track category.title; let index = $index) {
                   <button type="button" [attr.aria-pressed]="activeCategory() === index" (click)="activeCategory.set(index)" (pointerenter)="activeCategory.set(index)">
-                    {{ category.title }} <app-icon name="chevron" />
+                    {{ (category.title) | designText }} <app-icon name="chevron" />
                   </button>
                 }
               </div>
@@ -58,8 +59,8 @@ import { IRAN_REFERENCE_CONTACT } from './iran-reference-contact';
                 @for (brand of categories[activeCategory()].brands.slice().reverse(); track brand.title) {
                   <article>
                     <img [src]="'/assets/img/figma-home/' + brand.image + '.webp'" alt="" width="216" height="174">
-                    <strong>{{ brand.title }}</strong>
-                    <a [routerLink]="brandPath(brand.title)" (click)="productsOpen.set(false)">مشاهده جزئیات</a>
+                    <strong>{{ (brand.title) | designText }}</strong>
+                    <a [routerLink]="brandPath(brand.title) | link" (click)="productsOpen.set(false)">{{ 'مشاهده جزئیات' | designText }}</a>
                   </article>
                 }
               </div>
@@ -67,26 +68,26 @@ import { IRAN_REFERENCE_CONTACT } from './iran-reference-contact';
           }
         </div>
         <details #brandDisclosure class="brand-disclosure" (click)="$event.stopPropagation()">
-          <summary class="brands-trigger" aria-controls="brand-menu" (click)="productsOpen.set(false)">برند <app-icon name="chevron" /></summary>
-          <nav class="brands-menu" id="brand-menu" aria-label="برندهای پایپکس">
-            <h2>برندهای پایپکس</h2>
-            <p>برند موردنظر خود را انتخاب کنید.</p>
+          <summary class="brands-trigger" aria-controls="brand-menu" (click)="langOpen.set(false); productsOpen.set(false)">{{ 'برند' | designText }} <app-icon name="chevron" /></summary>
+          <nav class="brands-menu" id="brand-menu" [attr.aria-label]="'برندهای پایپکس' | designText">
+            <h2>{{ 'برندهای پایپکس' | designText }}</h2>
+            <p>{{ 'برند موردنظر خود را انتخاب کنید.' | designText }}</p>
             <div>
               @for (brand of brands; track brand.slug) {
-                <a [routerLink]="['/brands', brand.slug]" (click)="closeBrands()">{{ brand.name }}</a>
+                <a [routerLink]="('/brands/' + brand.slug) | link" (click)="closeBrands()">{{ (brand.name) | designText }}</a>
               }
             </div>
           </nav>
         </details>
-        <a routerLink="/projects">گالری</a>
-        <a routerLink="/insights">مقالات</a>
-        <a routerLink="/about">درباره ما</a>
-        <a routerLink="/contact">ارتباط با ما</a>
+        <a [routerLink]="'/projects' | link">{{ 'گالری' | designText }}</a>
+        <a [routerLink]="'/insights' | link">{{ 'مقالات' | designText }}</a>
+        <a [routerLink]="'/about' | link">{{ 'درباره ما' | designText }}</a>
+        <a [routerLink]="'/contact' | link">{{ 'ارتباط با ما' | designText }}</a>
       </nav>
       <div class="nav-actions">
         <form class="search" role="search" (submit)="search($event, q.value)">
           <label for="site-search" class="search-ico"><app-icon name="search" /></label>
-          <input #q id="site-search" type="search" name="q" [placeholder]="designHeader() ? 'جستجوی محصولات...' : ('nav.search' | t)" [attr.aria-label]="'nav.searchLabel' | t" autocomplete="off">
+          <input #q id="site-search" type="search" name="q" [placeholder]="(designHeader() && i18n.rtl() ? 'جستجوی محصولات...' : ('nav.search' | t)) | designText" [attr.aria-label]="'nav.searchLabel' | t" autocomplete="off">
         </form>
         @if (designHeader()) {
           @let desktopPhone = site.settings().contact.phone || reference.headerPhone;
@@ -94,9 +95,8 @@ import { IRAN_REFERENCE_CONTACT } from './iran-reference-contact';
           <a class="figma-phone figma-phone-desktop" [href]="'tel:' + tel(desktopPhone)" dir="ltr">{{ desktopPhone }}</a>
           <a class="figma-phone figma-phone-mobile" [href]="'tel:' + tel(mobilePhone)" dir="ltr"><app-icon name="phone" />{{ mobilePhone }}</a>
         }
-        @if (!designHeader()) {
         <div class="lang-switch" (click)="$event.stopPropagation()">
-          <button type="button" class="lang-btn" (click)="langOpen.update((v) => !v)" [attr.aria-expanded]="langOpen()" aria-haspopup="true"
+          <button type="button" class="lang-btn" (click)="closeBrands(); productsOpen.set(false); langOpen.update((v) => !v)" [attr.aria-expanded]="langOpen()" aria-haspopup="true"
             [attr.aria-label]="('nav.language' | t) + ': ' + meta[i18n.lang()].label">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/></svg>
             <span>{{ meta[i18n.lang()].short }}</span>
@@ -105,7 +105,7 @@ import { IRAN_REFERENCE_CONTACT } from './iran-reference-contact';
             <ul class="lang-menu" role="menu">
               @for (l of langs; track l) {
                 <li role="none">
-                  <a role="menuitem" [attr.href]="i18n.switchUrl(router.url, l)" [attr.hreflang]="l" [attr.lang]="l" [class.on]="l === i18n.lang()"
+                  <a role="menuitem" [attr.href]="languageUrl(l)" [attr.hreflang]="l" [attr.lang]="l" [class.on]="l === i18n.lang()"
                     (click)="switchTo($event, l)">
                     <b>{{ meta[l].short }}</b><span>{{ meta[l].label }}</span>
                   </a>
@@ -115,20 +115,20 @@ import { IRAN_REFERENCE_CONTACT } from './iran-reference-contact';
           }
         </div>
         <a class="pill pill-ghost nav-account" routerLinkActive="is-active" [routerLink]="(auth.user() ? '/account' : '/account/login') | link"
-          [attr.title]="auth.user()?.email ?? null">
+          [attr.aria-label]="(auth.user() ? 'nav.myAccount' : 'nav.login') | t"
+          [attr.title]="auth.user()?.email ?? ('nav.login' | t)">
           <app-icon name="user" /><span>{{ (auth.user() ? 'nav.myAccount' : 'nav.login') | t }}</span>
         </a>
-        @if (cart.count()) {
+        @if (!designHeader() && cart.count()) {
           <a class="pill pill-ghost nav-cart" routerLinkActive="is-active" [routerLink]="'/cart' | link" [attr.aria-label]="('nav.cart' | t) + ' (' + cart.count() + ')'">
             <app-icon name="cart" /><em>{{ cart.count() | faNum }}</em>
           </a>
         }
-        }
         <span class="nav-sep" aria-hidden="true"></span>
         @if (quoteAnchor()) {
-          <a class="figma-quote-link" href="#figma-quote" (click)="$event.preventDefault(); quoteRequested.emit()">درخواست پیش‌فاکتور</a>
+          <a class="figma-quote-link" href="#figma-quote" (click)="$event.preventDefault(); quoteRequested.emit()">{{ 'درخواست پیش‌فاکتور' | designText }}</a>
         } @else {
-          <a class="figma-quote-link" routerLink="/contact">درخواست پیش‌فاکتور</a>
+          <a class="figma-quote-link" [routerLink]="'/contact' | link">{{ i18n.rtl() ? 'درخواست پیش‌فاکتور' : ('nav.ctaShort' | t) }}</a>
         }
         <a class="btn-cta" [routerLink]="'/contact' | link" routerLinkActive="is-active" ariaCurrentWhenActive="page">
           <span class="cta-full">{{ 'nav.cta' | t }}</span><span class="cta-short">{{ 'nav.ctaShort' | t }}</span><i class="btn-dot"><app-icon name="arrow" /></i>
@@ -191,11 +191,15 @@ export class HeaderComponent {
     this.router.navigate([this.i18n.link('/products')], { queryParams: { q: value.trim() || null } });
   }
 
-  /** Same page, other language (in-app navigation; the href also works without JS). */
+  protected languageUrl(lang: Lang) {
+    const url = this.router.url;
+    return this.i18n.switchUrl(url, lang);
+  }
+
   switchTo(e: MouseEvent, lang: Lang) {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
     this.langOpen.set(false);
-    if (lang !== this.i18n.lang()) void this.router.navigateByUrl(this.i18n.switchUrl(this.router.url, lang));
+    if (lang !== this.i18n.lang()) void this.router.navigateByUrl(this.languageUrl(lang));
   }
 }

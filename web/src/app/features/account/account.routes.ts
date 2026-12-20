@@ -5,8 +5,10 @@ import { I18n } from '../../core/i18n';
 
 /** Signed-in customers only; others go to login and come back afterwards. */
 const signedIn: CanActivateFn = async (_route, state) => {
+  const router = inject(Router);
+  const i18n = inject(I18n);
   const user = await inject(AuthStore).refresh();
-  return user ? true : inject(Router).createUrlTree([inject(I18n).link('/account/login')], { queryParams: { next: state.url } });
+  return user ? true : router.createUrlTree([i18n.link('/account/login')], { queryParams: { next: state.url } });
 };
 
 /** Login / register pages send signed-in customers straight to their dashboard. */

@@ -1,10 +1,10 @@
+import { DesignTextPipe } from '../../core/design-text';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import type { Product } from '../../core/models';
-import { I18n, TPipe } from '../../core/i18n';
+import { I18n } from '../../core/i18n';
 import { SeoService } from '../../core/seo.service';
 import { SiteStore } from '../../core/site.store';
-import { PageHeroComponent } from '../../shared/page-hero.component';
 import { QuoteFormComponent } from '../../shared/quote/quote-form.component';
 import { ContactChannelsComponent } from '../../layout/contact-channels.component';
 import { IRAN_REFERENCE_CONTACT } from '../../layout/iran-reference-contact';
@@ -13,7 +13,7 @@ import { IRAN_REFERENCE_CONTACT } from '../../layout/iran-reference-contact';
 @Component({
   selector: 'app-contact-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageHeroComponent, QuoteFormComponent, TPipe, ContactChannelsComponent, NgTemplateOutlet],
+  imports: [DesignTextPipe, QuoteFormComponent, ContactChannelsComponent, NgTemplateOutlet],
   styles: `
     .figma-contact { padding: 48px 0; }
     .contact-cards { margin-block: 20px 34px; }
@@ -48,78 +48,38 @@ import { IRAN_REFERENCE_CONTACT } from '../../layout/iran-reference-contact';
     }
   `,
   template: `
-    @if (i18n.lang() === 'fa') {
-      <section class="wrap figma-contact">
-        <div class="contact-intro"><h1>راه‌های ارتباطی با پایپکس</h1><p>برای مشاوره، استعلام و همکاری در کنار شما هستیم.</p></div>
-        <app-contact-channels class="contact-cards" [labels]="true" [originalColors]="true" [fallbackEmail]="reference.email" />
-        <div class="figma-contact-grid">
-          <div class="contact-info">
-            <h2 class="contact-desktop-title">مشخصات شرکت</h2>
-            <h2 class="contact-mobile-title">اطلاعات تماس</h2>
-            <p>{{ c().address || reference.address }}</p>
-            @if (phones()[0]; as phone) {
-              <p class="contact-primary-phone"><ng-container [ngTemplateOutlet]="phoneLink" [ngTemplateOutletContext]="{ $implicit: phone }" /></p>
-            }
-            @if (phones().length > 1) {
-              <p class="contact-secondary-phones">
-                @for (phone of phones().slice(1); track phone; let first = $first) {
-                  @if (!first) { <span class="contact-phone-separator" aria-hidden="true">|</span> }
-                  <ng-container [ngTemplateOutlet]="phoneLink" [ngTemplateOutletContext]="{ $implicit: phone }" />
-                }
-              </p>
-            }
-            @if (c().email) { <p><a [href]="'mailto:' + c().email" dir="ltr">{{ c().email }}</a></p> }
-            @if (c().hours) { <p>{{ c().hours }}</p> }
-          </div>
-          <a class="contact-map" [href]="mapLink()" rel="noopener" target="_blank">
-            <img src="/assets/img/figma-home/contact-map.webp" alt="موقعیت دفتر پایپکس" width="1000" height="408" loading="lazy">
-            <span>مشاهده روی نقشه</span>
-          </a>
-        </div>
-        <div class="contact-message" id="contact-message"><app-quote-form heading="برای ما پیام بگذارید" [message]="true" [anchor]="true" /></div>
-      </section>
-      <ng-template #phoneLink let-phone>
-        <a class="contact-phone" [href]="'tel:' + tel(phone)" dir="ltr"><span class="latin-phone">{{ phone }}</span><span class="fa-phone">{{ persianDigits(phone) }}</span></a>
-      </ng-template>
-    } @else {
-    <app-page-hero [heading]="'contact.title' | t" [eyebrow]="'eb.contact' | t" [crumbs]="crumbs" [lead]="'contact.lead' | t" />
-    <section class="section section-tight">
-      <div class="wrap detail-grid contact-grid">
-        <div class="detail-main">
-          @if (hasContact()) {
-            <h2 class="sub-title">{{ 'contact.ways' | t }}</h2>
-            <div class="type-grid">
-              @if (c().phone) { <a class="type-card" [href]="'tel:' + tel(c().phone)"><b>{{ 'contact.phone' | t }}</b><span dir="ltr">{{ c().phone }}</span></a> }
-              @if (c().whatsapp) { <a class="type-card" [href]="'https://wa.me/' + tel(c().whatsapp)" rel="noopener" target="_blank"><b>{{ 'footer.whatsapp' | t }}</b><span>{{ 'contact.whatsappText' | t }}</span></a> }
-              @if (c().email) { <a class="type-card" [href]="'mailto:' + c().email"><b>{{ 'contact.email' | t }}</b><span dir="ltr">{{ c().email }}</span></a> }
-              @if (c().address) { <div class="type-card"><b>{{ 'contact.address' | t }}</b><span>{{ c().address }}</span></div> }
-              @if (c().hours) { <div class="type-card"><b>{{ 'contact.hours' | t }}</b><span>{{ c().hours }}</span></div> }
-            </div>
+    <section class="wrap figma-contact">
+      <div class="contact-intro"><h1>{{ 'راه‌های ارتباطی با پایپکس' | designText }}</h1><p>{{ 'برای مشاوره، استعلام و همکاری در کنار شما هستیم.' | designText }}</p></div>
+      <app-contact-channels class="contact-cards" [labels]="true" [originalColors]="true" [fallbackEmail]="reference.email" />
+      <div class="figma-contact-grid">
+        <div class="contact-info">
+          <h2 class="contact-desktop-title">{{ 'مشخصات شرکت' | designText }}</h2>
+          <h2 class="contact-mobile-title">{{ 'اطلاعات تماس' | designText }}</h2>
+          <p>{{ c().address || reference.address }}</p>
+          @if (phones()[0]; as phone) {
+            <p class="contact-primary-phone"><ng-container [ngTemplateOutlet]="phoneLink" [ngTemplateOutletContext]="{ $implicit: phone }" /></p>
           }
-
-          <h2 class="sub-title">{{ 'contact.specify' | t }}</h2>
-          <div class="specs">
-            <div class="spec"><span>{{ 'contact.sp1' | t }}</span><b>API / ASTM / ASME / EN</b></div>
-            <div class="spec"><span>{{ 'contact.sp2' | t }}</span><b>{{ 'contact.sp2v' | t }}</b></div>
-            <div class="spec"><span>{{ 'contact.sp3' | t }}</span><b>NPS / OD / WT / SCH</b></div>
-            <div class="spec"><span>{{ 'contact.sp4' | t }}</span><b>{{ 'contact.sp4v' | t }}</b></div>
-            <div class="spec"><span>{{ 'contact.sp5' | t }}</span><b>{{ 'contact.sp5v' | t }}</b></div>
-            <div class="spec"><span>{{ 'contact.sp6' | t }}</span><b>MTC / Test / Inspection</b></div>
-          </div>
-
-          <h2 class="sub-title">{{ 'contact.after' | t }}</h2>
-          <ol class="mini-steps">
-            <li><b>{{ 'contact.a1' | t }}</b><span>{{ 'contact.a1Text' | t }}</span></li>
-            <li><b>{{ 'contact.a2' | t }}</b><span>{{ 'contact.a2Text' | t }}</span></li>
-            <li><b>{{ 'contact.a3' | t }}</b><span>{{ 'contact.a3Text' | t }}</span></li>
-          </ol>
+          @if (phones().length > 1) {
+            <p class="contact-secondary-phones">
+              @for (phone of phones().slice(1); track phone; let first = $first) {
+                @if (!first) { <span class="contact-phone-separator" aria-hidden="true">|</span> }
+                <ng-container [ngTemplateOutlet]="phoneLink" [ngTemplateOutletContext]="{ $implicit: phone }" />
+              }
+            </p>
+          }
+          @if (c().email) { <p><a [href]="'mailto:' + c().email" dir="ltr">{{ c().email }}</a></p> }
+          @if (c().hours) { <p>{{ c().hours }}</p> }
         </div>
-        <div class="detail-side">
-          <app-quote-form [products]="products()" [anchor]="true" />
-        </div>
+        <a class="contact-map" [href]="mapLink()" rel="noopener" target="_blank">
+          <img src="/assets/img/figma-home/contact-map.webp" [alt]="'موقعیت دفتر پایپکس' | designText" width="1000" height="408" loading="lazy">
+          <span>{{ 'مشاهده روی نقشه' | designText }}</span>
+        </a>
       </div>
+      <div class="contact-message" id="contact-message"><app-quote-form [heading]="'برای ما پیام بگذارید' | designText" [message]="true" [anchor]="true" /></div>
     </section>
-    }
+    <ng-template #phoneLink let-phone>
+      <a class="contact-phone" [href]="'tel:' + tel(phone)" dir="ltr"><span class="latin-phone">{{ phone }}</span><span class="fa-phone">{{ i18n.rtl() ? persianDigits(phone) : phone }}</span></a>
+    </ng-template>
   `,
 })
 export class ContactPage {

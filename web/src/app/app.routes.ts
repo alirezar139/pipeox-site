@@ -24,9 +24,10 @@ const enterLang: CanActivateFn = async (route) => {
 
 /** Checkout needs a signed-in customer; others sign in and come back. */
 const customer: CanActivateFn = async (_route, state) => {
-  const user = await inject(AuthStore).refresh();
+  const router = inject(Router);
   const i18n = inject(I18n);
-  return user ? true : inject(Router).createUrlTree([i18n.link('/account/login')], { queryParams: { next: state.url } });
+  const user = await inject(AuthStore).refresh();
+  return user ? true : router.createUrlTree([i18n.link('/account/login')], { queryParams: { next: state.url } });
 };
 
 const SITE_PAGES: Routes = [
@@ -92,7 +93,7 @@ const figmaArticleRoutes: Routes = ['heating-system-maintenance', 'building-ener
 }));
 const site = (lang: Lang) => ({
   path: lang === 'fa' ? '' : lang, component: SiteLayoutComponent, data: { lang }, canActivate: [enterLang],
-  children: lang === 'fa' ? [...figmaArticleRoutes, ...SITE_PAGES] : SITE_PAGES,
+  children: [...figmaArticleRoutes, ...SITE_PAGES],
 });
 
 export const routes: Routes = [

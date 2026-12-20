@@ -12,7 +12,7 @@ import { PasswordToggleComponent } from '../../shared/password-toggle.component'
 import { AuthFrameComponent } from './auth-frame.component';
 
 /** Only same-site paths after login (no open redirects); default: the account page in the current language. */
-const safeNext = (next: string | undefined, fallback: string) => (next && /^\/(?![/\\])/.test(next) ? next : fallback);
+const safeNext = (next: string | undefined, i18n: I18n) => (next && /^\/(?![/\\])/.test(next) ? i18n.switchUrl(next, i18n.lang()) : i18n.link('/account'));
 
 @Directive()
 abstract class FormPage {
@@ -49,10 +49,9 @@ const SHARED = [FormsModule, RouterLink, IconComponent, AuthFrameComponent, Capt
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: SHARED,
   template: `
-    <app-auth-frame [heading]="'acc.hero' | t" [lead]="'acc.heroLead' | t">
+    <app-auth-frame>
         <form class="auth-card glass" (ngSubmit)="submit()" novalidate>
-          @if (i18n.lang() === 'fa') { <h1>{{ 'acc.login' | t }}</h1> }
-          @else { <h2>{{ 'acc.login' | t }}</h2> }
+          <h1>{{ 'acc.login' | t }}</h1>
           @if (reason() === 'idle' && !error()) { <p class="notice notice-ok" role="status">{{ 'acc.idle' | t }}</p> }
           @if (error(); as e) { <p class="notice notice-error" role="alert">{{ e.message }}</p> }
           <label class="field"><app-icon name="user" /><input name="login" [(ngModel)]="login" dir="ltr" [placeholder]="'acc.emailOrUser' | t" [attr.aria-label]="'acc.emailOrUser' | t" autocomplete="username" autocapitalize="off" spellcheck="false" maxlength="190" required></label>
@@ -85,14 +84,29 @@ export class LoginPage extends FormPage {
       if (id.includes('@')) {
         const r = await this.api.post<{ user: Account }>('/api/auth/login', { email: id, password: this.password, ...this.cap() });
         this.auth.set(r.user);
-        await this.router.navigateByUrl(safeNext(this.next(), this.i18n.link('/account')));
+        await this.openAfterLogin(safeNext(this.next(), this.i18n));
       } else {
         // Panel staff: their own session, then into the admin panel
         await this.api.post('/api/admin/login', { username: id, password: this.password, ...this.cap() });
         const next = this.next();
-        await this.router.navigateByUrl(next?.startsWith('/admin') ? next : '/admin');
+        await this.openAfterLogin(next?.startsWith('/admin') ? next : '/admin');
       }
     });
+  }
+
+  private async openAfterLogin(path: string) {
+    try {
+      await this.router.navigateByUrl(path);
+    } catch (error) {
+      // An open login tab can reference lazy chunks removed by a newer build.
+      // The session cookie is already set. Fetch fresh HTML without repeating the POST.
+      if (!(error instanceof Error) || !/failed to fetch dynamically imported module|loading module script failed|importing a module script failed|error loading dynamically imported module/i.test(error.message)) {
+        throw error;
+      }
+      const target = new URL(path, window.location.origin);
+      if (target.origin !== window.location.origin) throw error;
+      window.location.replace(target.href);
+    }
   }
 }
 
@@ -101,10 +115,9 @@ export class LoginPage extends FormPage {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: SHARED,
   template: `
-    <app-auth-frame [heading]="'acc.registerHero' | t" [lead]="'acc.registerLead' | t">
+    <app-auth-frame>
         <form class="auth-card glass" (ngSubmit)="submit()" novalidate>
-          @if (i18n.lang() === 'fa') { <h1>{{ 'acc.register' | t }}</h1> }
-          @else { <h2>{{ 'acc.register' | t }}</h2> }
+          <h1>{{ 'acc.register' | t }}</h1>
           @if (error(); as e) { <p class="notice notice-error" role="alert">{{ e.message }}</p> }
           <label class="field"><app-icon name="user" /><input name="name" [(ngModel)]="f.name" [placeholder]="'quote.name' | t" [attr.aria-label]="'quote.name' | t" autocomplete="name" maxlength="100" required [attr.aria-invalid]="bad('name')"></label>
           <label class="field"><app-icon name="mail" /><input type="email" name="email" [(ngModel)]="f.email" dir="ltr" [placeholder]="'acc.email' | t" [attr.aria-label]="'acc.email' | t" autocomplete="email" maxlength="190" required [attr.aria-invalid]="bad('email')"></label>
@@ -132,7 +145,7 @@ export class RegisterPage extends FormPage {
     return this.run(async () => {
       const r = await this.api.post<{ user: Account }>('/api/auth/register', { ...this.f, ...this.cap() });
       this.auth.set(r.user);
-      await this.router.navigateByUrl(safeNext(this.next(), this.i18n.link('/account')), { state: { welcome: true } });
+      await this.router.navigateByUrl(safeNext(this.next(), this.i18n), { state: { welcome: true } });
     });
   }
 }
@@ -142,10 +155,9 @@ export class RegisterPage extends FormPage {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, RouterLink, IconComponent, AuthFrameComponent, CaptchaComponent, TPipe, LinkPipe],
   template: `
-    <app-auth-frame [heading]="'acc.forgotHero' | t">
+    <app-auth-frame>
         <form class="auth-card glass" (ngSubmit)="submit()" novalidate>
-          @if (i18n.lang() === 'fa') { <h1>{{ 'acc.forgotHero' | t }}</h1> }
-          @else { <h2>{{ 'acc.forgotHero' | t }}</h2> }
+          <h1>{{ 'acc.forgotHero' | t }}</h1>
           @if (done(); as d) {
             @if (d.emailEnabled) {
               <p class="notice notice-ok">{{ 'acc.forgotSent' | t }}</p>
@@ -185,10 +197,9 @@ export class ForgotPage extends FormPage {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, RouterLink, IconComponent, AuthFrameComponent, PasswordToggleComponent, TPipe, LinkPipe],
   template: `
-    <app-auth-frame [heading]="'acc.resetHero' | t">
+    <app-auth-frame>
         <form class="auth-card glass" (ngSubmit)="submit()" novalidate>
-          @if (i18n.lang() === 'fa') { <h1>{{ 'acc.resetTitle' | t }}</h1> }
-          @else { <h2>{{ 'acc.resetTitle' | t }}</h2> }
+          <h1>{{ 'acc.resetTitle' | t }}</h1>
           @if (!token()) {
             <p class="notice notice-error">{{ 'acc.resetInvalid' | t }}</p>
             <div class="auth-links"><a [routerLink]="'/account/forgot' | link">{{ 'acc.newLink' | t }}</a></div>

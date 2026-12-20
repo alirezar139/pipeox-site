@@ -1,3 +1,5 @@
+import { DesignTextPipe } from '../../core/design-text';
+import { LinkPipe } from '../../core/i18n';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SeoService } from '../../core/seo.service';
@@ -6,12 +8,12 @@ import { FIGMA_ARTICLES } from './figma-articles';
 @Component({
   selector: 'app-figma-article-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink],
+  imports: [DesignTextPipe, LinkPipe, RouterLink],
   template: `
     <article class="figma-article">
-      <nav class="crumbs" aria-label="مسیر صفحه"><a routerLink="/">صفحه اصلی</a><span>/</span><a routerLink="/insights">مقالات</a><span>/</span><span>{{ article().title }}</span></nav>
+      <nav class="crumbs" [attr.aria-label]="'مسیر صفحه' | designText"><a [routerLink]="'/' | link">{{ 'صفحه اصلی' | designText }}</a><span>/</span><a [routerLink]="'/insights' | link">{{ 'مقالات' | designText }}</a><span>/</span><span>{{ article().title | designText }}</span></nav>
       <header>
-        <h1>{{ article().title }}</h1>
+        <h1>{{ article().title | designText }}</h1>
         <p>{{ article().subtitle }}</p>
         <small>{{ article().category }}</small>
       </header>
@@ -20,38 +22,38 @@ import { FIGMA_ARTICLES } from './figma-articles';
         <div><h2>{{ article().bannerTitle }}</h2><p>{{ article().bannerSubtitle }}</p></div>
       </div>
       <div class="article-layout">
-        <nav class="article-contents" aria-label="فهرست مطالب">
-          <strong>فهرست مطالب</strong>
+        <nav class="article-contents" [attr.aria-label]="'فهرست مطالب' | designText">
+          <strong>{{ 'فهرست مطالب' | designText }}</strong>
           @for (section of article().sections; track section.title; let index = $index) {
-            <a [href]="'#section-' + index">{{ section.title }}</a>
+            <a [routerLink]="[]" [fragment]="'section-' + index" queryParamsHandling="preserve">{{ section.title }}</a>
           }
         </nav>
         <div class="article-copy">
-          <p>{{ article().intro }}</p>
+          <p lang="fa" dir="rtl">{{ article().intro }}</p>
           @for (section of article().sections; track section.title; let index = $index) {
-            <section [id]="'section-' + index">
+            <section lang="fa" dir="rtl" [id]="'section-' + index">
               <h2>{{ section.title }}</h2>
               <p>{{ section.text }}</p>
               @if (section.note) { <aside>{{ section.note }}</aside> }
             </section>
           }
-          <a class="article-back" routerLink="/insights">بازگشت به مقالات ←</a>
+          <a class="article-back" [routerLink]="'/insights' | link">{{ 'بازگشت به مقالات ←' | designText }}</a>
         </div>
       </div>
       <p class="article-callout">{{ article().cta }}</p>
       <section class="article-pdf">
-        <div><h2>دانلود نسخه PDF مقاله</h2><p>نسخهٔ کامل مقاله را برای مطالعه ذخیره کنید.</p></div>
-        <a [href]="'/assets/articles/' + article().slug + '.pdf'" download>دانلود نسخه PDF ↓</a>
+        <div><h2>{{ 'دانلود نسخه PDF مقاله' | designText }}</h2><p>{{ 'نسخهٔ کامل مقاله را برای مطالعه ذخیره کنید.' | designText }}</p></div>
+        <a [href]="'/assets/articles/' + article().slug + '.pdf'" download>{{ 'دانلود نسخه PDF ↓' | designText }}</a>
       </section>
       <section class="article-related">
-        <h2>مقالات مرتبط</h2>
+        <h2>{{ 'مقالات مرتبط' | designText }}</h2>
         @for (item of related(); track item.slug) {
-          <a [routerLink]="['/insights', item.slug]">{{ item.title }} <span>مطالعه مقاله ←</span></a>
+          <a [routerLink]="('/insights/' + item.slug) | link">{{ (item.title) | designText }} <span>{{ 'مطالعه مقاله ←' | designText }}</span></a>
         }
       </section>
       <section class="article-contact">
-        <div><h2>استعلام قیمت لوله و اتصالات</h2><p>برای دریافت پیش‌فاکتور با کارشناسان پایپکس در ارتباط باشید.</p></div>
-        <a routerLink="/contact" fragment="figma-quote">درخواست پیش‌فاکتور ←</a>
+        <div><h2>{{ 'استعلام قیمت لوله و اتصالات' | designText }}</h2><p>{{ 'برای دریافت پیش‌فاکتور با کارشناسان پایپکس در ارتباط باشید.' | designText }}</p></div>
+        <a [routerLink]="'/contact' | link" fragment="figma-quote">{{ 'درخواست پیش‌فاکتور ←' | designText }}</a>
       </section>
     </article>
   `,

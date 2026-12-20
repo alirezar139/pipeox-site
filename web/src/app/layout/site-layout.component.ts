@@ -1,8 +1,9 @@
+import { DesignTextPipe } from '../core/design-text';
 import { DOCUMENT } from '@angular/common';
 import { afterNextRender, ChangeDetectionStrategy, Component, computed, DestroyRef, effect, inject, Injector, signal, untracked, viewChild } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthStore } from '../core/auth.store';
-import { I18n, TPipe } from '../core/i18n';
+import { I18n, LinkPipe, stripLang, TPipe } from '../core/i18n';
 import { watchIdle } from '../core/idle-watch';
 import { FooterComponent } from './footer.component';
 import { FigmaHeroComponent, type FigmaPage } from './figma-hero.component';
@@ -21,26 +22,26 @@ const FIGMA_PAGES: Readonly<Record<string, FigmaPage>> = {
 @Component({
   selector: 'app-site-layout',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, HeaderComponent, FooterComponent, SupportFabComponent, TPipe, FigmaHeroComponent, IconComponent, QuoteDialogComponent],
+  imports: [DesignTextPipe, RouterOutlet, RouterLink, RouterLinkActive, HeaderComponent, FooterComponent, SupportFabComponent, LinkPipe, TPipe, FigmaHeroComponent, IconComponent, QuoteDialogComponent],
   host: {
-    '[class.figma-public]': 'figmaPage() !== undefined || isBrand() || isAuth() || isContinuation()',
+    '[class.figma-public]': 'figmaPage() !== undefined || isBrand() || isAuth() || isContinuation() || path() === "/account"',
     '[class.figma-continuation]': 'isContinuation()',
     '[class.iran-reference-shell]': "isBrandDetail() || figmaPage() === 'home' || figmaPage() === 'products' || figmaPage() === 'insights'",
   },
   template: `
-    <a class="skip-link" href="#main">{{ 'layout.skip' | t }}</a>
+    <a class="skip-link" [routerLink]="path() | link" queryParamsHandling="preserve" fragment="main">{{ 'layout.skip' | t }}</a>
     <app-header [quoteAnchor]="!!figmaPage() || isBrand()" [designHeader]="isFigmaDesign()" [iranReference]="isFigmaDesign() || isArticle()" (quoteRequested)="openQuote()" />
     <main id="main">
       @if (figmaPage(); as page) {
         <app-figma-hero [page]="page" />
       }
       @if (figmaPage() || isBrand()) {
-        <nav class="design-bottom" aria-label="منوی موبایل">
-          <a routerLink="/" routerLinkActive="current" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page"><app-icon name="home" />صفحه اصلی</a>
-          <a routerLink="/products" routerLinkActive="current" ariaCurrentWhenActive="page"><app-icon name="layers" />محصولات</a>
-          <button type="button" (click)="openQuote()"><app-icon name="doc-add" /><span>درخواست<br>پیش‌فاکتور</span></button>
-          <a routerLink="/contact" routerLinkActive="current" ariaCurrentWhenActive="page"><app-icon name="headset" />ارتباط با ما</a>
-          <a [routerLink]="auth.user() ? '/account' : '/account/login'"><app-icon name="user" />پروفایل</a>
+        <nav class="design-bottom" [attr.aria-label]="'nav.main' | t">
+          <a [routerLink]="'/' | link" routerLinkActive="current" [routerLinkActiveOptions]="{ exact: true }" ariaCurrentWhenActive="page"><app-icon name="home" />{{ i18n.rtl() ? 'صفحه اصلی' : ('nav.home' | t) }}</a>
+          <a [routerLink]="'/products' | link" routerLinkActive="current" ariaCurrentWhenActive="page"><app-icon name="layers" />{{ 'nav.products' | t }}</a>
+          <button type="button" (click)="openQuote()"><app-icon name="doc-add" /><span>{{ 'درخواست' | designText }}<br>{{ 'پیش‌فاکتور' | designText }}</span></button>
+          <a [routerLink]="'/contact' | link" routerLinkActive="current" ariaCurrentWhenActive="page"><app-icon name="headset" />{{ i18n.rtl() ? 'ارتباط با ما' : ('nav.contact' | t) }}</a>
+          <a [routerLink]="(auth.user() ? '/account' : '/account/login') | link"><app-icon name="user" />{{ i18n.rtl() ? 'پروفایل' : ('nav.myAccount' | t) }}</a>
         </nav>
       }
       <router-outlet />
@@ -49,7 +50,7 @@ const FIGMA_PAGES: Readonly<Record<string, FigmaPage>> = {
       }
     </main>
     <app-footer [iranReference]="isFigmaDesign() || isArticle()" />
-    @if (!isFigmaDesign()) { <app-support-fab /> }
+    <app-support-fab />
   `,
 })
 export class SiteLayoutComponent {
@@ -59,7 +60,8 @@ export class SiteLayoutComponent {
   private readonly doc = inject(DOCUMENT);
   private readonly hero = viewChild(FigmaHeroComponent);
   private readonly quoteDialog = viewChild(QuoteDialogComponent);
-  private readonly path = computed(() => this.url().split(/[?#]/)[0].replace(/\/$/, '') || '/');
+  protected readonly i18n = inject(I18n);
+  protected readonly path = computed(() => stripLang(this.url()).split(/[?#]/)[0].replace(/\/$/, '') || '/');
   protected readonly figmaPage = computed(() => FIGMA_PAGES[this.path()]);
   protected readonly isBrand = computed(() => /^\/brands(?:\/[^/]+)?$/.test(this.path()));
   protected readonly isFigmaDesign = computed(() => !!this.figmaPage() || this.isBrand());
@@ -76,7 +78,7 @@ export class SiteLayoutComponent {
     }
     const hero = this.hero();
     if (hero) hero.openQuote();
-    else if (this.path() === '/brands') void this.router.navigate(['/contact'], { fragment: 'figma-quote' });
+    else if (this.path() === '/brands') void this.router.navigate([this.i18n.link('/contact')], { fragment: 'figma-quote' });
     else this.doc.getElementById('figma-quote')?.scrollIntoView({ block: 'start' });
   }
 
@@ -102,7 +104,7 @@ export class SiteLayoutComponent {
       }
     });
     const auth = this.auth;
-    const i18n = inject(I18n);
+    const i18n = this.i18n;
     afterNextRender(() => void auth.refresh());
 
     // Signed-in customers: 30 minutes without activity → sign out (the server enforces the same limit)

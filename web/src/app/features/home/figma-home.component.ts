@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import { DesignTextPipe } from '../../core/design-text';
+import { I18n, LinkPipe } from '../../core/i18n';
+import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import type { ArticleSummary } from '../../core/models';
 import { IconComponent } from '../../shared/icon.component';
@@ -26,11 +28,12 @@ const HOME_ARTICLES = [
 @Component({
   selector: 'app-figma-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, IconComponent],
+  imports: [DesignTextPipe, LinkPipe, RouterLink, IconComponent],
   templateUrl: './figma-home.component.html',
   styleUrls: ['./figma-home.component.css', './figma-home.mobile.css'],
 })
 export class FigmaHomeComponent {
+  protected readonly i18n = inject(I18n);
   readonly articles = input.required<ArticleSummary[]>();
   protected readonly homeArticles = computed(() => HOME_ARTICLES.map((article) => ({
     ...article,

@@ -1,45 +1,45 @@
 <section class="design-hero" [class.home-hero]="page() === 'home'" [class.inner-hero]="page() !== 'home'" [class.contact-hero]="page() === 'contact'" [class.products-hero]="page() === 'products'" [class.insights-hero]="page() === 'insights'">
-  @if (page() === 'home') { <h1 class="mobile-tagline">پلتفرم هوشمند تأمین لوله و اتصالات ساختمانی</h1> }
+  @if (page() === 'home') { <h1 class="mobile-tagline">{{ 'پلتفرم هوشمند تأمین لوله و اتصالات ساختمانی' | designText }}</h1> }
   <picture>
     <source media="(max-width: 760px)" [srcset]="image(banners[page()].mobile)">
     <img class="design-banner" [src]="image(banners[page()].desktop)" alt="" fetchpriority="high">
   </picture>
   @if (page() === 'insights') {
     <div class="insights-hero-intro">
-      <div class="insights-hero-eyebrow"><span dir="ltr">PIPEOX | مقاله</span></div>
-      <p>دانش تخصصی، انتخاب هوشمند</p>
+      <div class="insights-hero-eyebrow"><span dir="ltr">{{ 'PIPEOX | مقاله' | designText }}</span></div>
+      <p>{{ 'دانش تخصصی، انتخاب هوشمند' | designText }}</p>
     </div>
     <div class="insights-hero-heading">
-      <h1>مقاله پایپُکس</h1>
-      <p>راهنمایی‌های کاربردی و نکات تخصصی در حوزه لوله و اتصالات و تأسیسات ساختمانی را در پایپُکس بخوانید.</p>
+      <h1>{{ 'مقاله پایپُکس' | designText }}</h1>
+      <p>{{ 'راهنمایی‌های کاربردی و نکات تخصصی در حوزه لوله و اتصالات و تأسیسات ساختمانی را در پایپُکس بخوانید.' | designText }}</p>
     </div>
   } @else if (page() !== 'home') {
     <div class="inner-hero-title" [class.products-title]="page() === 'products'" [class.projects-title]="page() === 'projects'">
       @if (page() === 'products') {
-        <b class="products-heading-desktop">محصولات</b><b class="products-heading-mobile">{{ banners[page()].title }}</b>
-        <small class="products-heading-desktop">پلتفرم هوشمند تأمین لوله و اتصالات ساختمانی</small>
-        <small class="products-heading-mobile">دسته‌بندی محصولات لوله و اتصالات ساختمانی</small>
-        <p>پنج‌لایه و تک‌لایه، فاضلابی، پوش‌فیت، لوله و اتصالات جوشی و فلکه‌های چدنی و برنجی و لوله و اتصالات استخری و پلیکا</p>
+        <b class="products-heading-desktop">{{ 'محصولات' | designText }}</b><b class="products-heading-mobile">{{ (banners[page()].title) | designText }}</b>
+        <small class="products-heading-desktop">{{ 'پلتفرم هوشمند تأمین لوله و اتصالات ساختمانی' | designText }}</small>
+        <small class="products-heading-mobile">{{ 'دسته‌بندی محصولات لوله و اتصالات ساختمانی' | designText }}</small>
+        <p>{{ 'پنج‌لایه و تک‌لایه، فاضلابی، پوش‌فیت، لوله و اتصالات جوشی و فلکه‌های چدنی و برنجی و لوله و اتصالات استخری و پلیکا' | designText }}</p>
       } @else {
-        <b>{{ banners[page()].title }}</b>
+        <b>{{ (banners[page()].title) | designText }}</b>
       }
     </div>
   }
   <div class="design-hero-content">
     @if (page() === 'home') { <div class="design-lead">
-      <span dir="ltr">Pipeox_SMART PROCEREMENT</span>
-      <h1>پلتفرم تأمین هوشمند<br>لوله و اتصالات<br><em>ساختمانی و صنعتی</em></h1>
-      <p>مسیر ساده‌تر برای استعلام قیمت و تأمین تجهیزات ساختمانی</p>
+      <span dir="ltr">PIPEOX • SMART PROCUREMENT</span>
+      <h1>{{ 'پلتفرم تأمین هوشمند' | designText }}<br>{{ 'لوله و اتصالات' | designText }}<br><em>{{ 'ساختمانی و صنعتی' | designText }}</em></h1>
+      <p>{{ 'مسیر ساده‌تر برای استعلام قیمت و تأمین تجهیزات ساختمانی' | designText }}</p>
     </div> }
     <div class="design-quote" id="figma-quote" [class.expanded]="quoteOpen()">
       <button class="quote-toggle" type="button" aria-controls="quote-panel" [attr.aria-expanded]="quoteOpen()" (click)="quoteOpen.set(!quoteOpen())">
         <app-icon name="clipboard" />
-        <span><b>فرم درخواست پیش‌فاکتور</b>@if (!quoteOpen()) { <small>برای تکمیل درخواست لمس کنید</small> }</span>
+        <span><b>{{ 'فرم درخواست پیش‌فاکتور' | designText }}</b>@if (!quoteOpen()) { <small>{{ 'برای تکمیل درخواست لمس کنید' | designText }}</small> }</span>
         <app-icon name="chevron" />
       </button>
       <div class="quote-panel" id="quote-panel">
         @if (page() === 'home' || quoteOpen()) {
-          <app-quote-form heading="پیش فاکتور خود را سریع و آسان دریافت کنید" [figma]="true" [hero]="true" [homeBanner]="page() === 'home'" />
+          <app-quote-form [heading]="'پیش فاکتور خود را سریع و آسان دریافت کنید' | designText" [figma]="true" [hero]="true" [homeBanner]="page() === 'home'" />
         }
         <div class="quote-art"><img [src]="image('quote')" alt=""><b dir="ltr">PIPE<span>O</span>X</b></div>
       </div>

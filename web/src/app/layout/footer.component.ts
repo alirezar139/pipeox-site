@@ -1,3 +1,4 @@
+import { DesignTextPipe } from '../core/design-text';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
@@ -14,34 +15,34 @@ import { IRAN_REFERENCE_CONTACT } from './iran-reference-contact';
 @Component({
   selector: 'app-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, FormsModule, LogoComponent, CaptchaComponent, TPipe, LinkPipe, FaNumPipe, ContactChannelsComponent],
+  imports: [DesignTextPipe, RouterLink, FormsModule, LogoComponent, CaptchaComponent, TPipe, LinkPipe, FaNumPipe, ContactChannelsComponent],
   host: { class: 'site-footer' },
   template: `
     <div class="figma-footer">
-      <div class="figma-footer-brand"><a class="figma-wordmark" routerLink="/" aria-label="صفحه اصلی پایپکس" dir="ltr">
+      <div class="figma-footer-brand"><a class="figma-wordmark" [routerLink]="'/' | link" [attr.aria-label]="'nav.home' | t" dir="ltr">
           @if (iranReference()) {
             <img class="reference-wordmark" src="/assets/img/figma-home/pipeox-wordmark.svg" alt="" width="100" height="22">
             <span class="reference-mobile-wordmark">PIPE<span>O</span>X</span>
           } @else { PIPE<span>O</span>X }
         </a>
-        <p>پایپکس <span class="figma-mobile-only">|</span> پلتفرم هوشمند تأمین لوله و اتصالات ساختمانی و صنعتی</p>
+        <p>{{ 'پایپکس' | designText }} <span class="figma-mobile-only">|</span> {{ 'پلتفرم هوشمند تأمین لوله و اتصالات ساختمانی و صنعتی' | designText }}</p>
       </div>
       <div class="figma-footer-shortcuts">
-        <strong>دسترسی سریع</strong>
-        <nav aria-label="دسترسی سریع">
-          <a routerLink="/">صفحه اصلی</a><a routerLink="/products">محصولات</a>
-          <a routerLink="/brands">برندها</a><a routerLink="/insights">مقالات</a>
-          <a routerLink="/about">درباره ما</a><a routerLink="/contact">ارتباط با ما</a>
+        <strong>{{ 'دسترسی سریع' | designText }}</strong>
+        <nav [attr.aria-label]="'دسترسی سریع' | designText">
+          <a [routerLink]="'/' | link">{{ 'صفحه اصلی' | designText }}</a><a [routerLink]="'/products' | link">{{ 'محصولات' | designText }}</a>
+          <a [routerLink]="'/brands' | link">{{ 'برندها' | designText }}</a><a [routerLink]="'/insights' | link">{{ 'مقالات' | designText }}</a>
+          <a [routerLink]="'/about' | link">{{ 'درباره ما' | designText }}</a><a [routerLink]="'/contact' | link">{{ 'ارتباط با ما' | designText }}</a>
         </nav>
       </div>
-      @if (footerAddress(); as address) { <div class="figma-footer-location"><strong>موقعیت ما</strong><p>{{ address }}</p></div> }
-      <div class="figma-footer-contact"><strong>تماس با ما</strong>
+      @if (footerAddress(); as address) { <div class="figma-footer-location"><strong>{{ i18n.rtl() ? 'موقعیت ما' : ('contact.address' | t) }}</strong><p>{{ address }}</p></div> }
+      <div class="figma-footer-contact"><strong>{{ 'nav.contact' | t }}</strong>
         <p>
           @for (phone of footerPhones(); track phone) { <a [href]="'tel:' + tel(phone)" dir="ltr">{{ phone }}</a><br> }
           @if (footerEmail(); as email) { <a [href]="'mailto:' + email" dir="ltr">{{ email }}</a> }
         </p>
       </div>
-      <div class="figma-footer-social"><strong>با ما در ارتباط باشید</strong>
+      <div class="figma-footer-social"><strong>{{ i18n.rtl() ? 'با ما در ارتباط باشید' : ('contact.ways' | t) }}</strong>
         <app-contact-channels [fallbackEmail]="iranReference() ? reference.email : ''" />
         <small class="figma-mobile-only" dir="ltr">© PIPEOX</small>
       </div>
@@ -91,7 +92,7 @@ export class FooterComponent {
     return phone ? [phone] : this.iranReference() ? this.reference.phones : [];
   });
   private readonly api = inject(ApiService);
-  private readonly i18n = inject(I18n);
+  protected readonly i18n = inject(I18n);
   protected readonly year = new Date().getFullYear();
   protected readonly hasContact = computed(() => {
     const c = this.s().contact;
