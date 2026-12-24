@@ -11,6 +11,7 @@ import { burnPasswordCheck, hashPassword, verifyPassword } from '../../common/se
 import { email, password, phone, requiredText, text } from '../../common/utils/text.js';
 import type { Env } from '../../config/env.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
+import { Admin, toAdmin } from '../users/admin.schema.js';
 import { PasswordReset, toAccount, User } from '../users/user.schema.js';
 import { CaptchaService } from '../captcha/captcha.module.js';
 import { CustomerResolver } from './guards.js';
@@ -26,6 +27,10 @@ const registerSchema = z.object({
 });
 const loginSchema = z.object({ email: z.string().max(190), password: z.string().max(200) });
 const forgotSchema = z.object({ email });
+const firstPasswordSchema = z.object({
+  challenge: z.string().max(2048),
+  password: z.string().min(10, 'رمز جدید باید حداقل ۱۰ نویسه باشد.').max(200),
+});
 const resetSchema = z.object({ token: z.string().regex(/^[a-f0-9]{64}$/, 'پیوند نامعتبر است.'), password });
 
 const RESET_MAIL: Record<Lang, (name: string, link: string) => { subject: string; text: string }> = {
@@ -50,6 +55,7 @@ export class AuthController {
 
   constructor(
     @InjectModel(User.name) private readonly users: Model<User>,
+    @InjectModel(Admin.name) private readonly admins: Model<Admin>,
     @InjectModel(PasswordReset.name) private readonly resets: Model<PasswordReset>,
     private readonly sessions: SessionService,
     private readonly resolver: CustomerResolver,
@@ -97,9 +103,43 @@ export class AuthController {
       throw new UnauthorizedException('ایمیل یا رمز عبور اشتباه است.');
     }
     if (!user.active) throw new UnauthorizedException('این حساب غیرفعال شده است. با پشتیبانی تماس بگیرید.');
+    if (user.mustChangePassword) return this.sessions.passwordChallenge(String(user._id), user.tokenVersion, 'customer');
     user.lastLoginAt = new Date();
     await user.save();
     await this.sessions.startCustomer(res, String(user._id), user.tokenVersion);
+    return { user: toAccount(user) };
+  }
+
+  @Throttle({ default: { limit: 10, ttl: 900_000 } })
+  @HttpCode(200)
+  @Post('first-password')
+  async firstPassword(@Body({ schema: firstPasswordSchema }) body: z.infer<typeof firstPasswordSchema>, @Res({ passthrough: true }) res: Response) {
+    const claims = await this.sessions.readPasswordChallenge(body.challenge);
+    const expired = () => new BadRequestException('درخواست معتبر نیست. دوباره وارد شوید.');
+    if (!claims) throw expired();
+    const filter = { _id: claims.sub, active: true, mustChangePassword: true, tokenVersion: claims.v };
+    const account = claims.kind === 'admin'
+      ? await this.admins.findOne(filter).select('+passwordHash')
+      : await this.users.findOne(filter).select('+passwordHash');
+    if (!account) throw expired();
+    if (await verifyPassword(body.password, account.passwordHash)) {
+      throw new BadRequestException('رمز جدید باید با رمز موقت متفاوت باشد.');
+    }
+    // Consume this version atomically, even when two tabs submit together.
+    const update = {
+      $set: { passwordHash: await hashPassword(body.password), mustChangePassword: false, lastLoginAt: new Date() },
+      $inc: { tokenVersion: 1 },
+    };
+    if (claims.kind === 'admin') {
+      const admin = await this.admins.findOneAndUpdate(filter, update, { returnDocument: 'after' });
+      if (!admin) throw expired();
+      await this.sessions.startAdmin(res, claims.sub, admin.tokenVersion);
+      return { admin: toAdmin(admin) };
+    }
+    const user = await this.users.findOneAndUpdate(filter, update, { returnDocument: 'after' });
+    if (!user) throw expired();
+    await this.resets.deleteMany({ userId: claims.sub });
+    await this.sessions.startCustomer(res, claims.sub, user.tokenVersion);
     return { user: toAccount(user) };
   }
 
@@ -148,9 +188,13 @@ export class AuthController {
       expiresAt: trusted({ $gt: new Date() }),
     });
     if (!row) throw new BadRequestException('این پیوند نامعتبر است یا منقضی شده است.');
+    const pending = await this.users.findOne({ _id: row.userId, active: true, mustChangePassword: true }).select('+passwordHash');
+    if (pending && (body.password.length < 10 || await verifyPassword(body.password, pending.passwordHash))) {
+      throw new BadRequestException('رمز جدید باید حداقل ۱۰ نویسه و متفاوت از رمز موقت باشد.');
+    }
     const user = await this.users.findOneAndUpdate(
       { _id: row.userId, active: true },
-      { passwordHash: await hashPassword(body.password), $inc: { tokenVersion: 1 } },
+      { passwordHash: await hashPassword(body.password), mustChangePassword: false, $inc: { tokenVersion: 1 } },
       { returnDocument: 'after' },
     );
     if (!user) throw new BadRequestException('این پیوند نامعتبر است یا منقضی شده است.');

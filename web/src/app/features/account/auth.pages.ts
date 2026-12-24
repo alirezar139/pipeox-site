@@ -51,6 +51,26 @@ const SHARED = [FormsModule, RouterLink, IconComponent, AuthFrameComponent, Capt
   template: `
     <app-auth-frame>
         <form class="auth-card glass" (ngSubmit)="submit()" novalidate>
+          @if (challenge) {
+            <h1>{{ 'acc.changePassword' | t }}</h1>
+            <p>{{ 'acc.firstPassword' | t }}</p>
+            @if (error(); as e) { <p class="notice notice-error" role="alert">{{ e.message }}</p> }
+            <label class="field"><app-icon name="lock" />
+              <input #newPw type="password" name="newPassword" [(ngModel)]="newPassword" dir="ltr"
+                [placeholder]="'acc.newSecret' | t" [attr.aria-label]="'acc.newSecret' | t" autocomplete="new-password" minlength="10" maxlength="200" required>
+              <app-pw-toggle [for]="newPw" />
+            </label>
+            <label class="field"><app-icon name="lock" />
+              <input #repeatPw type="password" name="confirmPassword" [(ngModel)]="confirmation" dir="ltr"
+                [placeholder]="'acc.repeatSecret' | t" [attr.aria-label]="'acc.repeatSecret' | t" autocomplete="new-password" maxlength="200" required>
+              <app-pw-toggle [for]="repeatPw" />
+            </label>
+            @if (confirmation && newPassword !== confirmation) {
+              <p class="notice notice-error" role="alert">{{ 'acc.differentSecrets' | t }}</p>
+            }
+            <button type="submit" class="btn btn-block" [disabled]="busy() || !canSave()">{{ 'acc.saveAndEnter' | t }}</button>
+            <a class="auth-link" [href]="'/account/login' | link">{{ 'acc.backToLogin' | t }}</a>
+          } @else {
           <h1>{{ 'acc.login' | t }}</h1>
           @if (reason() === 'idle' && !error()) { <p class="notice notice-ok" role="status">{{ 'acc.idle' | t }}</p> }
           @if (error(); as e) { <p class="notice notice-error" role="alert">{{ e.message }}</p> }
@@ -62,6 +82,7 @@ const SHARED = [FormsModule, RouterLink, IconComponent, AuthFrameComponent, Capt
             <a [routerLink]="'/account/forgot' | link">{{ 'acc.forgotLink' | t }}</a>
             <span>{{ 'acc.noAccount' | t }} <a [routerLink]="'/account/register' | link" [queryParams]="{ next: next() }">{{ 'acc.registerLink' | t }}</a></span>
           </div>
+          }
         </form>
     </app-auth-frame>
   `,
@@ -72,6 +93,10 @@ export class LoginPage extends FormPage {
   /** Email (customers) or username (panel staff: admin, support, developer). */
   protected login = '';
   protected password = '';
+  protected challenge = '';
+  protected newPassword = '';
+  protected confirmation = '';
+  protected canSave = () => this.newPassword.length >= 10 && this.newPassword === this.confirmation;
 
   constructor() {
     super();
@@ -79,15 +104,26 @@ export class LoginPage extends FormPage {
   }
 
   submit() {
+    if (this.busy() || (this.challenge && !this.canSave())) return;
     return this.run(async () => {
       const id = this.login.trim();
-      if (id.includes('@')) {
-        const r = await this.api.post<{ user: Account }>('/api/auth/login', { email: id, password: this.password, ...this.cap() });
+      type LoginResult = { challenge: string } | { user: Account } | { admin: unknown };
+      const customer = id.includes('@');
+      const r = this.challenge
+        ? await this.api.post<LoginResult>('/api/auth/first-password', { challenge: this.challenge, password: this.newPassword })
+        : await this.api.post<LoginResult>(customer ? '/api/auth/login' : '/api/admin/login', {
+            ...(customer ? { email: id } : { username: id }), password: this.password, ...this.cap(),
+          });
+      this.password = this.newPassword = this.confirmation = '';
+      if ('challenge' in r) {
+        this.challenge = r.challenge;
+        return;
+      }
+      if ('user' in r) {
         this.auth.set(r.user);
         await this.openAfterLogin(safeNext(this.next(), this.i18n));
       } else {
         // Panel staff: their own session, then into the admin panel
-        await this.api.post('/api/admin/login', { username: id, password: this.password, ...this.cap() });
         const next = this.next();
         await this.openAfterLogin(next?.startsWith('/admin') ? next : '/admin');
       }

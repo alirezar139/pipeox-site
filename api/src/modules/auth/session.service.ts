@@ -29,6 +29,22 @@ interface Claims {
 export class SessionService {
   private readonly secure: boolean;
 
+  async passwordChallenge(sub: string, v: number, kind: 'customer' | 'admin') {
+    // Not a session: no role claim and no cookie until the password has changed.
+    const challenge = await this.jwt.signAsync({ sub, v, kind, purpose: 'first-password' }, { expiresIn: '5m' });
+    return { challenge };
+  }
+
+  async readPasswordChallenge(token: string) {
+    try {
+      const claims = await this.jwt.verifyAsync<{ sub: string; v: number; kind: string; purpose: string }>(token);
+      if (claims.purpose === 'first-password' && (claims.kind === 'admin' || claims.kind === 'customer')) return claims;
+    } catch {
+      // Invalid or expired challenge.
+    }
+    return null;
+  }
+
   constructor(
     private readonly jwt: JwtService,
     config: ConfigService<Env, true>,

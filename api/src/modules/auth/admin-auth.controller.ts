@@ -54,6 +54,7 @@ export class AdminAuthController implements OnModuleInit {
     }
     if (!(await verifyPassword(body.password, admin.passwordHash))) throw new UnauthorizedException('نام کاربری یا رمز عبور اشتباه است.');
     if (!admin.active) throw new UnauthorizedException('این حساب غیرفعال شده است.');
+    if (admin.mustChangePassword) return this.sessions.passwordChallenge(String(admin._id), admin.tokenVersion, 'admin');
     admin.lastLoginAt = new Date();
     await admin.save();
     await this.sessions.startAdmin(res, String(admin._id), admin.tokenVersion);

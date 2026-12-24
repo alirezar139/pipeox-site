@@ -16,6 +16,9 @@ export class Admin {
   @Prop({ required: true, select: false })
   passwordHash: string;
 
+  @Prop({ default: false })
+  mustChangePassword: boolean;
+
   @Prop({ required: true, maxlength: 100 })
   name: string;
 

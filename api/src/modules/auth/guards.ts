@@ -23,7 +23,7 @@ export class CustomerResolver {
     const claims = await this.sessions.readCustomer(req);
     if (!claims) return null;
     const user = await this.users.findById(claims.sub);
-    if (!user || !user.active || user.tokenVersion !== claims.v) return null;
+    if (!user || !user.active || user.mustChangePassword || user.tokenVersion !== claims.v) return null;
     await this.sessions.touchCustomer(res, claims);
     return user;
   }
@@ -41,7 +41,7 @@ export class AdminResolver {
     const claims = await this.sessions.readAdmin(req);
     if (!claims) return null;
     const admin = await this.admins.findById(claims.sub);
-    if (!admin || !admin.active || admin.tokenVersion !== claims.v) return null;
+    if (!admin || !admin.active || admin.mustChangePassword || admin.tokenVersion !== claims.v) return null;
     await this.sessions.touchAdmin(res, claims);
     return admin;
   }
